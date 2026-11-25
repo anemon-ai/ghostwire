@@ -1,6 +1,6 @@
 package handshakes
 
-import "github.com/stanford-esrg/lzr/handshakes/mongodb"
+import "github.com/anemon-ai/ghostwire/handshakes/mongodb"
 
 func init() {
     mongodb.RegisterHandshake()

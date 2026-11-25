@@ -1,6 +1,6 @@
 package handshakes
 
-import "github.com/stanford-esrg/lzr/handshakes/rdp"
+import "github.com/anemon-ai/ghostwire/handshakes/rdp"
 
 func init() {
 	rdp.RegisterHandshake()

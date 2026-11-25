@@ -1,6 +1,6 @@
 package handshakes
 
-import "github.com/stanford-esrg/lzr/handshakes/mysql"
+import "github.com/anemon-ai/ghostwire/handshakes/mysql"
 
 func init() {
 	mysql.RegisterHandshake()

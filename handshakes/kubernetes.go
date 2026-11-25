@@ -1,6 +1,6 @@
 package handshakes
 
-import "github.com/stanford-esrg/lzr/handshakes/kubernetes"
+import "github.com/anemon-ai/ghostwire/handshakes/kubernetes"
 
 func init() {
 	kubernetes.RegisterHandshake()

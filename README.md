@@ -1,29 +1,39 @@
-LZR
+Ghostwire
 =========
 
-LZR quickly detects and fingerprints unexpected services running on unexpected ports by working with [ZMap](https://github.com/zmap/zmap). LZR can detect up to 18 unique protocols simultaneously with just two extra packets and can fingerprint over 35 different protocols. 
+Fast service identification on any port, with modern TLS 1.2/1.3 fingerprinting.
 
-To learn more about LZR's system and performance, check out the original [paper](https://lizizhikevich.github.io/assets/papers/lzr.pdf) appearing at [USENIX Security '21](https://www.usenix.org/conference/usenixsecurity21). To use LZR to fingerprint services across all 65K ports, check out [GPS](https://github.com/stanford-esrg/gps).  
+Ghostwire is a fork of [LZR](https://github.com/stanford-esrg/lzr) by the Stanford Empirical Security Research Group, maintained by [Anemon](https://github.com/anemon-ai). LZR works with [ZMap](https://github.com/zmap/zmap) to detect and fingerprint unexpected services on unexpected ports with very few extra packets. The design is described in the original [paper](https://lizizhikevich.github.io/assets/papers/lzr.pdf) (USENIX Security '21).
+
+### Changes from LZR
+
+Work in progress. Planned:
+
+- Updated Go toolchain and dependencies
+- Bug fixes and performance work from a full code review
+- Modern TLS probing: TLS 1.3, current cipher suites, groups and signature algorithms, SNI and ALPN
+
+Output remains compatible with LZR's JSON format unless stated otherwise.
 
 ## Building
 
-Install and set up [ZMap](https://github.com/zmap/zmap). If also performing full L7 handshakes, set up [ZGrab](https://github.com/zmap/zgrab2).
-
-Set up `$GOPATH` (see https://golang.org/doc/code.html).
+With Docker:
 ```
-$ go get github.com/stanford-esrg/lzr
-$ cd $GOPATH/src/github.com/stanford-esrg/lzr
+$ docker build -t ghostwire .
 ```
 
-LZR intercepts connections which ZMap opens; in order to ensure that the kernel does not interfere with LZR, LZR requires a source-ip to be specified for which the kernel drops all RSTs for traffic targeted to the source-ip. The chosen source-ip&mdash;which both ZMap and LZR will use&mdash;should be passed in as a parameter to make, so the appropriate iptables rule can be set.
+Native (Go and libpcap headers required):
 ```
-$ make all source-ip=256.256.256.256
+$ make
 ```
 
-It works the same for the IPv6 as the script determines whether the source IP is a IPv4 address or not by checking the ``.`` character within the source IP string. If IPv6, it uses ``ip6tables`` rather than ``iptables``.
+Ghostwire handles TCP sessions the kernel did not open, so the kernel must not send RSTs for the source IP used by ZMap and Ghostwire. The rule is kept separate from the build:
 ```
-$ make all source-ip=ffff:ffff:ffff:ffff::ffff
+$ make rst-drop source-ip=192.0.2.10          # IPv4 -> iptables
+$ make rst-drop source-ip=2001:db8::10        # IPv6 -> ip6tables
+$ make rst-drop-remove source-ip=192.0.2.10   # remove it after the scan
 ```
+If also performing full L7 handshakes, set up [ZGrab2](https://github.com/zmap/zgrab2).
 
 ## Usage
 
@@ -32,7 +42,7 @@ To fingerprint unexpected services on an random port (9002):
 ```
 sudo zmap --target-port=9002 --output-filter="success = 1 && repeat = 0" \
 -f "saddr,daddr,sport,dport,seqnum,acknum,window" -O json --source-ip=$source-ip | \
-sudo ./lzr --handshakes http,tls
+sudo ./ghostwire --handshakes http,tls
 ```
 
 To complete full L7 handshakes of unexpected services on an random port (9002), substitute ``port=x`` in ``etc/all.ini`` with ``port=9002`` and run the following command:
@@ -40,14 +50,14 @@ To complete full L7 handshakes of unexpected services on an random port (9002), 
 ```
 sudo zmap --target-port=9002 --output-filter="success = 1 && repeat = 0" \
 -f "saddr,daddr,sport,dport,seqnum,acknum,window" -O json --source-ip=$source-ip | \
-sudo ./lzr --handshakes wait,http,tls -feedZGrab | \
+sudo ./ghostwire --handshakes wait,http,tls -feedZGrab | \
 zgrab multiple -c etc/all.ini 
 ```
 
-To scan a custom list of IP:Port (i.e., using LZR rather than ZMap to open connections):
+To scan a custom list of IP:Port (i.e., using Ghostwire rather than ZMap to open connections):
 
 ```
-sudo ./lzr --handshakes http -sendSYNs -sourceIP $source-ip -gatewayMac $gateway -rate $PACKETS_PER_SECOND <services_list
+sudo ./ghostwire --handshakes http -sendSYNs -sourceIP $source-ip -gatewayMac $gateway -rate $PACKETS_PER_SECOND <services_list
 ```
 
 The expected input format of an example services list is:
@@ -56,19 +66,19 @@ The expected input format of an example services list is:
 2.2.2.2:80
 ```
 
-To scan a sample of IP:Port from ZMap's dryrun option (i.e., ZMap still determines which IP:Port we use but LZR opens the connection):
+To scan a sample of IP:Port from ZMap's dryrun option (i.e., ZMap still determines which IP:Port we use but Ghostwire opens the connection):
 ```
-sudo zmap --target-port=9002 -O - --source-ip=$source-ip --dryrun | sudo ./lzr --handshakes http -dryrun -sourceIP $source-ip -gatewayMac $gateway
+sudo zmap --target-port=9002 -O - --source-ip=$source-ip --dryrun | sudo ./ghostwire --handshakes http -dryrun -sourceIP $source-ip -gatewayMac $gateway
 ```
 
 ### IPv6
-For IPv6, you could just set the ``--ipv6`` flag, and the LZR will switch to IPv6 mode.
+For IPv6, you could just set the ``--ipv6`` flag, and Ghostwire will switch to IPv6 mode.
 
 ## Flags
 ```
-$ ./lzr --help
+$ ./ghostwire --help
 
-Usage of ./lzr:
+Usage of ./ghostwire:
   -cpuprofile string
     	write cpu profile to file
   -d	debug printing on
@@ -115,22 +125,13 @@ Usage of ./lzr:
 #### Caveats for specific features
 Acking Firewall Filtering (-haf): If a host responds both on the expected port and on the random ephemeral port, whichever response comes first will dictate whether the host is marked as having an ACKing firewall. 
 
-## LZR's Algorithm
+## Algorithm (inherited from LZR)
 
 ![](etc/LZRFlow.png)
 
 ## License and Copyright
 
-Copyright 2020 The Board of Trustees of The Leland Stanford Junior University
+Ghostwire is licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
+Original work: Copyright 2020 The Board of Trustees of The Leland Stanford Junior University.
+Modifications: Copyright 2026 Anemon.

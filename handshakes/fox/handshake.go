@@ -1,12 +1,12 @@
 package fox
 
 import (
-	"github.com/stanford-esrg/lzr"
+	"github.com/anemon-ai/ghostwire"
 	"encoding/hex"
 	"strings"
 )
 
-// Handshake implements the lzr.Handshake interface
+// Handshake implements the ghostwire.Handshake interface
 type HandshakeMod struct {
 }
 
@@ -46,6 +46,6 @@ func (h *HandshakeMod) Verify( data string ) string {
 
 func RegisterHandshake() {
 	var h HandshakeMod
-	lzr.AddHandshake( "fox", &h )
+	ghostwire.AddHandshake( "fox", &h )
 }
 

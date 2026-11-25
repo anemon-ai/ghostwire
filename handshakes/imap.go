@@ -1,6 +1,6 @@
 package handshakes
 
-import "github.com/stanford-esrg/lzr/handshakes/imap"
+import "github.com/anemon-ai/ghostwire/handshakes/imap"
 
 func init() {
 	imap.RegisterHandshake()

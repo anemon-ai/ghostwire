@@ -1,6 +1,6 @@
 package handshakes
 
-import "github.com/stanford-esrg/lzr/handshakes/telnet"
+import "github.com/anemon-ai/ghostwire/handshakes/telnet"
 
 func init() {
 	telnet.RegisterHandshake()

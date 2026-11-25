@@ -1,6 +1,6 @@
 package handshakes
 
-import "github.com/stanford-esrg/lzr/handshakes/ipmi"
+import "github.com/anemon-ai/ghostwire/handshakes/ipmi"
 
 func init() {
 	ipmi.RegisterHandshake()

@@ -1,4 +1,4 @@
-module github.com/stanford-esrg/lzr
+module github.com/anemon-ai/ghostwire
 
 go 1.23.0
 

@@ -1,6 +1,6 @@
 package handshakes
 
-import "github.com/stanford-esrg/lzr/handshakes/dns"
+import "github.com/anemon-ai/ghostwire/handshakes/dns"
 
 func init() {
 	dns.RegisterHandshake()

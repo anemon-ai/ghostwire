@@ -1,6 +1,6 @@
 package handshakes
 
-import "github.com/stanford-esrg/lzr/handshakes/modbus"
+import "github.com/anemon-ai/ghostwire/handshakes/modbus"
 
 func init() {
 	modbus.RegisterHandshake()

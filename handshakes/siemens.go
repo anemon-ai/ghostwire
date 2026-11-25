@@ -1,6 +1,6 @@
 package handshakes
 
-import "github.com/stanford-esrg/lzr/handshakes/siemens"
+import "github.com/anemon-ai/ghostwire/handshakes/siemens"
 
 func init() {
 	siemens.RegisterHandshake()

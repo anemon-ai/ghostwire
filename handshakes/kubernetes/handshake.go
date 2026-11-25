@@ -3,11 +3,11 @@ package kubernetes
 import (
 	"strings"
 	//"fmt"
-	"github.com/stanford-esrg/lzr"
+	"github.com/anemon-ai/ghostwire"
 	"math/rand"
 )
 
-// Handshake implements the lzr.Handshake interface
+// Handshake implements the ghostwire.Handshake interface
 type HandshakeMod struct {
 }
 
@@ -34,6 +34,6 @@ func (h *HandshakeMod) Verify( data string ) string {
 
 func RegisterHandshake() {
 	var h HandshakeMod
-	lzr.AddHandshake( "kubernetes", &h )
+	ghostwire.AddHandshake( "kubernetes", &h )
 }
 

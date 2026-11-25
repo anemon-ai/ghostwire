@@ -1,6 +1,6 @@
 package handshakes
 
-import "github.com/stanford-esrg/lzr/handshakes/postgres"
+import "github.com/anemon-ai/ghostwire/handshakes/postgres"
 
 func init() {
 	postgres.RegisterHandshake()

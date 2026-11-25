@@ -5,10 +5,10 @@ import (
 	"net/http/httputil"
 	"strings"
 
-	"github.com/stanford-esrg/lzr"
+	"github.com/anemon-ai/ghostwire"
 )
 
-// Handshake implements the lzr.Handshake interface
+// Handshake implements the ghostwire.Handshake interface
 type HandshakeMod struct {
 }
 
@@ -16,7 +16,7 @@ func (h *HandshakeMod) GetData(dst string) []byte {
 
 	req, _ := http.NewRequest("POST", "/ipp", nil)
 	req.Host = dst
-	if lzr.IPv6Enabled() {
+	if ghostwire.IPv6Enabled() {
 		req.Header.Add("Host", "["+dst+"]")
 	} else {
 		req.Header.Add("Host", dst)
@@ -45,5 +45,5 @@ func (h *HandshakeMod) Verify(data string) string {
 
 func RegisterHandshake() {
 	var h HandshakeMod
-	lzr.AddHandshake("ipp", &h)
+	ghostwire.AddHandshake("ipp", &h)
 }

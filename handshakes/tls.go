@@ -1,6 +1,6 @@
 package handshakes
 
-import "github.com/stanford-esrg/lzr/handshakes/tls"
+import "github.com/anemon-ai/ghostwire/handshakes/tls"
 
 func init() {
 	tls.RegisterHandshake()

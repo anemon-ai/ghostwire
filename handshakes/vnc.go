@@ -1,6 +1,6 @@
 package handshakes
 
-import "github.com/stanford-esrg/lzr/handshakes/vnc"
+import "github.com/anemon-ai/ghostwire/handshakes/vnc"
 
 func init() {
 	vnc.RegisterHandshake()

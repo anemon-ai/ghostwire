@@ -1,6 +1,6 @@
 package handshakes
 
-import "github.com/stanford-esrg/lzr/handshakes/http"
+import "github.com/anemon-ai/ghostwire/handshakes/http"
 
 func init() {
 	http.RegisterHandshake()

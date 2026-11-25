@@ -1,6 +1,6 @@
 package handshakes
 
-import "github.com/stanford-esrg/lzr/handshakes/ipp"
+import "github.com/anemon-ai/ghostwire/handshakes/ipp"
 
 func init() {
 	ipp.RegisterHandshake()

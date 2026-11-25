@@ -1,13 +1,13 @@
 package ssh
 
 import (
-	"github.com/stanford-esrg/lzr"
+	"github.com/anemon-ai/ghostwire"
 	//"unicode"
 	"strings"
 	"unicode/utf8"
 )
 
-// Handshake implements the lzr.Handshake interface
+// Handshake implements the ghostwire.Handshake interface
 type HandshakeMod struct {
 }
 
@@ -32,7 +32,7 @@ func (h *HandshakeMod) Verify( data string ) string {
 
 func RegisterHandshake() {
 	var h HandshakeMod
-	lzr.AddHandshake( "ssh", &h )
+	ghostwire.AddHandshake( "ssh", &h )
 }
 
 //more efficient string toLower

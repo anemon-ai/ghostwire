@@ -2,10 +2,10 @@ package ipmi
 
 import (
 	"bytes"
-	"github.com/stanford-esrg/lzr"
+	"github.com/anemon-ai/ghostwire"
 )
 
-// Handshake implements the lzr.Handshake interface
+// Handshake implements the ghostwire.Handshake interface
 type HandshakeMod struct {
 }
 
@@ -44,6 +44,6 @@ func (h *HandshakeMod) Verify( data string ) string {
 
 func RegisterHandshake() {
 	var h HandshakeMod
-	lzr.AddHandshake( "ipmi", &h )
+	ghostwire.AddHandshake( "ipmi", &h )
 }
 

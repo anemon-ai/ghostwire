@@ -1,6 +1,6 @@
 package handshakes
 
-import "github.com/stanford-esrg/lzr/handshakes/ftp"
+import "github.com/anemon-ai/ghostwire/handshakes/ftp"
 
 func init() {
 	ftp.RegisterHandshake()

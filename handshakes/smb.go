@@ -1,6 +1,6 @@
 package handshakes
 
-import "github.com/stanford-esrg/lzr/handshakes/smb"
+import "github.com/anemon-ai/ghostwire/handshakes/smb"
 
 func init() {
 	smb.RegisterHandshake()

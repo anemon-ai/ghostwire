@@ -1,6 +1,6 @@
 package handshakes
 
-import "github.com/stanford-esrg/lzr/handshakes/smtp"
+import "github.com/anemon-ai/ghostwire/handshakes/smtp"
 
 func init() {
 	smtp.RegisterHandshake()

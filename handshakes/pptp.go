@@ -1,6 +1,6 @@
 package handshakes
 
-import "github.com/stanford-esrg/lzr/handshakes/pptp"
+import "github.com/anemon-ai/ghostwire/handshakes/pptp"
 
 func init() {
 	pptp.RegisterHandshake()

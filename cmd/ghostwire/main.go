@@ -1,8 +1,8 @@
 package main
 
 import (
-	"github.com/stanford-esrg/lzr/bin"
-	_ "github.com/stanford-esrg/lzr/handshakes"
+	"github.com/anemon-ai/ghostwire/bin"
+	_ "github.com/anemon-ai/ghostwire/handshakes"
 )
 
 // main wraps the "true" main, bin.LZRMain()

@@ -9,7 +9,7 @@ import (
 	"runtime/pprof"
 	"sync"
 
-	"github.com/stanford-esrg/lzr"
+	"github.com/anemon-ai/ghostwire"
 )
 
 func LZRMain() {
@@ -19,7 +19,7 @@ func LZRMain() {
 	start := time.Now()
 
 	//read in config
-	options, ok := lzr.Parse()
+	options, ok := ghostwire.Parse()
 	if !ok {
 		fmt.Fprintln(os.Stderr, "Failed to parse command line options, exiting.")
 		return
@@ -36,17 +36,17 @@ func LZRMain() {
 	}
 
 	//initalize
-	ipMeta := lzr.ConstructPacketStateMap(options)
-	f := lzr.InitFile(options.Filename)
-	lzr.InitParams()
+	ipMeta := ghostwire.ConstructPacketStateMap(options)
+	f := ghostwire.InitFile(options.Filename)
+	ghostwire.InitParams()
 
-	writingQueue := lzr.ConstructWritingQueue(options.Workers)
-	pcapIncoming := lzr.ConstructPcapRoutine(options.Workers)
-	timeoutQueue := lzr.ConstructTimeoutQueue(options.Workers)
-	retransmitQueue := lzr.ConstructRetransmitQueue(options.Workers)
-	timeoutIncoming := lzr.PollTimeoutRoutine(
+	writingQueue := ghostwire.ConstructWritingQueue(options.Workers)
+	pcapIncoming := ghostwire.ConstructPcapRoutine(options.Workers)
+	timeoutQueue := ghostwire.ConstructTimeoutQueue(options.Workers)
+	retransmitQueue := ghostwire.ConstructRetransmitQueue(options.Workers)
+	timeoutIncoming := ghostwire.PollTimeoutRoutine(
 		&ipMeta, timeoutQueue, retransmitQueue, options.Workers, options.Timeout, options.RetransmitSec)
-	incoming := lzr.ConstructIncomingRoutine(options.Workers)
+	incoming := ghostwire.ConstructIncomingRoutine(options.Workers)
 	var incomingDone sync.WaitGroup
 	incomingDone.Add(options.Workers)
 	done := false
@@ -79,7 +79,7 @@ func LZRMain() {
 				// does not empty all the way
 				var infiniteLoop = false
 				var lastIpMetaSize = ipMeta.Count()
-				var intervalLoop = options.Timeout * lzr.NumHandshakes() * 2
+				var intervalLoop = options.Timeout * ghostwire.NumHandshakes() * 2
 				go func() {
 					defer wgForHandshakeComplete.Done()
 					for {
@@ -120,17 +120,17 @@ func LZRMain() {
 			}
 
 			for input := range incoming {
-				if lzr.ReadZMap() {
+				if ghostwire.ReadZMap() {
 					toACK := true
 					toPUSH := false
 					if !ipMeta.MetaContains(input) {
-						lzr.SendAck(options, input, &ipMeta, timeoutQueue,
-							retransmitQueue, writingQueue, toACK, toPUSH, lzr.ACK)
+						ghostwire.SendAck(options, input, &ipMeta, timeoutQueue,
+							retransmitQueue, writingQueue, toACK, toPUSH, ghostwire.ACK)
 						ipMeta.FinishProcessing(input)
 					}
 				} else {
 					if !ipMeta.MetaContains(input) {
-						lzr.SendSyn(input, &ipMeta, timeoutQueue)
+						ghostwire.SendSyn(input, &ipMeta, timeoutQueue)
 						ipMeta.FinishProcessing(input)
 					}
 				}
@@ -156,7 +156,7 @@ func LZRMain() {
 					pcapIncoming <- input
 					continue
 				}
-				lzr.HandlePcap(options, input, &ipMeta, timeoutQueue,
+				ghostwire.HandlePcap(options, input, &ipMeta, timeoutQueue,
 					retransmitQueue, writingQueue)
 				ipMeta.FinishProcessing(input)
 				//fmt.Println("finished pcap:")
@@ -180,7 +180,7 @@ func LZRMain() {
 					timeoutIncoming <- input
 					continue
 				}
-				lzr.HandleTimeout(options, input, &ipMeta, timeoutQueue, retransmitQueue, writingQueue)
+				ghostwire.HandleTimeout(options, input, &ipMeta, timeoutQueue, retransmitQueue, writingQueue)
 				ipMeta.FinishProcessing(input)
 			}
 		}(i)
@@ -211,7 +211,7 @@ func LZRMain() {
 			f.F.Flush()
 			t := time.Now()
 			elapsed := t.Sub(start)
-			lzr.Summarize(elapsed)
+			ghostwire.Summarize(elapsed)
 			return
 		}
 	}

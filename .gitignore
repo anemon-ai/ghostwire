@@ -3,7 +3,6 @@
 tmp
 temp
 *.csv
-LZR
-lzr
-cmd/lzr/lzr
 data/
+/ghostwire
+cmd/ghostwire/ghostwire

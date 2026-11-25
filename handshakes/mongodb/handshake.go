@@ -4,10 +4,10 @@ import (
     "gopkg.in/mgo.v2/bson"
     "encoding/binary"
 	"strings"
-	"github.com/stanford-esrg/lzr"
+	"github.com/anemon-ai/ghostwire"
 )
 
-// Handshake implements the lzr.Handshake interface
+// Handshake implements the ghostwire.Handshake interface
 type HandshakeMod struct {
 }
 
@@ -56,5 +56,5 @@ func (h *HandshakeMod) Verify( data string ) string {
 
 func RegisterHandshake() {
     var h HandshakeMod
-    lzr.AddHandshake( "mongodb",&h )
+    ghostwire.AddHandshake( "mongodb",&h )
 }

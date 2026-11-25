@@ -1,6 +1,6 @@
 package handshakes
 
-import "github.com/stanford-esrg/lzr/handshakes/amqp"
+import "github.com/anemon-ai/ghostwire/handshakes/amqp"
 
 func init() {
 	amqp.RegisterHandshake()

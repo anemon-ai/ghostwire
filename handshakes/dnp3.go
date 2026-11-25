@@ -1,6 +1,6 @@
 package handshakes
 
-import "github.com/stanford-esrg/lzr/handshakes/dnp3"
+import "github.com/anemon-ai/ghostwire/handshakes/dnp3"
 
 func init() {
 	dnp3.RegisterHandshake()
