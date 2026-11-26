@@ -209,8 +209,6 @@ func convertFromInputListToPacket(input string) *packet_metadata {
 	sport, err := strconv.Atoi(sport_s)
 	if err != nil {
 		panic(err)
-		panic("Wrong input list format")
-		panic("BAD STUFF IS ABOUT TO HAPPEN")
 	}
 	if getHostMacAddr() == "" {
 		panic("Gateway Mac Address required")

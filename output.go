@@ -17,7 +17,6 @@ package ghostwire
 
 import (
 	"encoding/json"
-	"log"
 	"os"
 	"bufio"
 	"time"
@@ -106,13 +105,11 @@ func ( f *output_file ) Record( packet *packet_metadata, handshakes []string ) {
 	if err != nil {
 		f.F.Flush()
 		panic(err)
-		log.Fatal(err)
 	}
 	_,err = (f.F).WriteString( "\n" )
 	if err != nil {
 		f.F.Flush()
 		panic(err)
-		log.Fatal(err)
 	}
 	return
 }
@@ -127,7 +124,6 @@ func InitFile( fname string ) *output_file {
 		file, err := os.OpenFile( fname, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0777 )
 		if err != nil {
 			panic(err)
-			log.Fatal(err)
 		}
 		f = file
 	}

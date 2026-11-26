@@ -16,7 +16,6 @@ limitations under the License.
 package ghostwire
 
 import (
-	"log"
 
 	"github.com/google/gopacket"
 	"github.com/google/gopacket/pcap"
@@ -146,7 +145,6 @@ func ConstructPcapRoutine(workers int) chan *packet_metadata {
 	handle, err = pcap.OpenLive(getDevice(), snapshot_len, promiscuous, pcap.BlockForever) //1*time.Second)
 	if err != nil {
 		panic(err)
-		log.Fatal(err)
 	}
 	//set to filter out zmap syn packets (just syn)
 	filter := "tcp[tcpflags] != tcp-syn"
@@ -156,7 +154,6 @@ func ConstructPcapRoutine(workers int) chan *packet_metadata {
 	err := handle.SetBPFFilter(filter)
 	if err != nil {
 		panic(err)
-		log.Fatal(err)
 	}
 
 	for i := 0; i < workers; i++ {
