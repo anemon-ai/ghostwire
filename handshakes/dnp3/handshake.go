@@ -1,33 +1,30 @@
 package dnp3
 
 import (
+	"encoding/binary"
 	"github.com/anemon-ai/ghostwire"
-    "encoding/binary"
 )
 
 // Handshake implements the ghostwire.Handshake interface
 type HandshakeMod struct {
 }
 
-
-
-func (h *HandshakeMod) GetData( dst string ) []byte {
-    return  GetFirstData()
+func (h *HandshakeMod) GetData(dst string) []byte {
+	return GetFirstData()
 }
 
-func (h *HandshakeMod) Verify( data string ) string {
+func (h *HandshakeMod) Verify(data string) string {
 
-    data_bytes := []byte(data)
-    if len(data_bytes) >= 10 && binary.BigEndian.Uint16(data_bytes[0:2]) == 0x0564 {
-        return "dnp3"
-    }
+	data_bytes := []byte(data)
+	if len(data_bytes) >= 10 && binary.BigEndian.Uint16(data_bytes[0:2]) == 0x0564 {
+		return "dnp3"
+	}
 
-    return ""
+	return ""
 
 }
 
 func RegisterHandshake() {
 	var h HandshakeMod
-	ghostwire.AddHandshake( "dnp3", &h )
+	ghostwire.AddHandshake("dnp3", &h)
 }
-

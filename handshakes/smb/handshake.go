@@ -1,31 +1,29 @@
 package smb
 
 import (
+	"encoding/hex"
 	"github.com/anemon-ai/ghostwire"
 	"strings"
-	"encoding/hex"
 )
 
 // Handshake implements the ghostwire.Handshake interface
 type HandshakeMod struct {
 }
 
-func (h *HandshakeMod) GetData( dst string ) []byte {
+func (h *HandshakeMod) GetData(dst string) []byte {
 	datas := "00000027ff534d427200000000000000000000000000000000000000000e00024e54204c4d20302e313200"
-	data, _:= hex.DecodeString(datas)
-	//data := []byte("\x00\x6d\x00\x00\x01\x00\x00\x00\x01\x38\x01\x2c \x00\x6d\x00\x00\x01\x00\x00\x00\x01\x38\x01\x2c")
-    return data
+	data, _ := hex.DecodeString(datas)
+	return data
 }
 
-func (h *HandshakeMod) Verify( data string ) string {
-	if strings.Contains( data, "SMB" ) {
-         return "smb"
+func (h *HandshakeMod) Verify(data string) string {
+	if strings.Contains(data, "SMB") {
+		return "smb"
 	}
-    return ""
+	return ""
 }
 
 func RegisterHandshake() {
 	var h HandshakeMod
-	ghostwire.AddHandshake( "smb", &h )
+	ghostwire.AddHandshake("smb", &h)
 }
-

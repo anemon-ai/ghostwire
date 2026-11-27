@@ -9,22 +9,21 @@ import (
 type HandshakeMod struct {
 }
 
-func (h *HandshakeMod) GetData( dst string ) []byte {
+func (h *HandshakeMod) GetData(dst string) []byte {
 	data := []byte("OPTIONS / RTSP/1.0\r\n\r\n")
-    return data
+	return data
 }
 
-func (h *HandshakeMod) Verify( data string ) string {
+func (h *HandshakeMod) Verify(data string) string {
 
-    if strings.Contains( data, "RTSP" ){
-         return "rtsp"
-    }
-    return ""
+	if strings.Contains(data, "RTSP") {
+		return "rtsp"
+	}
+	return ""
 
 }
 
 func RegisterHandshake() {
 	var h HandshakeMod
-	ghostwire.AddHandshake( "rtsp", &h )
+	ghostwire.AddHandshake("rtsp", &h)
 }
-

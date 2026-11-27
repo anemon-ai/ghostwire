@@ -9,20 +9,19 @@ import (
 type HandshakeMod struct {
 }
 
-//server first protocol
-func (h *HandshakeMod) GetData( dst string ) []byte {
-    return []byte("")
+// server first protocol
+func (h *HandshakeMod) GetData(dst string) []byte {
+	return []byte("")
 }
 
-func (h *HandshakeMod) Verify( data string ) string {
-	if strings.Contains( data, "RFB" ) {
-         return "vnc"
+func (h *HandshakeMod) Verify(data string) string {
+	if strings.Contains(data, "RFB") {
+		return "vnc"
 	}
-    return ""
+	return ""
 }
 
 func RegisterHandshake() {
 	var h HandshakeMod
-	ghostwire.AddHandshake( "vnc", &h )
+	ghostwire.AddHandshake("vnc", &h)
 }
-

@@ -8,17 +8,16 @@ import (
 type HandshakeMod struct {
 }
 
-func (h *HandshakeMod) GetData( dst string ) []byte {
+func (h *HandshakeMod) GetData(dst string) []byte {
 	data := []byte("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n")
-    return data
+	return data
 }
 
-func (h *HandshakeMod) Verify( data string ) string {
-    return ""
+func (h *HandshakeMod) Verify(data string) string {
+	return ""
 }
 
 func RegisterHandshake() {
 	var h HandshakeMod
-	ghostwire.AddHandshake( "newlines50", &h )
+	ghostwire.AddHandshake("newlines50", &h)
 }
-

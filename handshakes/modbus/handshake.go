@@ -9,17 +9,17 @@ import (
 type HandshakeMod struct {
 }
 
-func (h *HandshakeMod) GetData( dst string ) []byte {
+func (h *HandshakeMod) GetData(dst string) []byte {
 
-	data := []byte{0x5a,0x47,0x00,0x00,0x00,0x05,0x00,0x2b,0x0e,0x01,0x00}
-    return data
+	data := []byte{0x5a, 0x47, 0x00, 0x00, 0x00, 0x05, 0x00, 0x2b, 0x0e, 0x01, 0x00}
+	return data
 }
 
-func (h *HandshakeMod) Verify( data string ) string {
+func (h *HandshakeMod) Verify(data string) string {
 	if len([]byte(data)) < 4 {
 		return ""
 	}
-	if bytes.Equal([]byte(data[0:4]),[]byte{0x5a,0x47,0x00,0x00}) {
+	if bytes.Equal([]byte(data[0:4]), []byte{0x5a, 0x47, 0x00, 0x00}) {
 		return "modbus"
 	}
 	return ""
@@ -28,6 +28,5 @@ func (h *HandshakeMod) Verify( data string ) string {
 
 func RegisterHandshake() {
 	var h HandshakeMod
-	ghostwire.AddHandshake( "modbus", &h )
+	ghostwire.AddHandshake("modbus", &h)
 }
-

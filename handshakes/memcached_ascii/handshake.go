@@ -9,14 +9,14 @@ import (
 type HandshakeMod struct {
 }
 
-func (h *HandshakeMod) GetData( dst string ) []byte {
+func (h *HandshakeMod) GetData(dst string) []byte {
 	data := []byte("stats\r\n")
-    return data
+	return data
 }
 
-func (h *HandshakeMod) Verify( data string ) string {
-    if strings.Contains( data, "STAT" ) &&
-		strings.Contains( data, "pid" ){
+func (h *HandshakeMod) Verify(data string) string {
+	if strings.Contains(data, "STAT") &&
+		strings.Contains(data, "pid") {
 		return "memcached_ascii"
 	}
 	return ""
@@ -24,6 +24,5 @@ func (h *HandshakeMod) Verify( data string ) string {
 
 func RegisterHandshake() {
 	var h HandshakeMod
-	ghostwire.AddHandshake( "memcached_ascii", &h )
+	ghostwire.AddHandshake("memcached_ascii", &h)
 }
-

@@ -2,7 +2,6 @@ package imap
 
 import (
 	"github.com/anemon-ai/ghostwire"
-	//"unicode"
 	"strings"
 	"unicode/utf8"
 )
@@ -11,12 +10,12 @@ import (
 type HandshakeMod struct {
 }
 
-func (h *HandshakeMod) GetData( dst string ) []byte {
+func (h *HandshakeMod) GetData(dst string) []byte {
 	data := []byte("") // just wait for banner
-    return data
+	return data
 }
 
-func (h *HandshakeMod) Verify( data string ) string {
+func (h *HandshakeMod) Verify(data string) string {
 	if data == "" || !isASCII(data) {
 		return ""
 	} else if strings.HasPrefix(data, "+OK") || strings.HasPrefix(data, "-ERR") {
@@ -25,29 +24,29 @@ func (h *HandshakeMod) Verify( data string ) string {
 		return ""
 	} else if strings.HasPrefix(data, "* OK") || strings.HasPrefix(data, "* BYE") || strings.HasPrefix(data, "* PREAUTH") {
 		return "imap"
-	} else if strings.Contains( ToLower(data), "imap" ) || strings.Contains( data, "* OK") {
+	} else if strings.Contains(ToLower(data), "imap") || strings.Contains(data, "* OK") {
 		return "imap"
 	}
-    return ""
+	return ""
 }
 
 func RegisterHandshake() {
 	var h HandshakeMod
-	ghostwire.AddHandshake( "imap", &h )
+	ghostwire.AddHandshake("imap", &h)
 }
 
 //more efficient string toLower
 //https://github.com/golang/go/issues/17859
 
 func ToLower(s string) string {
-		b := make([]byte, len(s))
-		for i, c := range s {
-			if c >= 'A' && c <= 'Z' {
-				c += 32
-			}
-			b[i] = byte(c)
+	b := make([]byte, len(s))
+	for i, c := range s {
+		if c >= 'A' && c <= 'Z' {
+			c += 32
 		}
-		return string(b)
+		b[i] = byte(c)
+	}
+	return string(b)
 }
 
 func isASCII(s string) bool {
@@ -58,4 +57,3 @@ func isASCII(s string) bool {
 	}
 	return true
 }
-

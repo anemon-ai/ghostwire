@@ -2,7 +2,6 @@ package ssh
 
 import (
 	"github.com/anemon-ai/ghostwire"
-	//"unicode"
 	"strings"
 	"unicode/utf8"
 )
@@ -11,42 +10,42 @@ import (
 type HandshakeMod struct {
 }
 
-func (h *HandshakeMod) GetData( dst string ) []byte {
+func (h *HandshakeMod) GetData(dst string) []byte {
 	data := []byte("SSH-2.0-Go\r\n")
-    return data
+	return data
 }
 
-func (h *HandshakeMod) Verify( data string ) string {
+func (h *HandshakeMod) Verify(data string) string {
 	if data == "" || !isASCII(data) {
 		return ""
 	}
 
-	dl :=  ToLower(data)
-	if strings.Contains( dl, "ssh" ) &&
-		!strings.Contains( dl, "not implemented") &&
-		!strings.Contains( dl, "bad") {
+	dl := ToLower(data)
+	if strings.Contains(dl, "ssh") &&
+		!strings.Contains(dl, "not implemented") &&
+		!strings.Contains(dl, "bad") {
 		return "ssh"
 	}
-    return ""
+	return ""
 }
 
 func RegisterHandshake() {
 	var h HandshakeMod
-	ghostwire.AddHandshake( "ssh", &h )
+	ghostwire.AddHandshake("ssh", &h)
 }
 
 //more efficient string toLower
 //https://github.com/golang/go/issues/17859
 
 func ToLower(s string) string {
-		b := make([]byte, len(s))
-		for i, c := range s {
-			if c >= 'A' && c <= 'Z' {
-				c += 32
-			}
-			b[i] = byte(c)
+	b := make([]byte, len(s))
+	for i, c := range s {
+		if c >= 'A' && c <= 'Z' {
+			c += 32
 		}
-		return string(b)
+		b[i] = byte(c)
+	}
+	return string(b)
 }
 
 func isASCII(s string) bool {
@@ -57,4 +56,3 @@ func isASCII(s string) bool {
 	}
 	return true
 }
-

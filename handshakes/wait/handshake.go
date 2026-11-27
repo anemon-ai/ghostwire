@@ -8,19 +8,17 @@ import (
 type HandshakeMod struct {
 }
 
-//server first protocol
-func (h *HandshakeMod) GetData( dst string ) []byte {
+// server first protocol
+func (h *HandshakeMod) GetData(dst string) []byte {
 	data := []byte("")
 	return data
 }
 
-func (h *HandshakeMod) Verify( data string ) string {
+func (h *HandshakeMod) Verify(data string) string {
 	return ""
 }
 
-
 func RegisterHandshake() {
 	var h HandshakeMod
-	ghostwire.AddHandshake( "wait", &h )
+	ghostwire.AddHandshake("wait", &h)
 }
-
