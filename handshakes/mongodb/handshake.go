@@ -1,11 +1,16 @@
 package mongodb
 
 import (
-    "gopkg.in/mgo.v2/bson"
     "encoding/binary"
 	"strings"
 	"github.com/anemon-ai/ghostwire"
 )
+
+// isMasterQuery is the BSON document {isMaster: int32(1)}, byte-identical to
+// what mgo.v2's bson.Marshal(bson.M{"isMaster": 1}) produced; kept as a
+// constant so the probe needs no BSON library.
+// Modified by Anemon (2026): removed the gopkg.in/mgo.v2 dependency.
+var isMasterQuery = []byte("\x13\x00\x00\x00\x10isMaster\x00\x01\x00\x00\x00\x00")
 
 // Handshake implements the ghostwire.Handshake interface
 type HandshakeMod struct {
@@ -37,8 +42,7 @@ func getOpQuery(collname string, query []byte) ([]byte) {
 
 func (h *HandshakeMod) GetData( dst string ) []byte {
 
-    query, _ := bson.Marshal(bson.M{ "isMaster": 1 })
-    query_msg := getOpQuery("admin.$cmd", query)
+    query_msg := getOpQuery("admin.$cmd", isMasterQuery)
     return query_msg
 
 }
