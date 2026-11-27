@@ -13,7 +13,7 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 */
-// Modified by Anemon (2026): see NOTICE. Changes in this file: gateway MAC read through its lock.
+// Modified by Anemon (2026): see NOTICE. Changes in this file: SYN options, fixed window, random IP ID with DF, exact RST sequence; gateway MAC read through its lock.
 
 package ghostwire
 
@@ -87,6 +87,8 @@ func constructSYN(p *packet_metadata) []byte {
 			TTL:      64,
 			Protocol: layers.IPProtocolTCP,
 			Version:  4,
+			Id:       randomIPID(),
+			Flags:    layers.IPv4DontFragment,
 		}
 	}
 
@@ -95,8 +97,9 @@ func constructSYN(p *packet_metadata) []byte {
 		DstPort: layers.TCPPort(p.Sport),
 		Seq:     uint32(p.Seqnum),
 		Ack:     uint32(p.Acknum),
-		Window:  uint16(p.Window), //65535,
+		Window:  clientWindow,
 		SYN:     true,
+		Options: synOptions(),
 	}
 
 	buffer := gopacket.NewSerializeBuffer()
@@ -162,6 +165,8 @@ func constructData(handshake Handshake, p *packet_metadata, ack bool, push bool)
 			TTL:      64,
 			Protocol: layers.IPProtocolTCP,
 			Version:  4,
+			Id:       randomIPID(),
+			Flags:    layers.IPv4DontFragment,
 		}
 	}
 
@@ -170,7 +175,7 @@ func constructData(handshake Handshake, p *packet_metadata, ack bool, push bool)
 		DstPort: layers.TCPPort(p.Sport),
 		Seq:     uint32(p.Acknum),
 		Ack:     uint32(p.Seqnum + 1),
-		Window:  uint16(p.Window),
+		Window:  clientWindow,
 		ACK:     ack,
 		PSH:     push,
 	}
@@ -234,16 +239,20 @@ func constructRST(ack *packet_metadata) []byte {
 			TTL:      64,
 			Protocol: layers.IPProtocolTCP,
 			Version:  4,
+			Id:       randomIPID(),
+			Flags:    layers.IPv4DontFragment,
 		}
 	}
 
 	tcpLayer := &layers.TCP{
 		SrcPort: layers.TCPPort(ack.Dport),
 		DstPort: layers.TCPPort(ack.Sport),
-		Seq:     uint32(ack.Acknum), //NOT SURE
-		Ack:     0,
-		Window:  0,
-		RST:     true,
+		// next sequence number: past any probe data still unacknowledged, so
+		// the RST is exact (RFC 5961) rather than merely in the window
+		Seq:    uint32(ack.Acknum + ack.LZRResponseL),
+		Ack:    0,
+		Window: 0,
+		RST:    true,
 	}
 
 	buffer := gopacket.NewSerializeBuffer()

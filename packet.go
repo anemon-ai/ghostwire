@@ -238,9 +238,9 @@ func convertFromInputListToPacket(input string) *packet_metadata {
 		Daddr:          getSourceIP(),
 		Dport:          randInt(32768, 61000, t.UnixNano()),
 		Sport:          sport,
-		Seqnum:         int(math.Mod(float64(t.UnixNano()), 65535)),
+		Seqnum:         randomISN(),
 		Acknum:         0,
-		Window:         65535,
+		Window:         clientWindow,
 		SYN:            true,
 		Timestamp:      t,
 		Counter:        0,
@@ -275,9 +275,9 @@ func createFilterPacket(packet *packet_metadata) *packet_metadata {
 		Daddr:          packet.Daddr,
 		Dport:          int(math.Mod(float64(packet.Dport), 65535) + 1),
 		Sport:          randInt(32768, 61000, t.UnixNano()),
-		Seqnum:         int(math.Mod(float64(t.UnixNano()), 65535)),
+		Seqnum:         randomISN(),
 		Acknum:         0,
-		Window:         packet.Window,
+		Window:         clientWindow,
 		SYN:            true,
 		Timestamp:      t,
 		Counter:        0,
@@ -300,8 +300,9 @@ func (packet *packet_metadata) updatePacketFlow() {
 	packet.HandshakeNum += 1
 	packet.Counter = 0
 	packet.ExpectedRToLZR = SYN_ACK
-	packet.Seqnum = packet.Acknum
+	packet.Seqnum = randomISN()
 	packet.Acknum = 0
+	packet.LZRResponseL = 0
 	packet.Data = ""
 	packet.Fingerprint = ""
 	packet.SYN = false

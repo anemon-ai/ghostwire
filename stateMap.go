@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-// Modified by Anemon (2026): see NOTICE. Changes in this file: data that acknowledges only part of the probe is accepted; state accessors hold the shard lock for every read and change; the stored packet is a copy, never shared with a queue or the output.
+// Modified by Anemon (2026): see NOTICE. Changes in this file: sequence checks modulo 2^32; a closed port's RST to the SYN is accepted; data that acknowledges only part of the probe is accepted; state accessors hold the shard lock for every read and change; the stored packet is a copy, never shared with a queue or the output.
 
 package ghostwire
 
@@ -174,25 +174,28 @@ func (ipMeta *pState) remove(packet *packet_metadata) *packet_metadata {
 	return packet
 }
 
+// verifySA checks a received packet against the stored state, in sequence
+// space arithmetic (modulo 2^32: sequence numbers are random 32-bit values).
 func verifySA(pMap *packet_metadata, pRecv *packet_metadata) bool {
+	seq := func(v int) uint32 { return uint32(v) }
 	if pRecv.SYN && pRecv.ACK {
-		if pRecv.Acknum == pMap.Seqnum+1 {
+		return seq(pRecv.Acknum) == seq(pMap.Seqnum+1)
+	}
+	// a closed port's RST|ACK to our SYN (sequence 0, acknowledging the SYN)
+	if pRecv.RST && pMap.ExpectedRToLZR == SYN_ACK {
+		return seq(pRecv.Acknum) == seq(pMap.Seqnum+1)
+	}
+	if seq(pRecv.Seqnum) == seq(pMap.Seqnum) || seq(pRecv.Seqnum) == seq(pMap.Seqnum+1) {
+		if seq(pRecv.Acknum) == seq(pMap.Acknum+pMap.LZRResponseL) {
 			return true
 		}
-	} else {
-		if (pRecv.Seqnum == (pMap.Seqnum)) || (pRecv.Seqnum == (pMap.Seqnum + 1)) {
-			if pRecv.Acknum == (pMap.Acknum + pMap.LZRResponseL) {
-				return true
-			}
-			if pRecv.Acknum == 0 { // for RSTs
-				return true
-			}
-			// data the server sent before reading all of the probe (a
-			// server-first protocol): it acknowledges none or part of it
-			if len(pRecv.Data) > 0 && pRecv.Acknum >= pMap.Acknum &&
-				pRecv.Acknum < pMap.Acknum+pMap.LZRResponseL {
-				return true
-			}
+		if pRecv.Acknum == 0 { // for RSTs
+			return true
+		}
+		// data the server sent before reading all of the probe (a
+		// server-first protocol): it acknowledges none or part of it
+		if len(pRecv.Data) > 0 && seq(pRecv.Acknum)-seq(pMap.Acknum) < seq(pMap.LZRResponseL) {
+			return true
 		}
 	}
 	return false

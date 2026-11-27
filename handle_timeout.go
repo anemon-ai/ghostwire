@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-// Modified by Anemon (2026): see NOTICE. Changes in this file: formatting only.
+// Modified by Anemon (2026): see NOTICE. Changes in this file: no empty retransmission during wait.
 
 package ghostwire
 
@@ -31,6 +31,15 @@ func HandleTimeout(opts *options, packet *packet_metadata, ipMeta *pState,
 	if (packet.Counter < opts.RetransmitNum) && !packet.HyperACKtive {
 		packet.incrementCounter()
 
+		if (packet.ExpectedRToLZR == ACK || packet.ExpectedRToLZR == DATA) &&
+			waitHandshake(opts, ipMeta.getHandshake(packet)) {
+			// wait sends nothing, so there is nothing to retransmit: keep
+			// the clock running (retransmission plus timeout, as before)
+			packet.updateTimestamp()
+			ipMeta.update(packet)
+			timeoutQueue <- packet.clone()
+			return
+		}
 		if packet.ExpectedRToLZR == ACK || packet.ExpectedRToLZR == DATA {
 			// pass in timeoutQ as retransmitQ to start the timeout clock
 			SendAck(opts, packet, ipMeta, timeoutQueue, timeoutQueue, writingQueue,
@@ -43,5 +52,5 @@ func HandleTimeout(opts *options, packet *packet_metadata, ipMeta *pState,
 	}
 
 	// this handshake timed out
-	handleExpired(opts, packet, ipMeta, timeoutQueue, writingQueue)
+	handleExpired(opts, packet, ipMeta, timeoutQueue, retransmitQueue, writingQueue)
 }

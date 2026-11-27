@@ -14,26 +14,36 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-// Modified by Anemon (2026): see NOTICE. Changes in this file: the result is written after its state is removed (ACKed is final) and as a copy; a filter probe's state is complete before its SYN is sent.
+// Modified by Anemon (2026): see NOTICE. Changes in this file: the result is
+// written after its state is removed (ACKed is final) and as a copy; after a
+// silent wait the next probe goes on the same connection; the ACKing-firewall
+// test runs once per host; a filter probe's state is complete before its SYN.
 
 package ghostwire
 
-func handleExpired(opts *options, packet *packet_metadata, ipMeta *pState,
-	timeoutQueue chan *packet_metadata, writingQueue chan *packet_metadata) {
-
-	// first close the existing connection unless it is already terminated
-	if !(packet.RST && !packet.ACK) && !(packet.ExpectedRToLZR == SYN_ACK) {
-		sendPacket(constructRST(packet))
+// waitHandshake reports whether handshake n sends nothing (wait: listen for a
+// server that speaks first).
+func waitHandshake(opts *options, n int) bool {
+	if n < 0 || n >= len(opts.Handshakes) {
+		return false
 	}
+	h, ok := GetHandshake(opts.Handshakes[n])
+	return ok && len(h.GetData("")) == 0
+}
+
+func handleExpired(opts *options, packet *packet_metadata, ipMeta *pState,
+	timeoutQueue chan *packet_metadata, retransmitQueue chan *packet_metadata,
+	writingQueue chan *packet_metadata) {
 
 	handshakeNum := ipMeta.getHandshake(packet)
 
 	// No more handshakes to try, because:
 	// 1. it was a filter (HAF) packet to begin with
 	// 2. all handshakes were tried
-	// 3. no SYN-ACK
+	// 3. no SYN-ACK (or a RST to the SYN: closed port)
 	if packet.HyperACKtive || (handshakeNum >= (len(opts.Handshakes) - 1)) ||
 		(packet.ExpectedRToLZR == SYN_ACK && !ForceAllHandshakes()) {
+		closeExisting(packet)
 		packet.syncHandshakeNum(handshakeNum)
 		// read before removing: the state is gone afterwards
 		recordedData := ipMeta.getData(packet)
@@ -49,26 +59,48 @@ func handleExpired(opts *options, packet *packet_metadata, ipMeta *pState,
 				addToSummary(packet)
 			}
 		}
-	} else { // try another handshake
-		// record all successful fingerprints when forcing all handshakes
-		if ForceAllHandshakes() && packet.hasData() {
-			packet.syncHandshakeNum(handshakeNum)
-			emit(writingQueue, packet)
-		}
+		return
+	}
 
+	// try another handshake
+
+	// record all successful fingerprints when forcing all handshakes
+	if ForceAllHandshakes() && packet.hasData() {
+		packet.syncHandshakeNum(handshakeNum)
+		emit(writingQueue, packet)
+	}
+
+	if waitHandshake(opts, handshakeNum) && !packet.RST && !packet.FIN &&
+		(packet.ExpectedRToLZR == ACK || packet.ExpectedRToLZR == DATA) {
+		// The server stayed silent on an open connection and nothing was
+		// sent on it: send the next probe on the same connection instead of
+		// a RST and a new SYN.
+		ipMeta.incHandshake(packet)
+		packet.Counter = 0
+		SendAck(opts, packet, ipMeta, timeoutQueue, retransmitQueue, writingQueue, true, true, ACK)
+	} else {
+		closeExisting(packet)
 		packet.updatePacketFlow()
 		ipMeta.incHandshake(packet)
 		SendSyn(packet, ipMeta, timeoutQueue)
+	}
 
-		// also filter for ACKing firewalls (HyperACKtive hosts)
-		if handshakeNum == 0 && HyperACKtiveFiltering() {
-			for i := 0; i < getNumFilters(); i++ {
-				highPortPacket := createFilterPacket(packet)
-				// the probe's state is complete before its SYN leaves, so its
-				// SYN-ACK, handled by another worker, always finds it
-				ipMeta.registerFilter(highPortPacket, 1, packet.Sport)
-				SendSyn(highPortPacket, ipMeta, timeoutQueue)
-			}
+	// also filter for ACKing firewalls (HyperACKtive hosts), once per host
+	if handshakeNum == 0 && HyperACKtiveFiltering() && hafStart(packet.Saddr) {
+		for i := 0; i < getNumFilters(); i++ {
+			highPortPacket := createFilterPacket(packet)
+			// the probe's state is complete before its SYN leaves, so its
+			// SYN-ACK, handled by another worker, always finds it
+			ipMeta.registerFilter(highPortPacket, 1, packet.Sport)
+			SendSyn(highPortPacket, ipMeta, timeoutQueue)
 		}
+	}
+}
+
+// closeExisting resets the connection unless it is already closed or was
+// never opened.
+func closeExisting(packet *packet_metadata) {
+	if !(packet.RST && !packet.ACK) && !(packet.ExpectedRToLZR == SYN_ACK) && !packet.RST {
+		sendPacket(constructRST(packet))
 	}
 }

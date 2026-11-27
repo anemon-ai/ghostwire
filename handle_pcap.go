@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-// Modified by Anemon (2026): see NOTICE. Changes in this file: no exit on a refused send; results reach the writer as copies.
+// Modified by Anemon (2026): see NOTICE. Changes in this file: a closed port's RST ends the target; ACKing-firewall answers counted per host; no exit on a refused send; results reach the writer as copies.
 
 package ghostwire
 
@@ -48,9 +48,10 @@ func HandlePcap(opts *options, packet *packet_metadata, ipMeta *pState, timeoutQ
 
 	isHyperACKtive := ipMeta.getHyperACKtiveStatus(packet)
 	handshakeNum := ipMeta.getHandshake(packet)
+	stored, _ := ipMeta.find(packet)
 
-	// for every ack received, mark as accepting data
-	if (!packet.SYN) && packet.ACK {
+	// for every ack received, mark as accepting data (not a RST to our SYN)
+	if (!packet.SYN) && packet.ACK && !(packet.RST && stored != nil && stored.ExpectedRToLZR == SYN_ACK) {
 		ipMeta.updateAck(packet)
 	}
 	// exit condition
@@ -60,7 +61,7 @@ func HandlePcap(opts *options, packet *packet_metadata, ipMeta *pState, timeoutQ
 
 		// if not stopping here, send off to handleExpired
 		if ForceAllHandshakes() {
-			handleExpired(opts, packet, ipMeta, timeoutQueue, writingQueue)
+			handleExpired(opts, packet, ipMeta, timeoutQueue, retransmitQueue, writingQueue)
 			return
 		}
 
@@ -71,13 +72,18 @@ func HandlePcap(opts *options, packet *packet_metadata, ipMeta *pState, timeoutQ
 	}
 	// closed connection
 	if packet.RST || packet.FIN {
-		handleExpired(opts, packet, ipMeta, timeoutQueue, writingQueue)
+		if stored != nil && stored.ExpectedRToLZR == SYN_ACK {
+			// RST to our SYN: the port is closed, no handshake to try
+			packet.ExpectedRToLZR = SYN_ACK
+		}
+		packet.HyperACKtive = isHyperACKtive
+		handleExpired(opts, packet, ipMeta, timeoutQueue, retransmitQueue, writingQueue)
 		return
 	}
 
 	// maximum filter SYN-ACKs reached? (filterACKs + original ACK + this ack)
 	if handshakeNum == 1 && HyperACKtiveFiltering() && !isHyperACKtive {
-		if ipMeta.getEphemeralRespNum(packet) > getNumFiltersThreshold() {
+		if hafResponses(packet.Saddr) > getNumFiltersThreshold() {
 			closeConnection(packet, ipMeta, writingQueue, true, true)
 			return
 		}
@@ -98,8 +104,7 @@ func HandlePcap(opts *options, packet *packet_metadata, ipMeta *pState, timeoutQ
 		if handshakeNum == 1 && HyperACKtiveFiltering() {
 			// just close and record
 			if isHyperACKtive {
-				parentSport := ipMeta.getParentSport(packet)
-				ipMeta.incEphemeralResp(packet, parentSport)
+				hafResponse(packet.Saddr)
 				closeConnection(packet, ipMeta, writingQueue, false, isHyperACKtive)
 				return
 			}
