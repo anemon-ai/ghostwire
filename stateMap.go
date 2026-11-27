@@ -13,302 +13,204 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 */
+
+// Modified by Anemon (2026): see NOTICE. Changes in this file: state accessors hold the shard lock for every read and change; the stored packet is a copy, never shared with a queue or the output.
+
 package ghostwire
 
 import (
-	"strconv"
 	"fmt"
+	"strconv"
 )
 
-/* keeps state by storing the packet that was received 
- * and within the packet stores the expected response. 
- * storing received as to what was sent b/c want to know
- * perhaps need to wait some more 
- */
-func ConstructPacketStateMap( opts *options ) pState {
-	ipMeta := NewpState()
-	return ipMeta
+// packet_state is the per-connection state, keyed by remote IP and port.
+type packet_state struct {
+	HandshakeNum     int
+	Ack              bool
+	Data             bool
+	HyperACKtive     bool
+	EphemeralFilters []packet_metadata
+	EphemeralRespNum int
+	ParentSport      int // used for filter packets
+	Packet           *packet_metadata
 }
 
-
-func constructKey( packet *packet_metadata ) string {
-	return packet.Saddr + ":" + strconv.Itoa(packet.Sport) //+ ":" + strconv.Itoa(packet.Dport)
+func ConstructPacketStateMap(opts *options) pState {
+	return NewpState()
 }
 
-func constructParentKey( packet *packet_metadata, parentSport int ) string {
-    return packet.Saddr + ":" + strconv.Itoa(parentSport)
+func constructKey(packet *packet_metadata) string {
+	return packet.Saddr + ":" + strconv.Itoa(packet.Sport)
 }
 
-
-func (ipMeta * pState) metaContains( p * packet_metadata ) bool {
-
-	pKey := constructKey(p)
-	return ipMeta.Has(pKey)
-
+func constructParentKey(packet *packet_metadata, parentSport int) string {
+	return packet.Saddr + ":" + strconv.Itoa(parentSport)
 }
 
-func (ipMeta * pState) MetaContains( p * packet_metadata ) bool {
+func (ipMeta *pState) metaContains(p *packet_metadata) bool {
+	return ipMeta.Has(constructKey(p))
+}
+
+func (ipMeta *pState) MetaContains(p *packet_metadata) bool {
 	return ipMeta.metaContains(p)
 }
 
-
-func (ipMeta * pState) find(p * packet_metadata) ( *packet_metadata, bool ) {
-	pKey := constructKey(p)
-	ps, ok := ipMeta.Get(pKey)
-	if ok {
-		return ps.Packet, ok
-	}
-	return nil,ok
+// find returns a copy of the stored packet.
+func (ipMeta *pState) find(p *packet_metadata) (*packet_metadata, bool) {
+	var out *packet_metadata
+	ok := ipMeta.view(constructKey(p), func(ps *packet_state) {
+		out = ps.Packet.clone()
+	})
+	return out, ok
 }
 
-func (ipMeta * pState) update( p * packet_metadata ) {
+// update stores a copy of p as the connection's current packet.
+func (ipMeta *pState) update(p *packet_metadata) {
+	cp := p.clone()
+	ipMeta.upsert(constructKey(p),
+		func() *packet_state { return &packet_state{} },
+		func(ps *packet_state) { ps.Packet = cp })
+}
 
-	pKey := constructKey(p)
-	ps, ok := ipMeta.Get(pKey)
-	if !ok {
-		ps = &packet_state {
-			Packet: p,
-			Ack: false,
-			HandshakeNum: 0,
-		}
+func (ipMeta *pState) incHandshake(p *packet_metadata) bool {
+	return ipMeta.with(constructKey(p), func(ps *packet_state) { ps.HandshakeNum++ })
+}
+
+func (ipMeta *pState) updateAck(p *packet_metadata) bool {
+	return ipMeta.with(constructKey(p), func(ps *packet_state) { ps.Ack = true })
+}
+
+func (ipMeta *pState) getAck(p *packet_metadata) bool {
+	v := false
+	ipMeta.view(constructKey(p), func(ps *packet_state) { v = ps.Ack })
+	return v
+}
+
+func (ipMeta *pState) incEphemeralResp(p *packet_metadata, sport int) bool {
+	return ipMeta.with(constructParentKey(p, sport), func(ps *packet_state) { ps.EphemeralRespNum++ })
+}
+
+func (ipMeta *pState) getEphemeralRespNum(p *packet_metadata) int {
+	v := 0
+	ipMeta.view(constructKey(p), func(ps *packet_state) { v = ps.EphemeralRespNum })
+	return v
+}
+
+func (ipMeta *pState) getHyperACKtiveStatus(p *packet_metadata) bool {
+	v := false
+	ipMeta.view(constructKey(p), func(ps *packet_state) { v = ps.HyperACKtive })
+	return v
+}
+
+func (ipMeta *pState) setHyperACKtiveStatus(p *packet_metadata) bool {
+	return ipMeta.with(constructKey(p), func(ps *packet_state) { ps.HyperACKtive = true })
+}
+
+func (ipMeta *pState) setParentSport(p *packet_metadata, sport int) bool {
+	return ipMeta.with(constructKey(p), func(ps *packet_state) { ps.ParentSport = sport })
+}
+
+func (ipMeta *pState) getParentSport(p *packet_metadata) int {
+	v := 0
+	ipMeta.view(constructKey(p), func(ps *packet_state) { v = ps.ParentSport })
+	return v
+}
+
+// registerFilter creates the state of an ACKing-firewall filter probe before
+// its SYN is sent, so its SYN-ACK always finds it complete.
+func (ipMeta *pState) registerFilter(p *packet_metadata, handshakeNum int, parentSport int) {
+	cp := p.clone()
+	ipMeta.upsert(constructKey(p),
+		func() *packet_state { return &packet_state{} },
+		func(ps *packet_state) {
+			ps.Packet = cp
+			ps.HandshakeNum = handshakeNum
+			ps.HyperACKtive = true
+			ps.ParentSport = parentSport
+		})
+}
+
+func (ipMeta *pState) recordEphemeral(p *packet_metadata, ephemerals []packet_metadata) bool {
+	return ipMeta.with(constructKey(p), func(ps *packet_state) {
+		ps.EphemeralFilters = append(ps.EphemeralFilters, ephemerals...)
+	})
+}
+
+func (ipMeta *pState) getEphemeralFilters(p *packet_metadata) ([]packet_metadata, bool) {
+	var out []packet_metadata
+	ok := ipMeta.view(constructKey(p), func(ps *packet_state) {
+		out = append([]packet_metadata(nil), ps.EphemeralFilters...)
+	})
+	return out, ok
+}
+
+func (ipMeta *pState) updateData(p *packet_metadata) bool {
+	return ipMeta.with(constructKey(p), func(ps *packet_state) { ps.Data = true })
+}
+
+func (ipMeta *pState) getData(p *packet_metadata) bool {
+	v := false
+	ipMeta.view(constructKey(p), func(ps *packet_state) { v = ps.Data })
+	return v
+}
+
+func (ipMeta *pState) getHandshake(p *packet_metadata) int {
+	v := 0
+	ipMeta.view(constructKey(p), func(ps *packet_state) { v = ps.HandshakeNum })
+	return v
+}
+
+func (ipMeta *pState) incrementCounter(p *packet_metadata) bool {
+	return ipMeta.with(constructKey(p), func(ps *packet_state) { ps.Packet.incrementCounter() })
+}
+
+// remove deletes the connection's state and copies its ACK flag into packet.
+func (ipMeta *pState) remove(packet *packet_metadata) *packet_metadata {
+	if ps := ipMeta.take(constructKey(packet)); ps != nil {
+		packet.ACKed = ps.Ack
 	} else {
-		ps.Packet = p
+		packet.ACKed = false
 	}
-	ipMeta.Insert( pKey, ps )
-}
-
-
-func (ipMeta * pState) incHandshake( p * packet_metadata ) bool {
-	pKey := constructKey(p)
-	ps, ok := ipMeta.Get(pKey)
-	if ok {
-		ps.HandshakeNum += 1
-		ipMeta.Insert( pKey, ps )
-	}
-	return ok
-}
-
-func (ipMeta * pState) updateAck( p * packet_metadata ) bool {
-	pKey := constructKey(p)
-	ps, ok := ipMeta.Get(pKey)
-	if ok {
-		ps.Ack = true
-		ipMeta.Insert( pKey, ps )
-	}
-	return ok
-}
-
-func (ipMeta * pState) getAck( p * packet_metadata ) bool {
-	pKey := constructKey(p)
-	ps, ok := ipMeta.Get(pKey)
-	if ok {
-		return ps.Ack
-	}
-	return false
-}
-
-func (ipMeta * pState) incEphemeralResp( p * packet_metadata, sport int) bool {
-    pKey := constructParentKey(p, sport)
-    ps, ok := ipMeta.Get(pKey)
-    if ok {
-        ps.EphemeralRespNum += 1
-        ipMeta.Insert( pKey, ps )
-    }
-    return ok
-}
-
-
-func (ipMeta * pState) getEphemeralRespNum( p * packet_metadata ) int {
-    pKey := constructKey(p)
-    ps, ok := ipMeta.Get(pKey)
-    if ok {
-        return ps.EphemeralRespNum
-    }
-    return 0
-}
-
-func (ipMeta * pState) getHyperACKtiveStatus( p * packet_metadata ) bool {
-    pKey := constructKey(p)
-    ps, ok := ipMeta.Get(pKey)
-    if ok {
-        return ps.HyperACKtive
-    }
-    return false
-}
-
-func (ipMeta * pState) setHyperACKtiveStatus( p * packet_metadata ) bool {
-    pKey := constructKey(p)
-    ps, ok := ipMeta.Get(pKey)
-    if ok {
-        ps.HyperACKtive = true
-        ipMeta.Insert( pKey, ps )
-    }
-    return ok
-}
-
-func (ipMeta * pState) setParentSport( p * packet_metadata, sport int ) bool {
-    pKey := constructKey(p)
-    ps, ok := ipMeta.Get(pKey)
-    if ok {
-        ps.ParentSport = sport
-        ipMeta.Insert( pKey, ps )
-    }
-    return ok
-}
-
-func (ipMeta * pState) getParentSport( p * packet_metadata) int {
-    pKey := constructKey(p)
-    ps, ok := ipMeta.Get(pKey)
-    if ok {
-        return ps.ParentSport
-	}
-	return 0
-}
-
-
-func (ipMeta * pState) recordEphemeral( p * packet_metadata, ephemerals []packet_metadata ) bool {
-
-    pKey := constructKey(p)
-    ps, ok := ipMeta.Get(pKey)
-    if ok {
-		ps.EphemeralFilters = append( ps.EphemeralFilters, ephemerals... )
-        ipMeta.Insert( pKey, ps )
-    }
-	return ok
-
-}
-
-func (ipMeta * pState) getEphemeralFilters( p * packet_metadata ) ([]packet_metadata, bool) {
-
-    pKey := constructKey(p)
-    ps, ok := ipMeta.Get(pKey)
-    if ok {
-		return ps.EphemeralFilters, ok
-    }
-    return nil, ok
-
-}
-
-func (ipMeta * pState) updateData( p * packet_metadata ) bool {
-    pKey := constructKey(p)
-    ps, ok := ipMeta.Get(pKey)
-    if ok {
-        ps.Data = true
-        ipMeta.Insert( pKey, ps )
-    }
-    return ok
-}
-
-func (ipMeta * pState) getData( p * packet_metadata ) bool {
-    pKey := constructKey(p)
-    ps, ok := ipMeta.Get(pKey)
-    if ok {
-        return ps.Data
-    }
-    return false
-}
-
-
-
-func (ipMeta * pState) getHandshake( p * packet_metadata ) int {
-	pKey := constructKey(p)
-	ps, ok := ipMeta.Get(pKey)
-	if ok {
-		return ps.HandshakeNum
-	}
-	return 0
-}
-
-func (ipMeta * pState) incrementCounter( p * packet_metadata ) bool {
-
-	pKey := constructKey(p)
-	ps, ok := ipMeta.Get(pKey)
-	if !ok {
-		return false
-	}
-	ps.Packet.incrementCounter()
-	ipMeta.Insert( pKey, ps )
-	return true
-
-}
-
-
-func (ipMeta * pState) remove( packet *packet_metadata ) *packet_metadata {
-	packet.ACKed = ipMeta.getAck( packet )
-	packetKey := constructKey(packet)
-	ipMeta.Remove( packetKey )
 	return packet
 }
 
-func verifySA( pMap *packet_metadata, pRecv *packet_metadata ) bool {
-
+func verifySA(pMap *packet_metadata, pRecv *packet_metadata) bool {
 	if pRecv.SYN && pRecv.ACK {
-		if ( pRecv.Acknum == pMap.Seqnum + 1 ) {
+		if pRecv.Acknum == pMap.Seqnum+1 {
 			return true
 		}
 	} else {
-
-		if ((pRecv.Seqnum == ( pMap.Seqnum )) || (pRecv.Seqnum == ( pMap.Seqnum + 1 ))) {
-			if ( pRecv.Acknum == ( pMap.Acknum + pMap.LZRResponseL ) ) {
+		if (pRecv.Seqnum == (pMap.Seqnum)) || (pRecv.Seqnum == (pMap.Seqnum + 1)) {
+			if pRecv.Acknum == (pMap.Acknum + pMap.LZRResponseL) {
 				return true
 			}
-			if pRecv.Acknum == 0 { //for RSTs
+			if pRecv.Acknum == 0 { // for RSTs
 				return true
 			}
 		}
 	}
 	return false
-
 }
 
-//TODO: eventually remove the act of updating packet with hyperactive flag to 
-// another packet func
-func ( ipMeta * pState ) verifyScanningIP( pRecv *packet_metadata ) bool {
-
-	pRecvKey := constructKey(pRecv)
-	//first check that IP itself is being scanned
-	ps, ok := ipMeta.Get(pRecvKey)
+func (ipMeta *pState) verifyScanningIP(pRecv *packet_metadata) bool {
+	pMap, ok := ipMeta.find(pRecv)
 	if !ok {
 		return false
 	}
-	pMap := ps.Packet
-
-	//second check that 4-tuple matches with default packet
-	if (( pMap.Saddr == pRecv.Saddr ) && (pMap.Dport == pRecv.Dport) &&
-		(pMap.Sport == pRecv.Sport) ) {
-
-		if verifySA( pMap, pRecv) {
+	if (pMap.Saddr == pRecv.Saddr) && (pMap.Dport == pRecv.Dport) && (pMap.Sport == pRecv.Sport) {
+		if verifySA(pMap, pRecv) {
 			return true
 		}
 	}
-
-	/*//lets re-query for the ACKtive packets
-	pRecv.HyperACKtive = true
-	pRecvKey = constructKey(pRecv)
-	ps, ok = ipMeta.Get( pRecvKey )
-	if !ok {
-		pRecv.HyperACKtive = false
-		return false
-	}
-	pMap = ps.Packet
-
-	if verifySA( pMap, pRecv) {
-		return true
-	}
-	pRecv.HyperACKtive = false
-	*/
 	if DebugOn() {
 		fmt.Println(pMap.Saddr, "====")
 		fmt.Println("recv seq num:", pRecv.Seqnum)
 		fmt.Println("stored seqnum: ", pMap.Seqnum)
 		fmt.Println("recv ack num:", pRecv.Acknum)
 		fmt.Println("stored acknum: ", pMap.Acknum)
-		fmt.Println("received response length: ",len(pRecv.Data))
-		fmt.Println("stored response length: ",pMap.LZRResponseL)
-		fmt.Println(pMap.Saddr ,"====")
+		fmt.Println("received response length: ", len(pRecv.Data))
+		fmt.Println("stored response length: ", pMap.LZRResponseL)
+		fmt.Println(pMap.Saddr, "====")
 	}
 	return false
-
 }
-
-

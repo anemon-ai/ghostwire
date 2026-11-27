@@ -13,27 +13,19 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 */
+
+// Modified by Anemon (2026): see NOTICE. Changes in this file: no panic on a refused send; the timeout queue gets a copy.
+
 package ghostwire
 
-import (
-	//"fmt"
-)
-
-func SendSyn(packet * packet_metadata, ipMeta * pState,
-	timeoutQueue chan *packet_metadata ) {
-		packet.updateResponse( SYN_ACK )
-		packet.updateTimestamp()
-		ipMeta.update( packet )
-		syn := constructSYN( packet )
-		// send SYN packet if so and start the whole process again
-		err := handle.WritePacketData(syn)
-		if err != nil {
-			panic(err)
-
-		}
-		//wait for a s/a
-		packet.updateTimestamp()
-		ipMeta.FinishProcessing( packet )
-		timeoutQueue <- packet
-
+func SendSyn(packet *packet_metadata, ipMeta *pState,
+	timeoutQueue chan *packet_metadata) {
+	packet.updateResponse(SYN_ACK)
+	packet.updateTimestamp()
+	ipMeta.update(packet)
+	// send SYN packet and start the whole process again
+	sendPacket(constructSYN(packet))
+	// wait for a SYN-ACK
+	packet.updateTimestamp()
+	timeoutQueue <- packet.clone()
 }

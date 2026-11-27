@@ -14,6 +14,8 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
+// Modified by Anemon (2026): see NOTICE. Changes in this file: -queue flag; input format in the help text.
+
 package ghostwire
 
 import (
@@ -52,6 +54,7 @@ var (
 	rate                   *int
 	ipv6Enabled            *bool
 	hafThreshold           *float64
+	queueSize              *int
 )
 
 type options struct {
@@ -85,7 +88,7 @@ type options struct {
 func init() {
 	fname := "default_" + string(time.Now().Format("20060102150405")) + ".json"
 	filename = flag.String("f", fname, "json results output file name, use '-' for standard output")
-	sendSYNs = flag.Bool("sendSYNs", false, "will read input from stdin containing a newline-delimited list of ip:port")
+	sendSYNs = flag.Bool("sendSYNs", false, "read targets from stdin, one per line: ip;port, ip:port or [ipv6]:port")
 	sourceIP = flag.String("sourceIP", "", "source IP to send syn packets with (if using sendSYNs flag)")
 	device = flag.String("sendInterface", "ens8", "network interface to send packets on")
 	mac = flag.String("gatewayMac", "", "gateway Mac Address in format xx:xx:xx:xx:xx:xx")
@@ -105,8 +108,9 @@ func init() {
 	priorityFingerprint = flag.String("priorityFingerprint", "", "fingerprint to prioritize when multiple match")
 	recordOnlyData = flag.Bool("onlyDataRecord", false, "record to file only services that send back data")
 	dryrun = flag.Bool("dryrun", false, "will read output from ZMap's 'dryrun' mode (activates sendSYNs by default)")
-	rate = flag.Int("rate", 1, "number of IP:ports piped in per second if using sendSYNs")
+	rate = flag.Int("rate", 1, "number of targets piped in per second if using sendSYNs")
 	ipv6Enabled = flag.Bool("ipv6", false, "Enable IPv6 support")
+	queueSize = flag.Int("queue", 0, "capacity of each internal queue (0: 256 x -rate, between 1,048,576 and 16,777,216)")
 	hafThreshold = flag.Float64("hafThreshold", 1.0, "weight of active random ephemeral probes required to label ACKing firewalls")
 }
 
@@ -246,7 +250,6 @@ func Parse() (*options, bool) {
 	fmt.Fprintln(os.Stderr, "++Cooldown after completing (s):", *cooldown)
 	fmt.Fprintln(os.Stderr, "++Retransmit Interval (s):", *retransmitSec)
 	fmt.Fprintln(os.Stderr, "++Number of Retransmitions:", *retransmitNum)
-	//fmt.Fprintln(os.Stderr,"port:", *port)
 	return opt, true
 }
 

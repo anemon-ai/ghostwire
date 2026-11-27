@@ -13,45 +13,35 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 */
+
+// Modified by Anemon (2026): see NOTICE. Changes in this file: formatting only.
+
 package ghostwire
 
-import (
-    //"fmt"
-)
+func HandleTimeout(opts *options, packet *packet_metadata, ipMeta *pState,
+	timeoutQueue chan *packet_metadata, retransmitQueue chan *packet_metadata,
+	writingQueue chan *packet_metadata) {
 
+	// already dealt with
+	if !ipMeta.metaContains(packet) {
+		return
+	}
 
-func HandleTimeout( opts *options, packet *packet_metadata, ipMeta * pState,
-	timeoutQueue chan *packet_metadata, retransmitQueue  chan *packet_metadata,
-	writingQueue  chan *packet_metadata ) {
+	// send again with just data (not part of the handshake)
+	if (packet.Counter < opts.RetransmitNum) && !packet.HyperACKtive {
+		packet.incrementCounter()
 
-	//fmt.Println("Handling timeout")
-	//fmt.Println(packet)
-    //if packet has already been dealt with, return
-    if !ipMeta.metaContains( packet ) {
-		//fmt.Println("packet has already been dealt with in handle timeout! returning!")
-        return
-    }
-
-
-    //send again with just data (not apart of handshake)
-    if ( packet.Counter < opts.RetransmitNum ) && !packet.HyperACKtive {
-            packet.incrementCounter()
-
-		if ( packet.ExpectedRToLZR == ACK || packet.ExpectedRToLZR == DATA ) {
+		if packet.ExpectedRToLZR == ACK || packet.ExpectedRToLZR == DATA {
 			// pass in timeoutQ as retransmitQ to start the timeout clock
-			SendAck( opts, packet, ipMeta, timeoutQueue, timeoutQueue, writingQueue,
-					true, !(packet.Counter  == 0), packet.ExpectedRToLZR )
+			SendAck(opts, packet, ipMeta, timeoutQueue, timeoutQueue, writingQueue,
+				true, !(packet.Counter == 0), packet.ExpectedRToLZR)
 		}
-		if ( packet.ExpectedRToLZR == SYN_ACK ) {
-			SendSyn( packet, ipMeta, timeoutQueue )
+		if packet.ExpectedRToLZR == SYN_ACK {
+			SendSyn(packet, ipMeta, timeoutQueue)
 		}
 		return
 	}
 
-	//this handshake timed-out 
-	handleExpired( opts, packet, ipMeta, timeoutQueue, writingQueue )
-
-    return
-
+	// this handshake timed out
+	handleExpired(opts, packet, ipMeta, timeoutQueue, writingQueue)
 }
-

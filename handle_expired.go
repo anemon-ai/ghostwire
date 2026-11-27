@@ -5,7 +5,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
-	http://www.apache.org/licenses/LICENSE-2.0
+    http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -13,77 +13,62 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 */
-package ghostwire
 
-// import (
-// 	"fmt"
-// )
+// Modified by Anemon (2026): see NOTICE. Changes in this file: the result is written after its state is removed (ACKed is final) and as a copy; a filter probe's state is complete before its SYN is sent.
+
+package ghostwire
 
 func handleExpired(opts *options, packet *packet_metadata, ipMeta *pState,
 	timeoutQueue chan *packet_metadata, writingQueue chan *packet_metadata) {
 
-	// first close the existing connection unless
-	// its already been terminated
+	// first close the existing connection unless it is already terminated
 	if !(packet.RST && !packet.ACK) && !(packet.ExpectedRToLZR == SYN_ACK) {
-
-		rst := constructRST(packet)
-		_ = handle.WritePacketData(rst)
-
+		sendPacket(constructRST(packet))
 	}
 
-	//grab which handshake
 	handshakeNum := ipMeta.getHandshake(packet)
 
-	//if we are all not trying anymore handshakes, so sad.
-	//because:
-	//1. it was a HAF packet to begin with
-	//2. we have run out of handshakes
-	//3. doesnt synack
-	//if ( packet.ExpectedRToLZR == SYN_ACK ||
+	// No more handshakes to try, because:
+	// 1. it was a filter (HAF) packet to begin with
+	// 2. all handshakes were tried
+	// 3. no SYN-ACK
 	if packet.HyperACKtive || (handshakeNum >= (len(opts.Handshakes) - 1)) ||
 		(packet.ExpectedRToLZR == SYN_ACK && !ForceAllHandshakes()) {
 		packet.syncHandshakeNum(handshakeNum)
+		// read before removing: the state is gone afterwards
+		recordedData := ipMeta.getData(packet)
 
-		//document failure if its a handshake response that hasnt succeeded before
-		if !packet.HyperACKtive && !(ForceAllHandshakes() && ipMeta.getData(packet) && !(packet.hasData())) {
+		// remove from state first, so the record carries its final ACKed flag
+		packet = ipMeta.remove(packet)
+
+		// document a failure unless an earlier handshake already succeeded
+		if !packet.HyperACKtive && !(ForceAllHandshakes() && recordedData && !(packet.hasData())) {
 			if !(!(packet.hasData()) && RecordOnlyData()) {
-				writingQueue <- packet
+				emit(writingQueue, packet)
 			} else {
 				addToSummary(packet)
 			}
 		}
-
-		//remove from state, we are done now
-		packet = ipMeta.remove(packet)
-		if HyperACKtiveFiltering() {
-			//packet.HyperACKtive = true
-			packet = ipMeta.remove(packet)
-		}
-	} else { // lets try another handshake
-		//record all succesful fingerprints if forcing all handshakes
+	} else { // try another handshake
+		// record all successful fingerprints when forcing all handshakes
 		if ForceAllHandshakes() && packet.hasData() {
 			packet.syncHandshakeNum(handshakeNum)
-			writingQueue <- packet
+			emit(writingQueue, packet)
 		}
 
 		packet.updatePacketFlow()
 		ipMeta.incHandshake(packet)
 		SendSyn(packet, ipMeta, timeoutQueue)
 
-		//lets also filter for HyperACKtive hosts
+		// also filter for ACKing firewalls (HyperACKtive hosts)
 		if handshakeNum == 0 && HyperACKtiveFiltering() {
 			for i := 0; i < getNumFilters(); i++ {
 				highPortPacket := createFilterPacket(packet)
-				// log.Printf("++++ SENDING HAF PACKET ON PORT: %+v\n", highPortPacket)
+				// the probe's state is complete before its SYN leaves, so its
+				// SYN-ACK, handled by another worker, always finds it
+				ipMeta.registerFilter(highPortPacket, 1, packet.Sport)
 				SendSyn(highPortPacket, ipMeta, timeoutQueue)
-				ipMeta.incHandshake(highPortPacket)
-				ipMeta.setHyperACKtiveStatus(highPortPacket)
-
-				ipMeta.setParentSport(highPortPacket, packet.Sport)
-				ipMeta.FinishProcessing(highPortPacket)
 			}
 		}
-
 	}
-
 }

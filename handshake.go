@@ -16,7 +16,6 @@ limitations under the License.
 package ghostwire
 
 import (
-	//"fmt"
 	"slices"
 	"strings"
 )
@@ -92,7 +91,6 @@ func hiearchizeFingerprint(fingerprint string) string {
 		strings.Contains(fingerprint, "http") {
 		return "tls"
 	} else {
-		//fmt.Println("WARNING: NEW MULTI-FINGERPRINT:", fingerprint)
 		return fingerprint
 	}
 

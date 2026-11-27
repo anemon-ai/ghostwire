@@ -5,7 +5,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
-	http://www.apache.org/licenses/LICENSE-2.0
+    http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -13,47 +13,92 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 */
+
+// Modified by Anemon (2026): see NOTICE. Changes in this file: queue sizes from -rate or -queue; input, capture and timeouts feed the per-connection workers (events.go); capture errors handled; gateway MAC set once.
+
 package ghostwire
 
 import (
-	"github.com/gopacket/gopacket"
-	"github.com/gopacket/gopacket/pcap"
-
-	//"io"
 	"bufio"
+	"errors"
 	"fmt"
+	"io"
+	"log"
 	"os"
 	"strings"
+	"sync"
 	"time"
+
+	"github.com/gopacket/gopacket"
+	"github.com/gopacket/gopacket/pcap"
 )
 
 var (
 	handle       *pcap.Handle
 	snapshot_len int32 = 1024
 	promiscuous  bool  = false
-	err          error
 	source_mac   string
-	dest_mac     string
-	QUEUE_SIZE   int32 = 200000000
+
+	destMacMu sync.RWMutex
+	dest_mac  string
 )
 
+// QueueSize is the capacity of each queue: -queue when set, otherwise 256
+// slots per target per second of -rate, between 1,048,576 and 16,777,216.
+// A full queue makes its producer wait (backpressure); nothing is dropped.
+func QueueSize() int {
+	if *queueSize > 0 {
+		return *queueSize
+	}
+	n := 256 * *rate
+	if n < 1<<20 {
+		n = 1 << 20
+	}
+	if n > 1<<24 {
+		n = 1 << 24
+	}
+	return n
+}
+
 func InitParams() {
-
 	source_mac = getSourceMacAddr()
-	dest_mac = getHostMacAddr()
+	setDestMac(getHostMacAddr())
+}
 
+func getDestMac() string {
+	destMacMu.RLock()
+	defer destMacMu.RUnlock()
+	return dest_mac
+}
+
+func setDestMac(mac string) {
+	destMacMu.Lock()
+	dest_mac = mac
+	destMacMu.Unlock()
+}
+
+// learnDestMac takes the gateway MAC from the first captured packet when no
+// -gatewayMac was given.
+func learnDestMac(packet *packet_metadata) {
+	destMacMu.Lock()
+	if dest_mac == "" {
+		dest_mac = packet.getSourceMac()
+	}
+	destMacMu.Unlock()
 }
 
 func ConstructWritingQueue(workers int) chan *packet_metadata {
-
-	writingQueue := make(chan *packet_metadata, QUEUE_SIZE)
-	return writingQueue
+	return make(chan *packet_metadata, QueueSize())
 }
 
-func ConstructIncomingRoutine(workers int) chan *packet_metadata {
-	incoming := make(chan *packet_metadata, QUEUE_SIZE)
+// ConstructIncomingRoutine reads the targets from stdin, paced by -rate when
+// LZR sends the SYNs itself, and hands each to its connection's worker. It
+// returns a WaitGroup that is done once every input has been handled.
+func ConstructIncomingRoutine(workers *Workers) *sync.WaitGroup {
+	var done sync.WaitGroup
+	done.Add(1)
 	go func() {
-		defer close(incoming)
+		defer done.Done()
 		scanner := bufio.NewScanner(os.Stdin)
 		var destIP, destPort string
 
@@ -64,15 +109,23 @@ func ConstructIncomingRoutine(workers int) chan *packet_metadata {
 		}
 
 		buffer := make([]*packet_metadata, 0, *rate)
+		dispatch := func(pkts []*packet_metadata) {
+			for _, pkt := range pkts {
+				workers.DispatchInput(pkt)
+			}
+		}
 
 		for scanner.Scan() {
 			input := scanner.Text()
+			if strings.TrimSpace(input) == "" {
+				continue
+			}
 			var packet *packet_metadata
 
 			if ReadZMap() {
 				packet = convertFromZMapToPacket(input)
 			} else if DryRun() {
-				// Process ZMap dry-run output
+				// ZMap dry-run output
 				if strings.Contains(input, "daddr:") {
 					parts := strings.Fields(input)
 					for i, part := range parts {
@@ -91,37 +144,35 @@ func ConstructIncomingRoutine(workers int) chan *packet_metadata {
 					}
 
 					if destIP != "" && destPort != "" {
-						ipPortString := fmt.Sprintf("%s:%s", destIP, destPort)
-						packet = convertFromInputListToPacket(ipPortString)
+						packet = convertFromInputListToPacket(destIP + ";" + destPort)
 						destIP, destPort = "", ""
 					}
 				}
 			} else {
-
 				packet = convertFromInputListToPacket(input)
 			}
 
-			if packet != nil {
-				buffer = append(buffer, packet)
+			if packet == nil {
+				continue
 			}
-			if ticker != nil && len(buffer) >= *rate {
+			if ticker == nil {
+				dispatch([]*packet_metadata{packet})
+				continue
+			}
+			buffer = append(buffer, packet)
+			if len(buffer) >= *rate {
 				<-ticker.C
-				for _, pkt := range buffer {
-					incoming <- pkt
-				}
-				// Clear buffer after dispatch
+				dispatch(buffer)
 				buffer = buffer[:0]
 			}
 		}
 
-		// Dispatch any remaining packets (if any)
+		// dispatch what is left
 		if len(buffer) > 0 {
 			if ticker != nil {
 				<-ticker.C
 			}
-			for _, pkt := range buffer {
-				incoming <- pkt
-			}
+			dispatch(buffer)
 		}
 		if ticker != nil {
 			<-ticker.C
@@ -130,120 +181,97 @@ func ConstructIncomingRoutine(workers int) chan *packet_metadata {
 			fmt.Fprintf(os.Stderr, "Error reading input: %v\n", err)
 		}
 		fmt.Fprintln(os.Stderr, "Finished Reading Input")
+		workers.WaitInputs()
 	}()
-
-	return incoming
+	return &done
 }
 
-func ConstructPcapRoutine(workers int) chan *packet_metadata {
+// ConstructPcapRoutine opens the capture and hands every captured TCP packet
+// to its connection's worker.
+func ConstructPcapRoutine(decoders int, workers *Workers) {
 
-	//routine to read in from pcap
-	pcapIncoming := make(chan *packet_metadata, QUEUE_SIZE)
-	pcapdQueue := make(chan *gopacket.Packet, QUEUE_SIZE)
-	// Open device
-	handle, err = pcap.OpenLive(getDevice(), snapshot_len, promiscuous, pcap.BlockForever) //1*time.Second)
+	pcapdQueue := make(chan gopacket.Packet, QueueSize())
+	var err error
+	handle, err = pcap.OpenLive(getDevice(), snapshot_len, promiscuous, pcap.BlockForever)
 	if err != nil {
-		panic(err)
+		log.Fatalf("opening capture on %s: %v", getDevice(), err)
 	}
-	//set to filter out zmap syn packets (just syn)
+	// filter out ZMap's SYNs (pure SYN)
 	filter := "tcp[tcpflags] != tcp-syn"
 	if IPv6Enabled() {
 		filter = "(ip6 proto 6 && (ip6[53] & 4 != 0 || ip6[53] != 2))"
 	}
-	err := handle.SetBPFFilter(filter)
-	if err != nil {
-		panic(err)
+	if err := handle.SetBPFFilter(filter); err != nil {
+		log.Fatalf("setting capture filter: %v", err)
 	}
 
-	for i := range workers {
-		go func(i int) {
-			for {
-				select {
-				case data := <-pcapdQueue:
-					packet := convertToPacketM(data)
-					if packet == nil {
-						continue
-					}
-					if dest_mac == "" {
-						saveHostMacAddr(packet)
-					}
-					pcapIncoming <- packet
+	for i := 0; i < decoders; i++ {
+		go func() {
+			for data := range pcapdQueue {
+				packet := convertToPacketM(data)
+				if packet == nil {
+					continue
 				}
+				learnDestMac(packet)
+				workers.DispatchPcap(packet)
 			}
-		}(i)
+		}()
 	}
 	go func() {
 		defer handle.Close()
+		defer close(pcapdQueue)
 		packetSource := gopacket.NewPacketSource(handle, handle.LinkType())
 		for {
-			pcapPacket, _ := packetSource.NextPacket()
-			pcapdQueue <- &pcapPacket
+			pcapPacket, err := packetSource.NextPacket()
+			if err != nil {
+				if errors.Is(err, io.EOF) {
+					return
+				}
+				continue
+			}
+			pcapdQueue <- pcapPacket
 		}
 	}()
-
-	return pcapIncoming
-
 }
 
+// PollTimeoutRoutine starts the two timeout clocks: the timeout queue (-t) and
+// the retransmission queue (-rt). Due entries go back to their workers.
 func PollTimeoutRoutine(ipMeta *pState, timeoutQueue chan *packet_metadata, retransmitQueue chan *packet_metadata,
-	workers int, timeoutT int, timeoutR int) chan *packet_metadata {
+	workers *Workers, timeoutT int, timeoutR int) {
 
-	TIMEOUT_T := time.Duration(timeoutT) * time.Second
-	TIMEOUT_R := time.Duration(timeoutR) * time.Second
-
-	timeoutIncoming := make(chan *packet_metadata, QUEUE_SIZE)
-	//spawn off appropriate routines to poll from timeout & retransmit Queues at specified intervals
-	timeoutAlg(ipMeta, timeoutQueue, timeoutIncoming, TIMEOUT_T)
-	timeoutAlg(ipMeta, retransmitQueue, timeoutIncoming, TIMEOUT_R)
-
-	return timeoutIncoming
+	timeoutAlg(ipMeta, timeoutQueue, workers, time.Duration(timeoutT)*time.Second)
+	timeoutAlg(ipMeta, retransmitQueue, workers, time.Duration(timeoutR)*time.Second)
 }
 
-// peek at front of q and sleep until processing
-func timeoutAlg(ipMeta *pState, queue chan *packet_metadata, timeoutIncoming chan *packet_metadata,
-	timeout time.Duration) {
+// timeoutAlg peeks at the front of the queue and sleeps until it is due.
+func timeoutAlg(ipMeta *pState, queue chan *packet_metadata, workers *Workers, timeout time.Duration) {
 
 	go func() {
-		tdif := time.Duration(timeout)
-		for {
-			select {
-			case packet := <-queue:
-				tdif = (time.Now()).Sub(packet.Timestamp)
-				//if top of the Q is early, put routine to sleep until
-				if tdif < timeout {
-					//fmt.Println("sleeping:",timeout-tdif)
-					time.Sleep(timeout - tdif)
-				}
-
-				p, ok := ipMeta.find(packet)
-				//if no longer in map
-				if !ok {
-					//fmt.Println("not found")
-					continue
-				}
-				//if state hasnt changed
-				if p.ExpectedRToLZR != packet.ExpectedRToLZR {
-					//fmt.Println("state hasnt changed")
-					continue
-				} else {
-					//fmt.Println("will deal with")
-					timeoutIncoming <- packet
-				}
+		for packet := range queue {
+			tdif := time.Since(packet.Timestamp)
+			// front of the queue is early: sleep until it is due
+			if tdif < timeout {
+				time.Sleep(timeout - tdif)
 			}
+
+			p, ok := ipMeta.find(packet)
+			// no longer in the map
+			if !ok {
+				continue
+			}
+			// state changed since this entry was queued
+			if p.ExpectedRToLZR != packet.ExpectedRToLZR {
+				continue
+			}
+			workers.DispatchTimeout(packet)
 		}
 	}()
 }
 
-// TimeoutQueueStuff TODO:need to move
 func ConstructRetransmitQueue(workers int) chan *packet_metadata {
-
-	retransmitQueue := make(chan *packet_metadata, QUEUE_SIZE)
-	return retransmitQueue
+	return make(chan *packet_metadata, QueueSize())
 }
 
-// TimeoutQueueStuff TODO:need to move
 func ConstructTimeoutQueue(workers int) chan *packet_metadata {
-
-	timeoutQueue := make(chan *packet_metadata, QUEUE_SIZE)
-	return timeoutQueue
+	return make(chan *packet_metadata, QueueSize())
 }

@@ -9,4 +9,5 @@ Empirical Security Research Group (ESRG):
   Licensed under the Apache License, Version 2.0
 
 Modifications by Anemon are licensed under the Apache License, Version 2.0.
-Files changed by Anemon carry a notice stating so.
+Files whose logic was changed by Anemon carry a notice stating so; formatting
+(gofmt) and the module path were changed in all files.

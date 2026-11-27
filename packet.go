@@ -27,8 +27,6 @@ import (
 
 	"github.com/gopacket/gopacket"
 	"github.com/gopacket/gopacket/layers"
-	//"fmt"
-	//"os"
 )
 
 var (
@@ -36,17 +34,6 @@ var (
 	SYN_ACK string = "sa"
 	DATA    string = "data"
 )
-
-type packet_state struct {
-	HandshakeNum     int
-	Ack              bool
-	Data             bool
-	HyperACKtive     bool
-	EphemeralFilters []packet_metadata
-	EphemeralRespNum int
-	ParentSport      int //used for filter packets
-	Packet           *packet_metadata
-}
 
 type packet_metadata struct {
 	Smac    string `json:"-"`
@@ -139,15 +126,21 @@ func ReadLayers(ip *layers.IPv4, tcp *layers.TCP, eth *layers.Ethernet) *packet_
 	return packet
 }
 
+// Explode writes an IPv6 address in full form; it returns "" for anything
+// that is not a 16-byte address.
 func Explode(ip net.IP) string {
 	if len(ip) < 16 {
-		log.Fatalf("%+v, %s", ip, ip.String())
+		return ""
 	}
 	return fmt.Sprintf("%02x%02x:%02x%02x:%02x%02x:%02x%02x:%02x%02x:%02x%02x:%02x%02x:%02x%02x",
 		ip[0], ip[1], ip[2], ip[3], ip[4], ip[5], ip[6], ip[7], ip[8], ip[9], ip[10], ip[11], ip[12], ip[13], ip[14], ip[15])
 }
 
-func convertToPacketM(packet *gopacket.Packet) *packet_metadata {
+func convertToPacketM(pkt gopacket.Packet) *packet_metadata {
+	if pkt == nil {
+		return nil
+	}
+	packet := &pkt
 
 	tcpLayer := (*packet).Layer(layers.LayerTypeTCP)
 	if tcpLayer != nil {
@@ -184,40 +177,57 @@ func convertToPacketM(packet *gopacket.Packet) *packet_metadata {
 func convertFromZMapToPacket(input string) *packet_metadata {
 
 	synack := &packet_metadata{}
-	//expecting ip,sequence number, acknumber,windowsize, sport, dport
-	err := json.Unmarshal([]byte(input), synack)
+	// expecting ip, sequence number, ack number, window size, sport, dport
+	if err := json.Unmarshal([]byte(input), synack); err != nil {
+		inputError("zmap record", input, err)
+		return nil
+	}
 	synack.Processing = true
 	synack.SYN = true
 	synack.ACK = true
-	if err != nil {
-		log.Fatal(err)
-		return nil
-	}
 	return synack
+}
+
+// parseTarget reads one input line: "ip;port" (LZR's format), "ip:port" for
+// IPv4, or "[ip]:port" for IPv6.
+func parseTarget(line string) (string, int, error) {
+	line = strings.TrimSpace(line)
+	var host, portS string
+	if i := strings.LastIndex(line, ";"); i >= 0 {
+		host, portS = line[:i], line[i+1:]
+	} else {
+		h, p, err := net.SplitHostPort(line)
+		if err != nil {
+			return "", 0, fmt.Errorf("expected ip;port, ip:port or [ip]:port: %w", err)
+		}
+		host, portS = h, p
+	}
+	host = strings.Trim(strings.TrimSpace(host), "[]")
+	if net.ParseIP(host) == nil {
+		return "", 0, fmt.Errorf("not an IP address: %q", host)
+	}
+	port, err := strconv.Atoi(strings.TrimSpace(portS))
+	if err != nil || port < 1 || port > 65535 {
+		return "", 0, fmt.Errorf("not a port: %q", portS)
+	}
+	return host, port, nil
 }
 
 func convertFromInputListToPacket(input string) *packet_metadata {
 
 	t := time.Now()
-	//expecting ip, port
-	input = strings.TrimSuffix(input, "\n")
-	s := strings.Split(input, ";")
-	if len(s) != 2 {
-		panic("Error parsing input list")
-	}
-	saddr, sport_s := s[0], s[1]
-	sport, err := strconv.Atoi(sport_s)
+	saddr, sport, err := parseTarget(input)
 	if err != nil {
-		panic(err)
+		inputError("target", input, err)
+		return nil
 	}
 	if getHostMacAddr() == "" {
-		panic("Gateway Mac Address required")
+		log.Fatal("-gatewayMac is required with -sendSYNs")
 	}
 	if getSourceIP() == "" {
-		panic("Source IP required")
+		log.Fatal("-sourceIP is required with -sendSYNs")
 	}
 
-	//note that source and dest are inverted
 	syn := &packet_metadata{
 		Smac:           source_mac,
 		Dmac:           getHostMacAddr(),
@@ -238,13 +248,16 @@ func convertFromInputListToPacket(input string) *packet_metadata {
 	if IPv6Enabled() {
 		syn.Saddr = Explode(net.ParseIP(saddr))
 		syn.Daddr = Explode(net.ParseIP(getSourceIP()))
+		if syn.Saddr == "" || syn.Daddr == "" {
+			inputError("target", input, fmt.Errorf("not an IPv6 address"))
+			return nil
+		}
 	}
 
 	return syn
 }
 
 func randInt(min int, max int, cur int64) int {
-	//return min + rand.Intn(max-min)
 	return min + int(math.Mod(float64(cur), float64(max-min)))
 }
 
@@ -293,6 +306,12 @@ func (packet *packet_metadata) updatePacketFlow() {
 	packet.PUSH = false
 	packet.RST = false
 	packet.FIN = false
+}
+
+// clone returns an independent copy (packet_metadata holds only values).
+func (packet *packet_metadata) clone() *packet_metadata {
+	cp := *packet
+	return &cp
 }
 
 func (packet *packet_metadata) windowZero() bool {

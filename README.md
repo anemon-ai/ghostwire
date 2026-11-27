@@ -60,11 +60,13 @@ To scan a custom list of IP:Port (i.e., using Ghostwire rather than ZMap to open
 sudo ./ghostwire --handshakes http -sendSYNs -sourceIP $source-ip -gatewayMac $gateway -rate $PACKETS_PER_SECOND <services_list
 ```
 
-The expected input format of an example services list is:
+One target per line, as `ip;port` (LZR's format), `ip:port` (IPv4) or `[ip]:port` (IPv6):
 ```
-1.1.1.1:1234
+1.1.1.1;1234
 2.2.2.2:80
+[2001:db8::1]:22
 ```
+Malformed lines are skipped and counted (`InputErrors` in the summary printed at the end) instead of stopping the run.
 
 To scan a sample of IP:Port from ZMap's dryrun option (i.e., ZMap still determines which IP:Port we use but Ghostwire opens the connection):
 ```
@@ -98,6 +100,8 @@ Usage of ./ghostwire:
 		Enable IPv6 support
   -memprofile string
     	write memory profile to this file
+  -queue int
+        capacity of each internal queue (0: 256 x -rate, between 1,048,576 and 16,777,216)
   -priorityFingerprint string
     	fingerprint to prioritize when multiple match
   -pushDataOnly
@@ -119,7 +123,7 @@ Usage of ./ghostwire:
   -w int
     	number of worker threads for each channel (default 1)
   -rate int
-        number of IP:ports piped in per second if using sendSYNs
+        number of targets piped in per second if using sendSYNs
 ```
 
 #### Caveats for specific features

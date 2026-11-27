@@ -18,121 +18,135 @@ https://github.com/orcaman/concurrent-map/blob/master/concurrent_map.go
 which is licensed under the MIT license (Copyright (c) 2014 streamrail)
 */
 
+// Modified by Anemon (2026): see NOTICE. Changes in this file: every state access under the shard lock; processing flags removed (per-connection workers serialise instead).
+
 package ghostwire
 
 import (
 	"sync"
-	//"fmt"
-	//"os"
 )
 
+// SHARD_COUNT is the number of independently locked shards of the state map.
 var SHARD_COUNT = 4096
 
-// A "thread" safe map of type string:Anything.
-// To avoid lock bottlenecks this map is dived to several (SHARD_COUNT) map shards.
+// pState is a sharded map from a connection key (remote IP and port) to its
+// state. Every read or change of a packet_state happens while its shard's lock
+// is held (with, view); callers never keep a *packet_state outside a callback.
 type pState []*pStateShared
 
-// A "thread" safe string to anything map.
 type pStateShared struct {
 	items        map[string]*packet_state
-	sync.RWMutex // Read Write mutex, guards access to internal map.
+	sync.RWMutex // guards items, every packet_state in it, and updated
 	updated      bool
 }
 
-// Creates a new concurrent map.
 func NewpState() pState {
 	m := make(pState, SHARD_COUNT)
 	for i := 0; i < SHARD_COUNT; i++ {
-		m[i] = &pStateShared{
-			items:   make(map[string]*packet_state),
-			updated: false,
-		}
+		m[i] = &pStateShared{items: make(map[string]*packet_state)}
 	}
 	return m
 }
 
-// GetShard returns shard under given key
 func (m pState) GetShard(key string) *pStateShared {
 	return m[uint(fnv32(key))%uint(SHARD_COUNT)]
 }
 
-// Insert or Update - updates existing element or inserts a new one using UpsertCb
-func (m pState) Insert(key string, p *packet_state) {
+// with runs fn on the key's state under the shard's write lock. It reports
+// whether the key was present; fn is not called when it is not.
+func (m pState) with(key string, fn func(ps *packet_state)) bool {
 	shard := m.GetShard(key)
 	shard.Lock()
-
-	shard.items[key] = p
+	defer shard.Unlock()
+	ps, ok := shard.items[key]
+	if !ok {
+		return false
+	}
+	fn(ps)
 	shard.updated = true
-	shard.Unlock()
+	return true
 }
 
-// Get retrieves an element from map under given key.
-func (m pState) Get(key string) (*packet_state, bool) {
-	// Get shard
+// upsert runs fn on the key's state under the write lock, creating it first
+// when absent.
+func (m pState) upsert(key string, create func() *packet_state, fn func(ps *packet_state)) {
+	shard := m.GetShard(key)
+	shard.Lock()
+	defer shard.Unlock()
+	ps, ok := shard.items[key]
+	if !ok {
+		ps = create()
+		shard.items[key] = ps
+	}
+	if fn != nil {
+		fn(ps)
+	}
+	shard.updated = true
+}
+
+// view runs fn on the key's state under the read lock; fn must not modify it.
+func (m pState) view(key string, fn func(ps *packet_state)) bool {
 	shard := m.GetShard(key)
 	shard.RLock()
-	// Get item from shard.
-	pstate, ok := shard.items[key]
-	shard.RUnlock()
-	return pstate, ok
+	defer shard.RUnlock()
+	ps, ok := shard.items[key]
+	if !ok {
+		return false
+	}
+	fn(ps)
+	return true
 }
 
-// Count returns the number of elements within the map.
 func (m pState) Count() int {
 	count := 0
 	for i := 0; i < SHARD_COUNT; i++ {
 		shard := m[i]
 		shard.RLock()
 		count += len(shard.items)
-		/*if len(shard.items) != 0{
-			fmt.Fprintln(os.Stderr,shard.items)
-		}*/
 		shard.RUnlock()
 	}
 	return count
 }
 
-// IsEmpty checks if map is empty.
 func (m pState) IsEmpty() bool {
 	return m.Count() == 0
 }
 
-// Looks up an item under specified key
 func (m pState) Has(key string) bool {
-	// Get shard
 	shard := m.GetShard(key)
 	shard.RLock()
-	// See if element is within shard.
 	_, ok := shard.items[key]
 	shard.RUnlock()
 	return ok
 }
 
-// Remove removes an element from the map.
-func (m pState) Remove(key string) {
-	// Try to get shard.
+// take removes the key and returns its state as it was (nil when absent).
+func (m pState) take(key string) *packet_state {
 	shard := m.GetShard(key)
 	shard.Lock()
+	defer shard.Unlock()
+	ps, ok := shard.items[key]
+	if !ok {
+		return nil
+	}
 	delete(shard.items, key)
 	shard.updated = true
-	shard.Unlock()
+	return ps
 }
 
-// HasUpdates checks if map has been updated
 func (m pState) HasUpdates() bool {
 	for i := 0; i < SHARD_COUNT; i++ {
 		shard := m[i]
 		shard.RLock()
-		if shard.updated {
-			shard.RUnlock()
+		u := shard.updated
+		shard.RUnlock()
+		if u {
 			return true
 		}
-		shard.RUnlock()
 	}
 	return false
 }
 
-// ResetUpdates resets all updates to false
 func (m pState) ResetUpdates() {
 	for i := 0; i < SHARD_COUNT; i++ {
 		shard := m[i]
@@ -142,83 +156,24 @@ func (m pState) ResetUpdates() {
 	}
 }
 
-// Count returns the number of elements within the map.
+// CountAndHasUpdates counts the entries and reports whether any shard changed
+// since the last reset, resetting the flags.
 func (m pState) CountAndHasUpdates() (int, bool) {
 	count := 0
-	isChanged := false
+	changed := false
 	for i := range SHARD_COUNT {
 		shard := m[i]
-		shard.RLock()
+		shard.Lock()
 		count += len(shard.items)
 		if shard.updated {
-			isChanged = true
+			changed = true
 		}
 		shard.updated = false
-		shard.RUnlock()
-	}
-	return count, isChanged
-}
-
-/* FOR PACKET_METADATA */
-//is Processing for goPackets
-func (m pState) IsStartProcessing(p *packet_metadata) (bool, bool) {
-	// Get shard
-	pKey := constructKey(p)
-	shard := m.GetShard(pKey)
-	shard.Lock()
-	// Get item from shard.
-	p_out, ok := shard.items[pKey]
-	if !ok {
 		shard.Unlock()
-		return false, false
 	}
-	if !p_out.Packet.Processing {
-		p_out.Packet.startProcessing()
-		shard.Unlock()
-		return true, true
-	}
-	shard.Unlock()
-	return true, false
-
+	return count, changed
 }
 
-func (m pState) StartProcessing(p *packet_metadata) bool {
-
-	// Get shard
-	pKey := constructKey(p)
-	shard := m.GetShard(pKey)
-	shard.RLock()
-	// See if element is within shard.
-	p_out, ok := shard.items[pKey]
-	if !ok {
-		shard.RUnlock()
-		return false
-	}
-	p_out.Packet.startProcessing()
-	shard.RUnlock()
-	return ok
-
-}
-
-func (m pState) FinishProcessing(p *packet_metadata) bool {
-
-	// Get shard
-	pKey := constructKey(p)
-	shard := m.GetShard(pKey)
-	shard.Lock()
-	// See if element is within shard.
-	p_out, ok := shard.items[pKey]
-	if !ok {
-		shard.Unlock()
-		return false
-	}
-	p_out.Packet.finishedProcessing()
-	shard.Unlock()
-	return ok
-
-}
-
-/* Meta functions */
 func fnv32(key string) uint32 {
 	hash := uint32(2166136261)
 	const prime32 = uint32(16777619)

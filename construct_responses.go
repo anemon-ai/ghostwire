@@ -13,23 +13,21 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 */
+// Modified by Anemon (2026): see NOTICE. Changes in this file: gateway MAC read through its lock.
+
 package ghostwire
 
 import (
 	"bytes"
-	"log"
+	"fmt"
 	"net"
+	"os"
 
 	"github.com/gopacket/gopacket"
 	"github.com/gopacket/gopacket/layers"
-	//"fmt"
 )
 
 /*  Packet Ops */
-
-func saveHostMacAddr(packet *packet_metadata) {
-	dest_mac = packet.getSourceMac()
-}
 
 func getSourceMacAddr() (addr string) {
 	interfaces, err := net.Interfaces()
@@ -49,7 +47,7 @@ func getSourceMacAddr() (addr string) {
 func constructEthLayer() (eth *layers.Ethernet) {
 
 	smac, _ := net.ParseMAC(source_mac)
-	dmac, _ := net.ParseMAC(dest_mac)
+	dmac, _ := net.ParseMAC(getDestMac())
 
 	ethernetLayer := &layers.Ethernet{
 		SrcMAC: smac,
@@ -114,7 +112,8 @@ func constructSYN(p *packet_metadata) []byte {
 			ipLayer6,
 			tcpLayer,
 		); err != nil {
-			log.Fatal(err)
+			serializeError(err)
+			return nil
 
 		}
 	} else {
@@ -125,7 +124,8 @@ func constructSYN(p *packet_metadata) []byte {
 			ipLayer4,
 			tcpLayer,
 		); err != nil {
-			log.Fatal(err)
+			serializeError(err)
+			return nil
 
 		}
 	}
@@ -138,8 +138,6 @@ func constructSYN(p *packet_metadata) []byte {
  * so Daddr/Saddr etc will be inverted in the process
  */
 func constructData(handshake Handshake, p *packet_metadata, ack bool, push bool) ([]byte, []byte) {
-
-	//data := []byte("\n")
 
 	data := handshake.GetData(string(p.Saddr))
 	if PushDOnly() && !push {
@@ -191,7 +189,8 @@ func constructData(handshake Handshake, p *packet_metadata, ack bool, push bool)
 			tcpLayer,
 			gopacket.Payload(data),
 		); err != nil {
-			log.Fatal(err)
+			serializeError(err)
+			return nil, data
 		}
 	} else {
 		tcpLayer.SetNetworkLayerForChecksum(ipLayer4)
@@ -202,7 +201,8 @@ func constructData(handshake Handshake, p *packet_metadata, ack bool, push bool)
 			tcpLayer,
 			gopacket.Payload(data),
 		); err != nil {
-			log.Fatal(err)
+			serializeError(err)
+			return nil, data
 		}
 	}
 	outPacket := buffer.Bytes()
@@ -259,7 +259,8 @@ func constructRST(ack *packet_metadata) []byte {
 			ipLayer6,
 			tcpLayer,
 		); err != nil {
-			log.Fatal(err)
+			serializeError(err)
+			return nil
 
 		}
 	} else {
@@ -270,11 +271,24 @@ func constructRST(ack *packet_metadata) []byte {
 			ipLayer4,
 			tcpLayer,
 		); err != nil {
-			log.Fatal(err)
+			serializeError(err)
+			return nil
 
 		}
 	}
 	outPacket := buffer.Bytes()
 	return outPacket
 
+}
+
+// serializeError counts a packet that could not be built (for example from a
+// malformed ZMap record); the packet is not sent.
+func serializeError(err error) {
+	summaryMu.Lock()
+	summaryLZR.SendErrors++
+	n := summaryLZR.SendErrors
+	summaryMu.Unlock()
+	if n <= 100 {
+		fmt.Fprintln(os.Stderr, "building packet:", err)
+	}
 }

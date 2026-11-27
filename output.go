@@ -13,56 +13,68 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 */
+
+// Modified by Anemon (2026): see NOTICE. Changes in this file: summary updated under a lock; counted hand-off to the writer (emit); input and send errors counted instead of stopping the run.
+
 package ghostwire
 
 import (
-	"encoding/json"
-	"os"
 	"bufio"
-	"time"
+	"encoding/json"
 	"fmt"
+	"log"
+	"os"
 	"strconv"
+	"sync"
+	"sync/atomic"
+	"time"
 )
 
 var (
 	summaryLZR = &summary{}
+	summaryMu  sync.Mutex
+
+	// emitted counts records handed to the writer, written those it wrote;
+	// the run ends only when both are equal.
+	emitted atomic.Int64
+	written atomic.Int64
 )
 
 type output_file struct {
-
-	F	 *bufio.Writer
+	F *bufio.Writer
 }
 
 type summary struct {
-
-	TotalResponses	int
-	ZeroWindow		int
-	ACKed			int
-	Data			int
-	No_SYNACK		int
-	Rst				int
-	Fin				int
-	Resp_ack		int
-	HyperACKtive	int
+	TotalResponses int
+	ZeroWindow     int
+	ACKed          int
+	Data           int
+	No_SYNACK      int
+	Rst            int
+	Fin            int
+	Resp_ack       int
+	HyperACKtive   int
+	InputErrors    int // input lines skipped as malformed
+	SendErrors     int // packets the interface refused to send
 }
 
-
-func Summarize( t time.Duration ) {
+func Summarize(t time.Duration) {
 	fmt.Fprintln(os.Stderr, "Runtime:", t)
-	out, _ := json.Marshal( summaryLZR )
+	summaryMu.Lock()
+	out, _ := json.Marshal(summaryLZR)
+	summaryMu.Unlock()
 	fmt.Fprintln(os.Stderr, string(out))
-	//print out fingerprints
 	for k, v := range GetFingerprints() {
-		fmt.Fprintln(os.Stderr, k +":", v)
+		fmt.Fprintln(os.Stderr, k+":", v)
 	}
 }
 
-func addToSummary( packet *packet_metadata ) {
-
-	summaryLZR.TotalResponses  += 1
-
+func addToSummary(packet *packet_metadata) {
+	summaryMu.Lock()
+	defer summaryMu.Unlock()
+	summaryLZR.TotalResponses += 1
 	if packet.HyperACKtive {
-		summaryLZR.HyperACKtive +=1
+		summaryLZR.HyperACKtive += 1
 		return
 	}
 	if packet.Window == 0 {
@@ -83,55 +95,85 @@ func addToSummary( packet *packet_metadata ) {
 	if packet.Data != "" {
 		summaryLZR.Data += 1
 	}
-	if  !packet.SYN	&& packet.ACK {
+	if !packet.SYN && packet.ACK {
 		summaryLZR.Resp_ack += 1
 	}
 }
 
-func ( f *output_file ) Record( packet *packet_metadata, handshakes []string ) {
+// inputError logs a skipped input line and counts it.
+func inputError(what string, line string, err error) {
+	summaryMu.Lock()
+	summaryLZR.InputErrors++
+	n := summaryLZR.InputErrors
+	summaryMu.Unlock()
+	if n <= 100 {
+		fmt.Fprintf(os.Stderr, "skipping %s %q: %v\n", what, line, err)
+	} else if n == 101 {
+		fmt.Fprintln(os.Stderr, "more input errors: counted in the summary only")
+	}
+}
 
+// sendPacket writes a crafted packet. A refused send is logged and counted and
+// treated like a lost packet: the retransmission and timeout logic carries on.
+func sendPacket(data []byte) {
+	if data == nil {
+		return // not built: already counted
+	}
+	if err := handle.WritePacketData(data); err != nil {
+		summaryMu.Lock()
+		summaryLZR.SendErrors++
+		n := summaryLZR.SendErrors
+		summaryMu.Unlock()
+		if n <= 100 {
+			fmt.Fprintln(os.Stderr, "send failed:", err)
+		} else if n == 101 {
+			fmt.Fprintln(os.Stderr, "more send errors: counted in the summary only")
+		}
+	}
+}
+
+// emit hands a copy of packet to the writer, so later changes to packet never
+// race with the writer and the exit can wait for every record.
+func emit(writingQueue chan *packet_metadata, packet *packet_metadata) {
+	emitted.Add(1)
+	writingQueue <- packet.clone()
+}
+
+// Drained reports whether every emitted record has been written.
+func Drained() bool {
+	return emitted.Load() == written.Load()
+}
+
+func (f *output_file) Record(packet *packet_metadata, handshakes []string) {
+	defer written.Add(1)
 	packet.fingerprintData()
-
 	if FeedZGrab() {
 		if packet.Fingerprint != "" {
 			fmt.Println(packet.Saddr + ",," + packet.Fingerprint + "," + strconv.Itoa(packet.Sport))
 		}
 	}
-
-	addToSummary( packet )
-
-	out, _ := json.Marshal( packet )
-	_,err := (f.F).WriteString( string(out) )
-	if err != nil {
+	addToSummary(packet)
+	out, _ := json.Marshal(packet)
+	if _, err := f.F.Write(out); err != nil {
 		f.F.Flush()
-		panic(err)
+		log.Fatalf("writing results: %v", err)
 	}
-	_,err = (f.F).WriteString( "\n" )
-	if err != nil {
+	if err := f.F.WriteByte('\n'); err != nil {
 		f.F.Flush()
-		panic(err)
+		log.Fatalf("writing results: %v", err)
 	}
-	return
 }
 
-
-func InitFile( fname string ) *output_file {
-
+func InitFile(fname string) *output_file {
 	var f *os.File
 	if fname == "-" {
 		f = os.Stdout
 	} else {
-		file, err := os.OpenFile( fname, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0777 )
+		file, err := os.OpenFile(fname, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
 		if err != nil {
-			panic(err)
+			log.Fatalf("opening results file: %v", err)
 		}
 		f = file
 	}
-
-	o := &output_file{
-		F: bufio.NewWriter(f),
-	}
-
-	return o
+	return &output_file{F: bufio.NewWriter(f)}
 }
-
