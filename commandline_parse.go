@@ -128,7 +128,7 @@ func checkAndParse(handshake *string, optHandshakes *[]string) ([]string, bool) 
 		(*optHandshakes)[0] = *handshake
 	} else {
 		i := 0
-		for _, h := range strings.Split(*handshake, ",") {
+		for h := range strings.SplitSeq(*handshake, ",") {
 
 			_, ok := GetHandshake(h)
 			if !ok {
