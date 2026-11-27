@@ -76,6 +76,25 @@ sudo zmap --target-port=9002 -O - --source-ip=$source-ip --dryrun | sudo ./ghost
 ### IPv6
 For IPv6, you could just set the ``--ipv6`` flag, and Ghostwire will switch to IPv6 mode.
 
+## Output
+
+One JSON object per line, in LZR's format: existing fields keep their names and meaning. Ghostwire adds:
+
+| Field | Content |
+|---|---|
+| `data_b64` | The exact bytes of the reply, base64. `data` holds the same reply as a JSON string, which is lossy for binary replies (TLS, SMB, ...); use `data_b64` to match or store them. |
+| `refused` | The reply was a server turning the connection away, and the reason: `maxstartups` (OpenSSH "Exceeded MaxStartups") or `penalty` (OpenSSH "Not allowed at this time"). The `fingerprint` still names the protocol (`ssh`), which is what identification is for. |
+
+`data` keeps the whole first reply segment (LZR cut it at about 970 bytes).
+
+The summary printed on stderr at the end adds `InputErrors` (input lines skipped as malformed) and `SendErrors` (packets that could not be built or sent).
+
+## Pacing and end of run
+
+With `-sendSYNs`, targets are released at `-rate` a second evenly, in 10 ms steps, not in one burst at the start of each second.
+
+The run ends as soon as the input is read and no target is pending: each target got an answer or ran out of its timeouts and retransmissions. With `-sendSYNs` that can be before the `-c` cooldown has elapsed, because a target still waiting for its SYN-ACK is pending; with ZMap's output piped in, the whole cooldown is kept. If nothing changes for `-t` x handshakes x 2 seconds while targets are still pending, they are abandoned and the count is reported (LZR ended every run this way).
+
 ## Flags
 ```
 $ ./ghostwire --help

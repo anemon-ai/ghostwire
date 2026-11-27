@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-// Modified by Anemon (2026): see NOTICE. Changes in this file: state accessors hold the shard lock for every read and change; the stored packet is a copy, never shared with a queue or the output.
+// Modified by Anemon (2026): see NOTICE. Changes in this file: data that acknowledges only part of the probe is accepted; state accessors hold the shard lock for every read and change; the stored packet is a copy, never shared with a queue or the output.
 
 package ghostwire
 
@@ -185,6 +185,12 @@ func verifySA(pMap *packet_metadata, pRecv *packet_metadata) bool {
 				return true
 			}
 			if pRecv.Acknum == 0 { // for RSTs
+				return true
+			}
+			// data the server sent before reading all of the probe (a
+			// server-first protocol): it acknowledges none or part of it
+			if len(pRecv.Data) > 0 && pRecv.Acknum >= pMap.Acknum &&
+				pRecv.Acknum < pMap.Acknum+pMap.LZRResponseL {
 				return true
 			}
 		}

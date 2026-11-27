@@ -1,3 +1,5 @@
+// Modified by Anemon (2026): see NOTICE. Changes in this file: version line recognised when binary data follows; OpenSSH refusals.
+
 package ssh
 
 import (
@@ -16,7 +18,19 @@ func (h *HandshakeMod) GetData(dst string) []byte {
 }
 
 func (h *HandshakeMod) Verify(data string) string {
-	if data == "" || !isASCII(data) {
+	if data == "" {
+		return ""
+	}
+	// an SSH version line, even when binary data (the key exchange) follows
+	// in the same reply
+	if hasVersionLine(data) {
+		return "ssh"
+	}
+	// an SSH server turning the connection away
+	if proto, _ := ghostwire.Refusal(data); proto == "ssh" {
+		return "ssh"
+	}
+	if !isASCII(data) {
 		return ""
 	}
 
@@ -27,6 +41,17 @@ func (h *HandshakeMod) Verify(data string) string {
 		return "ssh"
 	}
 	return ""
+}
+
+// hasVersionLine reports whether a line of the reply starts with an SSH
+// protocol version string (RFC 4253 section 4.2 allows other lines before it).
+func hasVersionLine(data string) bool {
+	for line := range strings.SplitSeq(data, "\n") {
+		if strings.HasPrefix(line, "SSH-2.0-") || strings.HasPrefix(line, "SSH-1.") {
+			return true
+		}
+	}
+	return false
 }
 
 func RegisterHandshake() {

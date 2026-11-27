@@ -16,6 +16,7 @@ limitations under the License.
 package ghostwire
 
 import (
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"log"
@@ -62,6 +63,8 @@ type packet_metadata struct {
 	LZRResponseL   int    `json:"-"`
 	ExpectedRToLZR string `json:"expectedRToLZR,omitempty"`
 	Data           string `json:"data,omitempty"`
+	DataB64        string `json:"data_b64,omitempty"` // exact reply bytes, base64 (data is lossy for binary replies)
+	Refused        string `json:"refused,omitempty"`  // the reply was a refusal; reason (see refusal.go)
 	Processing     bool   `json:"-"`
 	HyperACKtive   bool   `json:"ackingFirewall,omitempty"`
 }
@@ -401,6 +404,12 @@ func (packet *packet_metadata) getSourceMac() string {
 func (packet *packet_metadata) fingerprintData() {
 
 	packet.Fingerprint = fingerprintResponse(packet.Data)
+	if packet.Data != "" {
+		packet.DataB64 = base64.StdEncoding.EncodeToString([]byte(packet.Data))
+	}
+	if _, reason := Refusal(packet.Data); reason != "" {
+		packet.Refused = reason
+	}
 
 }
 
