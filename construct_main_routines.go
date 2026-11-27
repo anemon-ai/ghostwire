@@ -16,9 +16,8 @@ limitations under the License.
 package ghostwire
 
 import (
-
-	"github.com/google/gopacket"
-	"github.com/google/gopacket/pcap"
+	"github.com/gopacket/gopacket"
+	"github.com/gopacket/gopacket/pcap"
 
 	//"io"
 	"bufio"
@@ -156,7 +155,7 @@ func ConstructPcapRoutine(workers int) chan *packet_metadata {
 		panic(err)
 	}
 
-	for i := 0; i < workers; i++ {
+	for i := range workers {
 		go func(i int) {
 			for {
 				select {
