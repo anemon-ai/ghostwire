@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-// Modified by Anemon (2026): see NOTICE. Changes in this file: a closed port's RST ends the target; ACKing-firewall answers counted per host; no exit on a refused send; results reach the writer as copies.
+// Modified by Anemon (2026): see NOTICE. Changes in this file: probe sent when a zero window opens; a closed port's RST ends the target; ACKing-firewall answers counted per host; no exit on a refused send; results reach the writer as copies.
 
 package ghostwire
 
@@ -87,6 +87,24 @@ func HandlePcap(opts *options, packet *packet_metadata, ipMeta *pState, timeoutQ
 			closeConnection(packet, ipMeta, writingQueue, true, true)
 			return
 		}
+	}
+
+	// the zero window opened: send the probe now
+	if stored != nil && stored.ExpectedRToLZR == WINDOW && !packet.SYN && packet.ACK && packet.Window > 0 {
+		zwSet(packet.Saddr, zwOpens)
+		stored.Window = packet.Window
+		stored.Counter = 0
+		if waitHandshake(opts, handshakeNum) {
+			// wait has nothing to send: the connection is already
+			// acknowledged, so just start listening
+			stored.updateResponse(ACK)
+			stored.updateTimestamp()
+			ipMeta.update(stored)
+			retransmitQueue <- stored.clone()
+			return
+		}
+		SendAck(opts, stored, ipMeta, timeoutQueue, retransmitQueue, writingQueue, true, true, ACK)
+		return
 	}
 
 	// for every ack received, mark as accepting data

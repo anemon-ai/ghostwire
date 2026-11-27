@@ -61,3 +61,15 @@ func TestRandomISNUsesFullSpace(t *testing.T) {
 		t.Fatal("ISNs stay below 65,536")
 	}
 }
+
+func TestZeroWindowVerdict(t *testing.T) {
+	ip := "203.0.113.9"
+	if zwVerdict(ip) != zwUnknown {
+		t.Fatal("new host has a verdict")
+	}
+	zwSet(ip, zwOpens)
+	zwSet(ip, zwNeverOpens) // the first verdict stands
+	if zwVerdict(ip) != zwOpens {
+		t.Fatal("verdict overwritten")
+	}
+}

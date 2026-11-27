@@ -33,6 +33,7 @@ import (
 var (
 	ACK     string = "ack"
 	SYN_ACK string = "sa"
+	WINDOW  string = "window" // zero-window SYN-ACK acknowledged, waiting for the window to open
 	DATA    string = "data"
 )
 

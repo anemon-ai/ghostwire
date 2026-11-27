@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-// Modified by Anemon (2026): see NOTICE. Changes in this file: no exit on a refused send; queues and the writer get copies.
+// Modified by Anemon (2026): see NOTICE. Changes in this file: a zero-window SYN-ACK is acknowledged and the window awaited; no exit on a refused send; queues and the writer get copies.
 
 package ghostwire
 
@@ -23,12 +23,20 @@ func SendAck(opts *options, synack *packet_metadata, ipMeta *pState,
 	writingQueue chan *packet_metadata, toACK bool, toPUSH bool, expectedResponse string) {
 
 	if synack.windowZero() {
-		if !(RecordOnlyData()) {
-			// not a real SYN-ACK
-			emit(writingQueue, synack)
-		} else {
-			addToSummary(synack)
+		if zwVerdict(synack.Saddr) == zwNeverOpens {
+			// this host's zero window never opened: not a real SYN-ACK
+			endZeroWindow(synack, ipMeta, writingQueue, false)
+			return
 		}
+		// acknowledge it and wait (retransmission clock) for the window to
+		// open, as a SYN-cookie front end does once the server is connected
+		synack.updateResponse(WINDOW)
+		synack.updateResponseL(nil)
+		synack.Counter = 0
+		synack.updateTimestamp()
+		ipMeta.update(synack)
+		sendBareAck(synack)
+		retransmitQueue <- synack.clone()
 		return
 	}
 
@@ -52,4 +60,19 @@ func SendAck(opts *options, synack *packet_metadata, ipMeta *pState,
 
 	synack.updateTimestamp()
 	retransmitQueue <- synack.clone()
+}
+
+// endZeroWindow records a zero-window SYN-ACK that never opened, as LZR did,
+// and ends the target (LZR left its state behind, which retransmitted the SYN
+// and wrote the target up to three times).
+func endZeroWindow(synack *packet_metadata, ipMeta *pState, writingQueue chan *packet_metadata, acked bool) {
+	if acked {
+		sendPacket(constructRST(synack))
+	}
+	synack = ipMeta.remove(synack)
+	if !(RecordOnlyData()) {
+		emit(writingQueue, synack)
+	} else {
+		addToSummary(synack)
+	}
 }

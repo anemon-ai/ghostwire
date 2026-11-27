@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-// Modified by Anemon (2026): see NOTICE. Changes in this file: no empty retransmission during wait.
+// Modified by Anemon (2026): see NOTICE. Changes in this file: zero-window wait; no empty retransmission during wait.
 
 package ghostwire
 
@@ -24,6 +24,21 @@ func HandleTimeout(opts *options, packet *packet_metadata, ipMeta *pState,
 
 	// already dealt with
 	if !ipMeta.metaContains(packet) {
+		return
+	}
+
+	// zero window still closed: acknowledge once more, then give up
+	if packet.ExpectedRToLZR == WINDOW {
+		if packet.Counter < opts.RetransmitNum {
+			packet.incrementCounter()
+			packet.updateTimestamp()
+			ipMeta.update(packet)
+			sendBareAck(packet)
+			retransmitQueue <- packet.clone()
+			return
+		}
+		zwSet(packet.Saddr, zwNeverOpens)
+		endZeroWindow(packet, ipMeta, writingQueue, true)
 		return
 	}
 

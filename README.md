@@ -11,7 +11,7 @@ Ghostwire is a fork of [LZR](https://github.com/stanford-esrg/lzr) by the Stanfo
 - Race-free state and per-connection workers; malformed input and send errors no longer stop a run; bounded queues
 - SSH identified when binary data follows the banner, and from OpenSSH refusals; replies kept whole, with the exact bytes in `data_b64`
 - The run ends when nothing is pending (no fixed 30 s tail); targets paced evenly
-- On the wire (see "Probing" below): one connection per target where LZR used two, closed ports ended by their RST, the ACKing-firewall test once per host, client-like SYNs
+- On the wire (see "Probing" below): one connection per target where LZR used two, services behind SYN-cookie front ends identified, closed ports ended by their RST, the ACKing-firewall test once per host, client-like SYNs
 - Planned: modern TLS probing (TLS 1.3, SNI, ALPN)
 
 Output remains compatible with LZR's JSON format; added fields are listed under "Output".
@@ -93,6 +93,7 @@ The summary printed on stderr at the end adds `InputErrors` (input lines skipped
 ## Probing
 
 - **`wait` then probe on the same connection.** When the first handshake is `wait` and the server says nothing, the next probe is sent on the same open connection instead of a RST and a new SYN (nothing was sent on it, so nothing can have confused the server). A new connection is opened only after the server closes or resets. `wait` no longer sends an empty retransmission.
+- **Zero-window SYN-ACKs.** SYN-cookie and DDoS front ends answer the SYN with a zero window until the real server is connected. LZR ended such targets at once as "not a real service" (and, leaving its state behind, wrote them up to three times). Ghostwire acknowledges the SYN-ACK and waits on the retransmission clock (`-rt`, one retransmission) for the window to open, then probes as usual; if it never opens, the target ends with LZR's record, once, after about 2 s. The verdict is kept per host for the run: once a host's window opened, or never did, its other ports skip the wait.
 - **Closed ports.** A RST answering the SYN ends the target at once (`RST: true` in its record); LZR rejected it on its sequence check, retransmitted the SYN and waited the full timeout.
 - **ACKing-firewall test (`-haf`)** runs once per host per run and its answers count for every port of the host; LZR sent the filter SYNs for every port whose first handshake failed.
 - **SYNs look like a client's:** random 32-bit initial sequence number (LZR: below 65,535), MSS and SACK-permitted options (LZR: none), window 64240 on every packet (LZR echoed the server's), random IPv4 ID with DF set (LZR: 0). Window scaling and timestamps are left out on purpose. RSTs carry the exact next sequence number.

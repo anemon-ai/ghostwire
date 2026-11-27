@@ -78,3 +78,43 @@ func hafResponses(ip string) int {
 	}
 	return 0
 }
+
+// Zero-window SYN-ACKs: a SYN-cookie or DDoS front end answers with a zero
+// window until the real server is connected, then opens it; a tarpit or
+// middlebox never does. Per host and run: once a host's window has opened,
+// or never opened, its other ports skip the test.
+const (
+	zwUnknown int8 = iota
+	zwOpens
+	zwNeverOpens
+)
+
+var (
+	zwMu    sync.Mutex
+	zwHosts = map[string]int8{}
+)
+
+func zwVerdict(ip string) int8 {
+	zwMu.Lock()
+	defer zwMu.Unlock()
+	return zwHosts[ip]
+}
+
+func zwSet(ip string, v int8) {
+	zwMu.Lock()
+	if zwHosts[ip] == zwUnknown {
+		zwHosts[ip] = v
+	}
+	zwMu.Unlock()
+}
+
+// noData is a handshake that sends nothing: a bare ACK.
+type noData struct{}
+
+func (noData) GetData(string) []byte { return nil }
+func (noData) Verify(string) string  { return "" }
+
+func sendBareAck(p *packet_metadata) {
+	ack, _ := constructData(noData{}, p, true, false)
+	sendPacket(ack)
+}
