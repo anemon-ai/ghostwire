@@ -43,14 +43,14 @@ type Workers struct {
 }
 
 // NewWorkers creates n workers whose queues share queueSize slots (at least
-// 65,536 each).
+// 4,096 each).
 func NewWorkers(n int, queueSize int) *Workers {
 	if n < 1 {
 		n = 1
 	}
 	per := queueSize / n
-	if per < 1<<16 {
-		per = 1 << 16
+	if per < 4096 {
+		per = 4096
 	}
 	w := &Workers{chans: make([]chan event, n)}
 	for i := range w.chans {
@@ -75,8 +75,8 @@ func (w *Workers) DispatchTimeout(p *packet_metadata) { w.of(p) <- event{evTimeo
 func (w *Workers) WaitInputs() { w.inputs.Wait() }
 
 // Start runs the workers.
-func (w *Workers) Start(opts *options, ipMeta *pState, timeoutQueue chan *packet_metadata,
-	retransmitQueue chan *packet_metadata, writingQueue chan *packet_metadata) {
+func (w *Workers) Start(opts *options, ipMeta *pState, timeoutQueue *FIFO,
+	retransmitQueue *FIFO, writingQueue *FIFO) {
 
 	for _, ch := range w.chans {
 		go func(ch chan event) {

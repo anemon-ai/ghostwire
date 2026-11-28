@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-// Modified by Anemon (2026): see NOTICE. Changes in this file: -userAgent, -wait; -sni; -queue flag; input format in the help text.
+// Modified by Anemon (2026): see NOTICE. Changes in this file: -userAgent, -wait; -sni; -queue flag; input format in the help text; interface, source IP and gateway MAC detected when not given.
 
 package ghostwire
 
@@ -92,9 +92,9 @@ func init() {
 	fname := "default_" + string(time.Now().Format("20060102150405")) + ".json"
 	filename = flag.String("f", fname, "json results output file name, use '-' for standard output")
 	sendSYNs = flag.Bool("sendSYNs", false, "read targets from stdin, one per line: ip;port, ip:port or [ipv6]:port")
-	sourceIP = flag.String("sourceIP", "", "source IP to send syn packets with (if using sendSYNs flag)")
-	device = flag.String("sendInterface", "ens8", "network interface to send packets on")
-	mac = flag.String("gatewayMac", "", "gateway Mac Address in format xx:xx:xx:xx:xx:xx")
+	sourceIP = flag.String("sourceIP", "", "source IP to send SYNs from with -sendSYNs (default: the sending interface's address)")
+	device = flag.String("sendInterface", "", "network interface to send packets on (default: the default route's interface)")
+	mac = flag.String("gatewayMac", "", "gateway MAC address xx:xx:xx:xx:xx:xx with -sendSYNs (default: the default gateway's, from the neighbour table)")
 	debug = flag.Bool("d", false, "debug printing on")
 	haf = flag.Int("haf", 0, "number of random ephemeral probes to send to filter ACKing firewalls")
 	pushDOnly = flag.Bool("pushDataOnly", false, "Don't attach data to ack but rather to push only")
@@ -116,7 +116,7 @@ func init() {
 	userAgent = flag.String("userAgent", "", "HTTP User-Agent of the HTTP-based probes (default: current Chrome)")
 	waitSec = flag.Int("wait", 6, "seconds the wait probe listens for a server that speaks first")
 	sniName = flag.String("sni", "", "server name sent as TLS SNI when the input gives no hostname for a target (default: none)")
-	queueSize = flag.Int("queue", 0, "capacity of each internal queue (0: 256 x -rate, between 1,048,576 and 16,777,216)")
+	queueSize = flag.Int("queue", 0, "capacity of the capture and worker queues together (0: 65,536); the timer and output queues grow as needed")
 	hafThreshold = flag.Float64("hafThreshold", 1.0, "weight of active random ephemeral probes required to label ACKing firewalls")
 }
 
@@ -216,15 +216,6 @@ func Parse() (*options, bool) {
 	}
 	if *sendSYNs {
 		fmt.Fprintln(os.Stderr, "++Sending SYNs at a rate of: ", *rate)
-	}
-	if *sourceIP != "" {
-		fmt.Fprintln(os.Stderr, "++Using SourceIP:", *sourceIP)
-	}
-	if *device != "ens8" {
-		fmt.Fprintln(os.Stderr, "++Using Sending Interface:", *device)
-	}
-	if *mac != "" {
-		fmt.Fprintln(os.Stderr, "++Using Gateway Mac:", *mac)
 	}
 	if *priorityFingerprint != "" {
 		fmt.Fprintln(os.Stderr, "++Prioritizing Fingerprints:", *priorityFingerprint)

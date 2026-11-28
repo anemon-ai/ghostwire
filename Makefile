@@ -1,13 +1,18 @@
 GO_FILES := $(shell find . -type f -name '*.go')
 BIN      := ghostwire
 
-.PHONY: all race docker clean rst-drop rst-drop-remove
+.PHONY: all race caps docker clean rst-drop rst-drop-remove
 
 # Build only. Does not touch the host firewall.
 all: $(BIN)
 
+# Static binary: pure Go, no libpcap. Raw sockets need CAP_NET_RAW: run as
+# root, or once `make caps` to let an ordinary user run it.
 $(BIN): $(GO_FILES)
-	go build -trimpath -o $(BIN) ./cmd/ghostwire
+	CGO_ENABLED=0 go build -trimpath -o $(BIN) ./cmd/ghostwire
+
+caps: $(BIN)
+	sudo setcap cap_net_raw+ep $(BIN)
 
 race: $(GO_FILES)
 	go build -race -o $(BIN) ./cmd/ghostwire

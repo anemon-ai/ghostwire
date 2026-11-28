@@ -50,9 +50,8 @@ func TestQueueSize(t *testing.T) {
 	oldRate, oldQ := *rate, *queueSize
 	defer func() { *rate, *queueSize = oldRate, oldQ }()
 	for _, c := range []struct{ rate, q, want int }{
-		{1, 0, 1 << 20},
-		{10000, 0, 2560000},
-		{1000000, 0, 1 << 24},
+		{1, 0, 1 << 16},
+		{1000000, 0, 1 << 16},
 		{1, 5000, 5000},
 	} {
 		*rate, *queueSize = c.rate, c.q
@@ -131,14 +130,14 @@ func TestWorkersRouteByConnection(t *testing.T) {
 }
 
 func TestEmitDrained(t *testing.T) {
-	q := make(chan *packet_metadata, 4)
+	q := NewFIFO()
 	p := &packet_metadata{Saddr: "192.0.2.4", Sport: 22, ACKed: false}
 	emit(q, p)
 	p.ACKed = true // must not reach the queued copy
 	if Drained() {
 		t.Fatal("Drained before the record was written")
 	}
-	got := <-q
+	got, _ := q.Pop()
 	if got.ACKed {
 		t.Fatal("writer saw a change made after emit")
 	}

@@ -19,7 +19,7 @@ limitations under the License.
 package ghostwire
 
 func SendSyn(packet *packet_metadata, ipMeta *pState,
-	timeoutQueue chan *packet_metadata) {
+	timeoutQueue *FIFO) {
 	packet.updateResponse(SYN_ACK)
 	packet.updateTimestamp()
 	ipMeta.update(packet)
@@ -27,5 +27,5 @@ func SendSyn(packet *packet_metadata, ipMeta *pState,
 	sendPacket(constructSYN(packet))
 	// wait for a SYN-ACK
 	packet.updateTimestamp()
-	timeoutQueue <- packet.clone()
+	timeoutQueue.Push(packet.clone())
 }

@@ -13,6 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 */
+
+// Modified by Anemon (2026): see NOTICE. Changes in this file: targets as ip;port, ip;port;hostname, ip:port or [ip]:port; data_b64, hostname, tls_version, tls_alert and refused fields; whole first reply kept; copies for queues (clone); random ISN and client window on SYNs; captured frames decoded without libpcap.
+
 package ghostwire
 
 import (
@@ -26,7 +29,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/gopacket/gopacket"
 	"github.com/gopacket/gopacket/layers"
 )
 
@@ -141,44 +143,6 @@ func Explode(ip net.IP) string {
 	}
 	return fmt.Sprintf("%02x%02x:%02x%02x:%02x%02x:%02x%02x:%02x%02x:%02x%02x:%02x%02x:%02x%02x",
 		ip[0], ip[1], ip[2], ip[3], ip[4], ip[5], ip[6], ip[7], ip[8], ip[9], ip[10], ip[11], ip[12], ip[13], ip[14], ip[15])
-}
-
-func convertToPacketM(pkt gopacket.Packet) *packet_metadata {
-	if pkt == nil {
-		return nil
-	}
-	packet := &pkt
-
-	tcpLayer := (*packet).Layer(layers.LayerTypeTCP)
-	if tcpLayer != nil {
-		tcp, _ := tcpLayer.(*layers.TCP)
-		if IPv6Enabled() {
-			ipLayer := (*packet).Layer(layers.LayerTypeIPv6)
-			if ipLayer != nil {
-				ip, _ := ipLayer.(*layers.IPv6)
-
-				ethLayer := (*packet).Layer(layers.LayerTypeEthernet)
-				if ethLayer != nil {
-					eth, _ := ethLayer.(*layers.Ethernet)
-					metapacket := ReadLayersIPv6(ip, tcp, eth)
-					return metapacket
-				}
-			}
-		} else {
-			ipLayer := (*packet).Layer(layers.LayerTypeIPv4)
-			if ipLayer != nil {
-				ip, _ := ipLayer.(*layers.IPv4)
-
-				ethLayer := (*packet).Layer(layers.LayerTypeEthernet)
-				if ethLayer != nil {
-					eth, _ := ethLayer.(*layers.Ethernet)
-					metapacket := ReadLayers(ip, tcp, eth)
-					return metapacket
-				}
-			}
-		}
-	}
-	return nil
 }
 
 func convertFromZMapToPacket(input string) *packet_metadata {

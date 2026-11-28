@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-// Modified by Anemon (2026): see NOTICE. Changes in this file: wait queue on the -wait clock; input paced in 10 ms steps; whole packets captured; queue sizes from -rate or -queue; input, capture and timeouts feed the per-connection workers (events.go); capture errors handled; gateway MAC set once.
+// Modified by Anemon (2026): see NOTICE. Changes in this file: capture on an AF_PACKET ring with a filter assembled in Go (no libpcap); unbounded timer and output queues; wait queue on the -wait clock; input paced; input, capture and timeouts feed the per-connection workers (events.go); capture errors handled; gateway MAC set once.
 
 package ghostwire
 
@@ -22,45 +22,36 @@ import (
 	"bufio"
 	"errors"
 	"fmt"
-	"io"
+	"github.com/gopacket/gopacket/afpacket"
 	"log"
+	"net"
 	"os"
 	"strings"
 	"sync"
 	"time"
-
-	"github.com/gopacket/gopacket"
-	"github.com/gopacket/gopacket/pcap"
 )
 
 var (
-	handle       *pcap.Handle
-	snapshot_len int32 = 65535 // whole packets: the first reply segment is kept in full
-	promiscuous  bool  = false
-	source_mac   string
+	source_mac string
 
 	destMacMu sync.RWMutex
 	dest_mac  string
 )
 
-// QueueSize is the capacity of each queue: -queue when set, otherwise 256
-// slots per target per second of -rate, between 1,048,576 and 16,777,216.
-// A full queue makes its producer wait (backpressure); nothing is dropped.
+// QueueSize is the capacity of each bounded queue (capture, and the workers'
+// queues together): -queue when set, otherwise 65,536. A full bounded queue
+// makes its producer wait; the timer and output queues are unbounded (FIFO).
 func QueueSize() int {
 	if *queueSize > 0 {
 		return *queueSize
 	}
-	n := 256 * *rate
-	if n < 1<<20 {
-		n = 1 << 20
-	}
-	if n > 1<<24 {
-		n = 1 << 24
-	}
-	return n
+	return 1 << 16
 }
 
 func InitParams() {
+	if err := detectNetwork(); err != nil {
+		log.Fatalf("network: %v", err)
+	}
 	source_mac = getSourceMacAddr()
 	setDestMac(getHostMacAddr())
 }
@@ -87,8 +78,8 @@ func learnDestMac(packet *packet_metadata) {
 	destMacMu.Unlock()
 }
 
-func ConstructWritingQueue(workers int) chan *packet_metadata {
-	return make(chan *packet_metadata, QueueSize())
+func ConstructWritingQueue(workers int) *FIFO {
+	return NewFIFO()
 }
 
 // ConstructIncomingRoutine reads the targets from stdin, paced by -rate when
@@ -167,29 +158,27 @@ func ConstructIncomingRoutine(workers *Workers) *sync.WaitGroup {
 	return &done
 }
 
-// ConstructPcapRoutine opens the capture and hands every captured TCP packet
-// to its connection's worker.
+// ConstructPcapRoutine opens the capture ring and the sending socket, and
+// hands every captured TCP packet to its connection's worker.
 func ConstructPcapRoutine(decoders int, workers *Workers) {
-
-	pcapdQueue := make(chan gopacket.Packet, QueueSize())
-	var err error
-	handle, err = pcap.OpenLive(getDevice(), snapshot_len, promiscuous, pcap.BlockForever)
+	if err := openSender(getDevice()); err != nil {
+		log.Fatalf("%v", err)
+	}
+	var dst net.IP
+	if !ReadZMap() && getSourceIP() != "" {
+		dst = net.ParseIP(getSourceIP())
+	}
+	tp, err := openCapture(getDevice(), dst)
 	if err != nil {
-		log.Fatalf("opening capture on %s: %v", getDevice(), err)
-	}
-	// filter out ZMap's SYNs (pure SYN)
-	filter := "tcp[tcpflags] != tcp-syn"
-	if IPv6Enabled() {
-		filter = "(ip6 proto 6 && (ip6[53] & 4 != 0 || ip6[53] != 2))"
-	}
-	if err := handle.SetBPFFilter(filter); err != nil {
-		log.Fatalf("setting capture filter: %v", err)
+		log.Fatalf("%v", err)
 	}
 
+	frames := make(chan []byte, QueueSize())
 	for i := 0; i < decoders; i++ {
 		go func() {
-			for data := range pcapdQueue {
-				packet := convertToPacketM(data)
+			d := newDecoder()
+			for frame := range frames {
+				packet := d.decode(frame)
 				if packet == nil {
 					continue
 				}
@@ -199,25 +188,26 @@ func ConstructPcapRoutine(decoders int, workers *Workers) {
 		}()
 	}
 	go func() {
-		defer handle.Close()
-		defer close(pcapdQueue)
-		packetSource := gopacket.NewPacketSource(handle, handle.LinkType())
+		defer tp.Close()
+		defer close(frames)
 		for {
-			pcapPacket, err := packetSource.NextPacket()
+			data, _, err := tp.ReadPacketData()
 			if err != nil {
-				if errors.Is(err, io.EOF) {
-					return
+				if errors.Is(err, afpacket.ErrTimeout) || errors.Is(err, afpacket.ErrPoll) {
+					continue
 				}
+				fmt.Fprintln(os.Stderr, "capture:", err)
+				time.Sleep(10 * time.Millisecond)
 				continue
 			}
-			pcapdQueue <- pcapPacket
+			frames <- data
 		}
 	}()
 }
 
 // PollTimeoutRoutine starts the two timeout clocks: the timeout queue (-t) and
 // the retransmission queue (-rt). Due entries go back to their workers.
-func PollTimeoutRoutine(ipMeta *pState, timeoutQueue chan *packet_metadata, retransmitQueue chan *packet_metadata,
+func PollTimeoutRoutine(ipMeta *pState, timeoutQueue *FIFO, retransmitQueue *FIFO,
 	workers *Workers, timeoutT int, timeoutR int) {
 
 	timeoutAlg(ipMeta, timeoutQueue, workers, time.Duration(timeoutT)*time.Second)
@@ -228,10 +218,14 @@ func PollTimeoutRoutine(ipMeta *pState, timeoutQueue chan *packet_metadata, retr
 }
 
 // timeoutAlg peeks at the front of the queue and sleeps until it is due.
-func timeoutAlg(ipMeta *pState, queue chan *packet_metadata, workers *Workers, timeout time.Duration) {
+func timeoutAlg(ipMeta *pState, queue *FIFO, workers *Workers, timeout time.Duration) {
 
 	go func() {
-		for packet := range queue {
+		for {
+			packet, ok := queue.Pop()
+			if !ok {
+				return
+			}
 			tdif := time.Since(packet.Timestamp)
 			// front of the queue is early: sleep until it is due
 			if tdif < timeout {
@@ -252,21 +246,21 @@ func timeoutAlg(ipMeta *pState, queue chan *packet_metadata, workers *Workers, t
 	}()
 }
 
-func ConstructRetransmitQueue(workers int) chan *packet_metadata {
-	return make(chan *packet_metadata, QueueSize())
+func ConstructRetransmitQueue(workers int) *FIFO {
+	return NewFIFO()
 }
 
 // waitQueue holds connections on which the wait probe listens; its clock is
 // -wait, independent of the probe timeouts.
-var waitQueue chan *packet_metadata
+var waitQueue *FIFO
 
-func ConstructWaitQueue() chan *packet_metadata {
-	waitQueue = make(chan *packet_metadata, QueueSize())
+func ConstructWaitQueue() *FIFO {
+	waitQueue = NewFIFO()
 	return waitQueue
 }
 
-func ConstructTimeoutQueue(workers int) chan *packet_metadata {
-	return make(chan *packet_metadata, QueueSize())
+func ConstructTimeoutQueue(workers int) *FIFO {
+	return NewFIFO()
 }
 
 // paceStep is the pacing step: 1 ms from 1,000 targets a second, so a late

@@ -13,10 +13,8 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
-      - name: Install libpcap
-        run: sudo apt-get update && sudo apt-get install -y libpcap-dev
-      - name: Build
-        run: go build ./...
+      - name: Build (static, no cgo)
+        run: CGO_ENABLED=0 go build ./...
       - name: Vet
         run: go vet ./...
       - name: Staticcheck

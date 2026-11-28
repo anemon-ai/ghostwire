@@ -18,7 +18,7 @@ limitations under the License.
 
 package ghostwire
 
-func closeConnection(packet *packet_metadata, ipMeta *pState, writingQueue chan *packet_metadata, write bool, ackingFirewall bool) {
+func closeConnection(packet *packet_metadata, ipMeta *pState, writingQueue *FIFO, write bool, ackingFirewall bool) {
 
 	sendPacket(constructRST(packet))
 	// remove from state, we are done now
@@ -34,15 +34,15 @@ func closeConnection(packet *packet_metadata, ipMeta *pState, writingQueue chan 
 	}
 }
 
-func HandlePcap(opts *options, packet *packet_metadata, ipMeta *pState, timeoutQueue chan *packet_metadata,
-	retransmitQueue chan *packet_metadata, writingQueue chan *packet_metadata) {
+func HandlePcap(opts *options, packet *packet_metadata, ipMeta *pState, timeoutQueue *FIFO,
+	retransmitQueue *FIFO, writingQueue *FIFO) {
 
 	verified := ipMeta.verifyScanningIP(packet)
 	if !verified {
 		packet.incrementCounter()
 		packet.updateTimestamp()
 		packet.validationFail()
-		timeoutQueue <- packet.clone()
+		timeoutQueue.Push(packet.clone())
 		return
 	}
 
@@ -104,7 +104,7 @@ func HandlePcap(opts *options, packet *packet_metadata, ipMeta *pState, timeoutQ
 			stored.updateResponse(ACK)
 			stored.updateTimestamp()
 			ipMeta.update(stored)
-			waitQueue <- stored.clone()
+			waitQueue.Push(stored.clone())
 			return
 		}
 		SendAck(opts, stored, ipMeta, timeoutQueue, retransmitQueue, writingQueue, true, true, ACK)
@@ -123,7 +123,7 @@ func HandlePcap(opts *options, packet *packet_metadata, ipMeta *pState, timeoutQ
 		packet.updateResponse(DATA)
 		packet.updateTimestamp()
 		ipMeta.update(packet)
-		timeoutQueue <- packet.clone()
+		timeoutQueue.Push(packet.clone())
 		return
 	}
 

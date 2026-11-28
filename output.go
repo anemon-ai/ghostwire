@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-// Modified by Anemon (2026): see NOTICE. Changes in this file: Closed counter, ZeroWindow only for SYN-ACKs; summary updated under a lock; counted hand-off to the writer (emit); input and send errors counted instead of stopping the run.
+// Modified by Anemon (2026): see NOTICE. Changes in this file: Closed counter, ZeroWindow only for SYN-ACKs; summary updated under a lock; counted hand-off to the writer (emit); input and send errors counted instead of stopping the run; frames sent on a raw AF_PACKET socket.
 
 package ghostwire
 
@@ -125,7 +125,7 @@ func sendPacket(data []byte) {
 	if data == nil {
 		return // not built: already counted
 	}
-	if err := handle.WritePacketData(data); err != nil {
+	if err := writeFrame(data); err != nil {
 		summaryMu.Lock()
 		summaryLZR.SendErrors++
 		n := summaryLZR.SendErrors
@@ -140,9 +140,9 @@ func sendPacket(data []byte) {
 
 // emit hands a copy of packet to the writer, so later changes to packet never
 // race with the writer and the exit can wait for every record.
-func emit(writingQueue chan *packet_metadata, packet *packet_metadata) {
+func emit(writingQueue *FIFO, packet *packet_metadata) {
 	emitted.Add(1)
-	writingQueue <- packet.clone()
+	writingQueue.Push(packet.clone())
 }
 
 // Drained reports whether every emitted record has been written.

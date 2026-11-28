@@ -32,8 +32,8 @@ func waitHandshake(opts *options, n int) bool {
 }
 
 func handleExpired(opts *options, packet *packet_metadata, ipMeta *pState,
-	timeoutQueue chan *packet_metadata, retransmitQueue chan *packet_metadata,
-	writingQueue chan *packet_metadata) {
+	timeoutQueue *FIFO, retransmitQueue *FIFO,
+	writingQueue *FIFO) {
 
 	handshakeNum := ipMeta.getHandshake(packet)
 

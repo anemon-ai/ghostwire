@@ -19,8 +19,8 @@ limitations under the License.
 package ghostwire
 
 func SendAck(opts *options, synack *packet_metadata, ipMeta *pState,
-	timeoutQueue chan *packet_metadata, retransmitQueue chan *packet_metadata,
-	writingQueue chan *packet_metadata, toACK bool, toPUSH bool, expectedResponse string) {
+	timeoutQueue *FIFO, retransmitQueue *FIFO,
+	writingQueue *FIFO, toACK bool, toPUSH bool, expectedResponse string) {
 
 	if synack.windowZero() {
 		if zwVerdict(synack.Saddr) == zwNeverOpens {
@@ -36,7 +36,7 @@ func SendAck(opts *options, synack *packet_metadata, ipMeta *pState,
 		synack.updateTimestamp()
 		ipMeta.update(synack)
 		sendBareAck(synack)
-		retransmitQueue <- synack.clone()
+		retransmitQueue.Push(synack.clone())
 		return
 	}
 
@@ -61,16 +61,16 @@ func SendAck(opts *options, synack *packet_metadata, ipMeta *pState,
 	synack.updateTimestamp()
 	if waitQueue != nil && expectedResponse == ACK && waitHandshake(opts, handshakeNum) {
 		// the wait probe sends nothing: listen for -wait seconds
-		waitQueue <- synack.clone()
+		waitQueue.Push(synack.clone())
 		return
 	}
-	retransmitQueue <- synack.clone()
+	retransmitQueue.Push(synack.clone())
 }
 
 // endZeroWindow records a zero-window SYN-ACK that never opened, as LZR did,
 // and ends the target (LZR left its state behind, which retransmitted the SYN
 // and wrote the target up to three times).
-func endZeroWindow(synack *packet_metadata, ipMeta *pState, writingQueue chan *packet_metadata, acked bool) {
+func endZeroWindow(synack *packet_metadata, ipMeta *pState, writingQueue *FIFO, acked bool) {
 	if acked {
 		sendPacket(constructRST(synack))
 	}

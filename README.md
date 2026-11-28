@@ -8,7 +8,8 @@ Ghostwire is a fork of [LZR](https://github.com/stanford-esrg/lzr) by the Stanfo
 ### Changes from LZR
 
 - Go 1.27, maintained gopacket fork, no MongoDB driver dependency
-- Race-free state and per-connection workers; malformed input and send errors no longer stop a run; bounded queues
+- Race-free state and per-connection workers; malformed input and send errors no longer stop a run; queues that grow and shrink with the work pending
+- Pure Go packet I/O on Linux AF_PACKET (no libpcap, no cgo): one static binary that needs CAP_NET_RAW only; interface, source IP and gateway MAC detected when not given
 - SSH identified when binary data follows the banner, and from OpenSSH refusals; replies kept whole, with the exact bytes in `data_b64`
 - The run ends when nothing is pending (no fixed 30 s tail); targets paced evenly
 - On the wire (see "Probing" below): one connection per target where LZR used two, services behind SYN-cookie front ends identified, closed ports ended by their RST, the ACKing-firewall test once per host, client-like SYNs
@@ -18,14 +19,16 @@ Output remains compatible with LZR's JSON format; added fields are listed under 
 
 ## Building
 
-With Docker:
+With Docker (a static binary in an empty image, run as an unprivileged user with CAP_NET_RAW only):
 ```
 $ docker build -t ghostwire .
+$ docker run --rm -i --network host --cap-drop ALL --cap-add NET_RAW ghostwire -sendSYNs ... < targets
 ```
 
-Native (Go and libpcap headers required):
+Native (Go only; Linux):
 ```
-$ make
+$ make            # static binary, no cgo
+$ make caps       # optional: setcap cap_net_raw+ep, to run it without root
 ```
 
 Ghostwire handles TCP sessions the kernel did not open, so the kernel must not send RSTs for the source IP used by ZMap and Ghostwire. The rule is kept separate from the build:
@@ -58,8 +61,10 @@ zgrab multiple -c etc/all.ini
 To scan a custom list of IP:Port (i.e., using Ghostwire rather than ZMap to open connections):
 
 ```
-sudo ./ghostwire --handshakes http -sendSYNs -sourceIP $source-ip -gatewayMac $gateway -rate $PACKETS_PER_SECOND <services_list
+sudo ./ghostwire --handshakes http -sendSYNs -rate $PACKETS_PER_SECOND <services_list
 ```
+
+The sending interface is the default route's, the source IP that interface's address, and the gateway MAC the default gateway's from the kernel neighbour table (resolved by the kernel when not there yet). `-sendInterface`, `-sourceIP` and `-gatewayMac` override them, and are printed at start with `(detected)` when not given. With ZMap piped in only the interface is detected; the gateway MAC is learned from the replies, as in LZR.
 
 One target per line, as `ip;port` (LZR's format), `ip;port;hostname`, `ip:port` (IPv4) or `[ip]:port` (IPv6):
 ```
@@ -73,7 +78,7 @@ Malformed lines are skipped and counted (`InputErrors` in the summary printed at
 
 To scan a sample of IP:Port from ZMap's dryrun option (i.e., ZMap still determines which IP:Port we use but Ghostwire opens the connection):
 ```
-sudo zmap --target-port=9002 -O - --source-ip=$source-ip --dryrun | sudo ./ghostwire --handshakes http -dryrun -sourceIP $source-ip -gatewayMac $gateway
+sudo zmap --target-port=9002 -O - --source-ip=$source-ip --dryrun | sudo ./ghostwire --handshakes http -dryrun
 ```
 
 ### IPv6
@@ -93,6 +98,8 @@ One JSON object per line, in LZR's format: existing fields keep their names and 
 | `tls_alert` | For a TLS reply that is an alert: its name and code, for example `handshake_failure(40)`, `protocol_version(70)`, `unrecognized_name(112)`. |
 
 `data` keeps the whole first reply segment (LZR cut it at about 970 bytes).
+
+Captured packets are filtered in the kernel (inbound TCP that is not a pure SYN, to `-sourceIP` with `-sendSYNs`), so other traffic on the interface costs nothing.
 
 The summary printed on stderr at the end adds `Closed` (a RST answered the SYN), `InputErrors` (input lines skipped as malformed) and `SendErrors` (packets that could not be built or sent).
 
@@ -152,7 +159,7 @@ Usage of ./ghostwire:
   -forceAllHandshakes
     	Complete all handshakes even if data is returned early on. This also turns off HyperACKtive filtering.
   -gatewayMac string
-    	gateway Mac Address in format xx:xx:xx:xx:xx:xx
+    	gateway MAC address xx:xx:xx:xx:xx:xx with -sendSYNs (default: the default gateway's, from the neighbour table)
   -haf int
     	number of random ephemeral probes to send to filter ACKing firewalls
   -handshakes string
@@ -168,7 +175,7 @@ Usage of ./ghostwire:
   -sni string
         server name sent as TLS SNI when the input gives no hostname for a target (default: none)
   -queue int
-        capacity of each internal queue (0: 256 x -rate, between 1,048,576 and 16,777,216)
+    	capacity of the capture and worker queues together (0: 65,536); the timer and output queues grow as needed
   -priorityFingerprint string
     	fingerprint to prioritize when multiple match
   -pushDataOnly
@@ -178,13 +185,13 @@ Usage of ./ghostwire:
   -rt int
     	number of seconds until re-transmitting packet (default 1)
   -sendInterface string
-    	network interface to send packets on (default "ens8")
+    	network interface to send packets on (default: the default route's interface)
   -sendSYNs
     	will read input from stdin containing a newline-delimited list of ip:port
   -dryrun
       will read output from ZMap's "dryrun" mode (activates sendSYNs by default)
   -sourceIP string
-    	source IP to send syn packets with (if using sendSYNs flag)
+    	source IP to send SYNs from with -sendSYNs (default: the sending interface's address)
   -t int
     	number of seconds to wait in timeout queue for last retransmission (default 5)
   -w int

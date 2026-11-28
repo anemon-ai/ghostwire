@@ -2,7 +2,7 @@
 // per-connection workers (3 x -w) instead of three pools that re-queued busy
 // connections; no shared flags between goroutines; the run ends only after
 // every result is written, without a busy loop. The run ends as soon as
-// nothing is pending (round B); the no-change watchdog is only a safety net.
+// nothing is pending; the no-change watchdog is only a safety net.
 
 package bin
 
@@ -59,7 +59,11 @@ func LZRMain() {
 
 	// the only goroutine writing results
 	go func() {
-		for input := range writingQueue {
+		for {
+			input, ok := writingQueue.Pop()
+			if !ok {
+				return
+			}
 			f.Record(input, options.Handshakes)
 		}
 	}()

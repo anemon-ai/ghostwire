@@ -19,8 +19,8 @@ limitations under the License.
 package ghostwire
 
 func HandleTimeout(opts *options, packet *packet_metadata, ipMeta *pState,
-	timeoutQueue chan *packet_metadata, retransmitQueue chan *packet_metadata,
-	writingQueue chan *packet_metadata) {
+	timeoutQueue *FIFO, retransmitQueue *FIFO,
+	writingQueue *FIFO) {
 
 	// already dealt with
 	if !ipMeta.metaContains(packet) {
@@ -34,7 +34,7 @@ func HandleTimeout(opts *options, packet *packet_metadata, ipMeta *pState,
 			packet.updateTimestamp()
 			ipMeta.update(packet)
 			sendBareAck(packet)
-			retransmitQueue <- packet.clone()
+			retransmitQueue.Push(packet.clone())
 			return
 		}
 		zwSet(packet.Saddr, zwNeverOpens)
