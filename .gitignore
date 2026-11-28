@@ -1,5 +1,6 @@
 *prof
 *.json
+!handshakes/testdata/*.json
 tmp
 temp
 *.csv

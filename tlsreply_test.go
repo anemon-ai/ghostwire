@@ -40,12 +40,12 @@ func TestTLSFieldsOnlyForTLS(t *testing.T) {
 		AddHandshake("tls", tlsStub{})
 	}
 	p := &packet_metadata{Data: "\x15\x03\x03\x00\x02\x02\x28"}
-	p.fingerprintData()
+	p.fingerprintData(nil)
 	if p.TLSAlert != "handshake_failure(40)" {
 		t.Fatalf("tls_alert = %q", p.TLSAlert)
 	}
 	q := &packet_metadata{Data: "SSH-2.0-OpenSSH_9.6\r\n"}
-	q.fingerprintData()
+	q.fingerprintData(nil)
 	if q.TLSAlert != "" || q.TLSVersion != "" {
 		t.Fatal("TLS fields on an SSH reply")
 	}

@@ -49,18 +49,18 @@ func TestVerifySAPartialAck(t *testing.T) {
 func TestFingerprintDataFields(t *testing.T) {
 	raw := "\x15\x03\x03\x00\x02\x02\x28\xff"
 	p := &packet_metadata{Data: raw}
-	p.fingerprintData()
+	p.fingerprintData(nil)
 	got, err := base64.StdEncoding.DecodeString(p.DataB64)
 	if err != nil || string(got) != raw {
 		t.Fatalf("data_b64 does not hold the exact bytes: %q", got)
 	}
 	q := &packet_metadata{Data: "Exceeded MaxStartups\r\n"}
-	q.fingerprintData()
+	q.fingerprintData(nil)
 	if q.Refused != "maxstartups" {
 		t.Fatalf("refused = %q, want maxstartups", q.Refused)
 	}
 	e := &packet_metadata{}
-	e.fingerprintData()
+	e.fingerprintData(nil)
 	if e.DataB64 != "" || e.Refused != "" {
 		t.Fatal("empty reply got data_b64 or refused")
 	}

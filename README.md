@@ -14,6 +14,7 @@ Ghostwire is a fork of [LZR](https://github.com/stanford-esrg/lzr) by the Stanfo
 - The run ends when nothing is pending (no fixed 30 s tail); targets paced evenly
 - On the wire (see "Probing" below): one connection per target where LZR used two, services behind SYN-cookie front ends identified, closed ports ended by their RST, the ACKing-firewall test once per host, client-like SYNs
 - TLS probe with a current ClientHello (TLS 1.3 and 1.2, X25519, ALPN, SNI from the target or `-sni`); LZR's hello kept as `tls-legacy`; `tls_version` and `tls_alert` in the output
+- Every probe tested against a real server (see "Probes and naming" below): SMB, RTSP and IPP probes corrected, X11, Oracle and non-Windows RDP now named, wrong names removed (RDP as S7, Redis as SSH, SMTP or POP3), always one name per reply
 
 Output remains compatible with LZR's JSON format; added fields are listed under "Output".
 
@@ -121,6 +122,21 @@ SNI: the target's hostname from the input, else `-sni <name>`, else none. Withou
 - **Closed ports.** A RST answering the SYN ends the target at once (`RST: true` in its record); LZR rejected it on its sequence check, retransmitted the SYN and waited the full timeout.
 - **ACKing-firewall test (`-haf`)** runs once per host per run and its answers count for every port of the host; LZR sent the filter SYNs for every port whose first handshake failed.
 - **SYNs look like a client's:** random 32-bit initial sequence number (LZR: below 65,535), MSS and SACK-permitted options (LZR: none), window 64240 on every packet (LZR echoed the server's), random IPv4 ID with DF set (LZR: 0). Window scaling and timestamps are left out on purpose. RSTs carry the exact next sequence number.
+
+## Probes and naming
+
+Each probe was run against a real server of its protocol (an emulator built from the specification where none is packaged: Fox, DNP3), on its standard port and on another one; the replies are kept as test fixtures in `handshakes/testdata/replies.json`.
+
+Probes changed from LZR:
+- **smb**: a well-formed SMB1 negotiate (LZR's header was 3 bytes short and servers dropped it) that also offers the SMB 2 dialects, so servers with SMB1 disabled (current Windows and Samba) answer.
+- **rtsp**: `OPTIONS * RTSP/1.0` with `CSeq: 1`; servers closed LZR's `OPTIONS /` without CSeq.
+- **ipp**: a Get-Printer-Attributes request with its body and Content-Length, to `/`; LZR sent neither, and servers waited for the body.
+
+Rules changed: **x11** (LZR's never matched), **oracle** (any TNS reply header, not only the listener's refusal text), **rdp** (any connection confirm with an RDP negotiation response; LZR required Windows's exact bytes), **siemens** (the confirm must carry S7's TSAP parameters; a bare confirm is `unknown`, since old RDP servers send the same), **ipp** (a 200 of type `application/ipp`), **telnet** (0xff is no longer a negotiation byte; it matched BGP's marker), **redis** (its error lines, which echo the client's text, name Redis outright).
+
+Every reply goes through every probe's rule. When several claim it, one name is chosen, in this order: a reply only one protocol produces (Redis's error lines); the probe that was sent, if its rule matched; the probes of `-handshakes` (or `-priorityFingerprint`) in order; LZR's pair rules (`smtp-ftp` for a bare `220` banner, `bgp` over `telnet`, `http` over `dns`, `ssh` or `ftp`, `tls` over `http`, `smtp`, `ipp` and `kubernetes` first); then a fixed list, specific protocols before generic ones. LZR wrote the joined names (`pop3-redis`) when its rules did not decide.
+
+Not covered: BGP speakers answer only peers they accept (they then speak first, and `wait` names them); IPMI is a UDP protocol, so its TCP probe could not be tested.
 
 ## Pacing and end of run
 

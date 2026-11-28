@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-// Modified by Anemon (2026): see NOTICE. Changes in this file: targets as ip;port, ip;port;hostname, ip:port or [ip]:port; data_b64, hostname, tls_version, tls_alert and refused fields; whole first reply kept; copies for queues (clone); random ISN and client window on SYNs; captured frames decoded without libpcap.
+// Modified by Anemon (2026): see NOTICE. Changes in this file: targets as ip;port, ip;port;hostname, ip:port or [ip]:port; data_b64, hostname, tls_version, tls_alert and refused fields; whole first reply kept; copies for queues (clone); random ISN and client window on SYNs; captured frames decoded without libpcap; replies named with the probe that was sent.
 
 package ghostwire
 
@@ -371,9 +371,14 @@ func (packet *packet_metadata) getSourceMac() string {
 
 }
 
-func (packet *packet_metadata) fingerprintData() {
-
-	packet.Fingerprint = fingerprintResponse(packet.Data)
+// fingerprintData names the reply; handshakes is the -handshakes list, so
+// the probe sent is handshakes[HandshakeNum].
+func (packet *packet_metadata) fingerprintData(handshakes []string) {
+	sent := ""
+	if packet.HandshakeNum >= 0 && packet.HandshakeNum < len(handshakes) {
+		sent = handshakes[packet.HandshakeNum]
+	}
+	packet.Fingerprint = fingerprintResponse(packet.Data, sent)
 	if packet.Data != "" {
 		packet.DataB64 = base64.StdEncoding.EncodeToString([]byte(packet.Data))
 	}

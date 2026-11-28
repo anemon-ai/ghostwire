@@ -2,7 +2,10 @@
 
 package ghostwire
 
-import "strings"
+import (
+	"strconv"
+	"strings"
+)
 
 // DefaultUserAgent is the HTTP User-Agent of the HTTP-based probes when
 // -userAgent is not set: current stable Chrome on Windows, in Chrome's reduced
@@ -32,6 +35,12 @@ func HostHeader(t Target) string {
 // HTTPRequest builds an HTTP/1.1 request without a body, headers in the
 // order LZR's probes sent them (Host first, then sorted).
 func HTTPRequest(method, path string, t Target, extra ...[2]string) []byte {
+	return HTTPRequestBody(method, path, t, nil, extra...)
+}
+
+// HTTPRequestBody builds an HTTP/1.1 request; with a body, Content-Length
+// follows the extra headers.
+func HTTPRequestBody(method, path string, t Target, body []byte, extra ...[2]string) []byte {
 	var b strings.Builder
 	b.WriteString(method + " " + path + " HTTP/1.1\r\n")
 	b.WriteString("Host: " + HostHeader(t) + "\r\n")
@@ -40,6 +49,10 @@ func HTTPRequest(method, path string, t Target, extra ...[2]string) []byte {
 	for _, h := range extra {
 		b.WriteString(h[0] + ": " + h[1] + "\r\n")
 	}
+	if body != nil {
+		b.WriteString("Content-Length: " + strconv.Itoa(len(body)) + "\r\n")
+	}
 	b.WriteString("User-Agent: " + UserAgent() + "\r\n\r\n")
+	b.Write(body)
 	return []byte(b.String())
 }

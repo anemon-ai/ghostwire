@@ -14,19 +14,22 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 // Modified by Anemon (2026): see NOTICE. Changes in this file: Target and
-// TargetHandshake, SNIFor.
+// TargetHandshake, SNIFor; one name per reply, chosen in a fixed order
+// (decisive replies, the probe sent, the requested probes, LZR's pairs, a
+// priority list), never joined names.
 
 package ghostwire
 
 import (
 	"slices"
-	"strings"
+	"sync"
 )
 
 var (
 	handshakes     map[string]Handshake
 	handshakeKeys  []string
 	fingerprintMap map[string]int
+	fingerprintMu  sync.Mutex
 )
 
 type Handshake interface {
@@ -72,80 +75,105 @@ func GetHandshake(name string) (Handshake, bool) {
 	return h, ok
 }
 
-// implement a hiearchy where when responses match
-// for two fingerprints, we choose the more specific one
-// e.g., protocols implemented on http
-func hiearchizeFingerprint(fingerprint string) string {
-
-	// prioritize for the handshake being sent
-	// or for handshake which was asked to be prioritized
-	// so if scanning for http ipp will return as http
-	// but if scanning for ipp then http+ipp will return ipp
-
-	req_handshakes := GetAllHandshakes()
-	for _, h := range req_handshakes {
-		if strings.Contains(fingerprint, h) {
-			return h
-		}
-	}
-
-	if strings.Contains(fingerprint, "smtp") && strings.Contains(fingerprint, "ftp") {
-		return "smtp-ftp"
-	} else if strings.Contains(fingerprint, "telnet") && strings.Contains(fingerprint, "bgp") {
-		return "bgp"
-	} else if strings.Contains(fingerprint, "smtp") {
-		return "smtp"
-	} else if strings.Contains(fingerprint, "ipp") {
-		return "ipp"
-	} else if strings.Contains(fingerprint, "kubernetes") {
-		return "kubernetes"
-	} else if strings.Contains(fingerprint, "dns") &&
-		strings.Contains(fingerprint, "http") {
-		return "http"
-	} else if strings.Contains(fingerprint, "ssh") &&
-		strings.Contains(fingerprint, "http") {
-		return "http"
-	} else if strings.Contains(fingerprint, "ftp") &&
-		strings.Contains(fingerprint, "http") {
-		return "http"
-	} else if strings.Contains(fingerprint, "ftp") &&
-		strings.Contains(fingerprint, "ssh") {
-		return "ssh"
-		//probs tls with HTTPS text
-	} else if strings.Contains(fingerprint, "tls") &&
-		strings.Contains(fingerprint, "http") {
-		return "tls"
-	} else {
-		return fingerprint
-	}
-
+// DecisiveHandshake is implemented by probes whose protocol has a reply
+// format no other protocol produces, even when it echoes the client's text
+// (Redis's error lines): such a reply is named after that protocol outright.
+type DecisiveHandshake interface {
+	Decisive(data string) bool
 }
 
-func fingerprintResponse(data string) string {
-	fingerprint := ""
-	tfingerprint := ""
-	multiprint := false
-	for _, name := range handshakeKeys {
-		hand := handshakes[name]
-		tfingerprint = hand.Verify(data)
-		if tfingerprint != "" {
-			//concat fingerprints together
-			if fingerprint == "" {
-				fingerprint += tfingerprint
-			} else {
-				multiprint = true
-				fingerprint += ("-" + tfingerprint)
-			}
+// rank orders protocols for replies claimed by several rules when neither
+// the probe sent, the requested probes nor LZR's pairs decide: specific
+// before generic.
+var rank = []string{
+	"kubernetes", "ipp", "redis", "mongodb", "mysql", "postgres", "mssql", "oracle",
+	"rdp", "siemens", "smb", "x11", "vnc", "mqtt", "amqp", "modbus", "dnp3", "fox",
+	"ipmi", "pptp", "bgp", "rtsp", "memcached_ascii", "memcached_binary",
+	"imap", "pop3", "smtp", "ftp", "telnet", "tls", "http", "ssh", "dns",
+}
 
+// lzrPairs are LZR's tie-break rules, kept as they were.
+func lzrPairs(has func(string) bool) string {
+	switch {
+	case has("smtp") && has("ftp"):
+		return "smtp-ftp" // a bare 220 banner: either
+	case has("telnet") && has("bgp"):
+		return "bgp"
+	case has("smtp"):
+		return "smtp"
+	case has("ipp"):
+		return "ipp"
+	case has("kubernetes"):
+		return "kubernetes"
+	case has("dns") && has("http"):
+		return "http"
+	case has("ssh") && has("http"):
+		return "http"
+	case has("ftp") && has("http"):
+		return "http"
+	case has("ftp") && has("ssh"):
+		return "ssh"
+	case has("tls") && has("http"):
+		return "tls"
+	}
+	return ""
+}
+
+// Fingerprint names the protocol of a reply to the probe sent (its name, ""
+// when unknown): "unknown" when no rule claims it, otherwise exactly one name.
+func Fingerprint(data, sent string) string {
+	for _, name := range handshakeKeys {
+		if d, ok := handshakes[name].(DecisiveHandshake); ok && d.Decisive(data) {
+			return name
 		}
 	}
-	if multiprint {
-		fingerprint = hiearchizeFingerprint(fingerprint)
+	claims := map[string]bool{}
+	for _, name := range handshakeKeys {
+		if v := handshakes[name].Verify(data); v != "" {
+			claims[v] = true
+		}
 	}
-	if fingerprint == "" {
-		fingerprint = "unknown"
+	switch len(claims) {
+	case 0:
+		return "unknown"
+	case 1:
+		for v := range claims {
+			return v
+		}
 	}
+	// the probe sent, when its own rule claims the reply
+	if h, ok := handshakes[sent]; ok {
+		if v := h.Verify(data); v != "" {
+			return v
+		}
+	}
+	// the requested probes, in order (or -priorityFingerprint)
+	for _, name := range GetAllHandshakes() {
+		if claims[name] {
+			return name
+		}
+	}
+	if v := lzrPairs(func(n string) bool { return claims[n] }); v != "" {
+		return v
+	}
+	for _, name := range rank {
+		if claims[name] {
+			return name
+		}
+	}
+	names := make([]string, 0, len(claims))
+	for v := range claims {
+		names = append(names, v)
+	}
+	slices.Sort(names)
+	return names[0]
+}
+
+func fingerprintResponse(data, sent string) string {
+	fingerprint := Fingerprint(data, sent)
+	fingerprintMu.Lock()
 	fingerprintMap[fingerprint] += 1
+	fingerprintMu.Unlock()
 	return fingerprint
 }
 

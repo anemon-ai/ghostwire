@@ -1,3 +1,5 @@
+// Modified by Anemon (2026): see NOTICE. Changes in this file: Redis error replies recognised as decisive (they echo the client's text, which other rules matched).
+
 package redis
 
 import (
@@ -25,6 +27,16 @@ func (h *HandshakeMod) Verify(data string) string {
 		return "redis"
 	}
 	return ""
+}
+
+// Decisive reports a reply in Redis's own error format, which echoes the
+// command it did not understand: "-ERR unknown command 'SSH-2.0-Go', with
+// args beginning with: ". It names Redis whatever the echoed text contains.
+func (h *HandshakeMod) Decisive(data string) bool {
+	return (strings.HasPrefix(data, "-ERR unknown command '") && strings.Contains(data, "', with args beginning with:")) ||
+		strings.HasPrefix(data, "-ERR wrong number of arguments for '") ||
+		strings.HasPrefix(data, "-NOAUTH ") ||
+		strings.HasPrefix(data, "-DENIED Redis")
 }
 
 func RegisterHandshake() {

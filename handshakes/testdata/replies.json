@@ -1,0 +1,2086 @@
+[
+ {
+  "service": "ftp",
+  "server": "vsftpd 3.0.5",
+  "accept": [
+   "ftp"
+  ],
+  "probes": [
+   "amqp",
+   "bgp",
+   "dnp3",
+   "dns",
+   "fox",
+   "ftp",
+   "http",
+   "imap",
+   "ipmi",
+   "ipp",
+   "kubernetes",
+   "memcached_ascii",
+   "memcached_binary",
+   "modbus",
+   "mongodb",
+   "mqtt",
+   "mssql",
+   "mysql",
+   "newlines",
+   "newlines50",
+   "oracle",
+   "pop3",
+   "postgres",
+   "pptp",
+   "rdp",
+   "redis",
+   "rtsp",
+   "siemens",
+   "smb",
+   "smtp",
+   "ssh",
+   "telnet",
+   "tls",
+   "tls-legacy",
+   "vnc",
+   "wait",
+   "x11"
+  ],
+  "reply": "MjIwICh2c0ZUUGQgMy4wLjUpDQo=",
+  "names": {
+   "amqp": "ftp",
+   "bgp": "ftp",
+   "dnp3": "ftp",
+   "dns": "ftp",
+   "fox": "ftp",
+   "ftp": "ftp",
+   "http": "ftp",
+   "imap": "ftp",
+   "ipmi": "ftp",
+   "ipp": "ftp",
+   "kubernetes": "ftp",
+   "memcached_ascii": "ftp",
+   "memcached_binary": "ftp",
+   "modbus": "ftp",
+   "mongodb": "ftp",
+   "mqtt": "ftp",
+   "mssql": "ftp",
+   "mysql": "ftp",
+   "newlines": "ftp",
+   "newlines50": "ftp",
+   "oracle": "ftp",
+   "pop3": "ftp",
+   "postgres": "ftp",
+   "pptp": "ftp",
+   "rdp": "ftp",
+   "redis": "ftp",
+   "rtsp": "ftp",
+   "siemens": "ftp",
+   "smb": "ftp",
+   "smtp": "ftp",
+   "ssh": "ftp",
+   "telnet": "ftp",
+   "tls": "ftp",
+   "tls-legacy": "ftp",
+   "vnc": "ftp",
+   "wait": "ftp",
+   "x11": "ftp"
+  }
+ },
+ {
+  "service": "smtp",
+  "server": "Postfix (Debian trixie)",
+  "accept": [
+   "smtp"
+  ],
+  "probes": [
+   "amqp",
+   "bgp",
+   "dnp3",
+   "dns",
+   "fox",
+   "http",
+   "ipmi",
+   "ipp",
+   "kubernetes",
+   "memcached_ascii",
+   "memcached_binary",
+   "modbus",
+   "mongodb",
+   "mqtt",
+   "mssql",
+   "newlines",
+   "newlines50",
+   "oracle",
+   "postgres",
+   "pptp",
+   "rdp",
+   "redis",
+   "rtsp",
+   "siemens",
+   "smb",
+   "smtp",
+   "ssh",
+   "tls",
+   "tls-legacy",
+   "x11"
+  ],
+  "reply": "NTU0IDUuNS4wIEVycm9yOiBTTVRQIHByb3RvY29sIHN5bmNocm9uaXphdGlvbg0K",
+  "names": {
+   "amqp": "smtp",
+   "bgp": "smtp",
+   "dnp3": "smtp",
+   "dns": "smtp",
+   "fox": "smtp",
+   "http": "smtp",
+   "ipmi": "smtp",
+   "ipp": "smtp",
+   "kubernetes": "smtp",
+   "memcached_ascii": "smtp",
+   "memcached_binary": "smtp",
+   "modbus": "smtp",
+   "mongodb": "smtp",
+   "mqtt": "smtp",
+   "mssql": "smtp",
+   "newlines": "smtp",
+   "newlines50": "smtp",
+   "oracle": "smtp",
+   "postgres": "smtp",
+   "pptp": "smtp",
+   "rdp": "smtp",
+   "redis": "smtp",
+   "rtsp": "smtp",
+   "siemens": "smtp",
+   "smb": "smtp",
+   "smtp": "smtp",
+   "ssh": "smtp",
+   "tls": "smtp",
+   "tls-legacy": "smtp",
+   "x11": "smtp"
+  }
+ },
+ {
+  "service": "telnet",
+  "server": "inetutils telnetd",
+  "accept": [
+   "telnet"
+  ],
+  "probes": [
+   "amqp",
+   "bgp",
+   "dnp3",
+   "dns",
+   "fox",
+   "ftp",
+   "http",
+   "imap",
+   "ipmi",
+   "ipp",
+   "kubernetes",
+   "memcached_ascii",
+   "memcached_binary",
+   "modbus",
+   "mongodb",
+   "mqtt",
+   "mssql",
+   "mysql",
+   "newlines",
+   "newlines50",
+   "oracle",
+   "pop3",
+   "postgres",
+   "pptp",
+   "rdp",
+   "redis",
+   "rtsp",
+   "siemens",
+   "smb",
+   "smtp",
+   "ssh",
+   "telnet",
+   "tls",
+   "tls-legacy",
+   "vnc",
+   "wait",
+   "x11"
+  ],
+  "reply": "//sl//sm//0Y//0g//0j//0n//0k",
+  "names": {
+   "amqp": "telnet",
+   "bgp": "telnet",
+   "dnp3": "telnet",
+   "dns": "telnet",
+   "fox": "telnet",
+   "ftp": "telnet",
+   "http": "telnet",
+   "imap": "telnet",
+   "ipmi": "telnet",
+   "ipp": "telnet",
+   "kubernetes": "telnet",
+   "memcached_ascii": "telnet",
+   "memcached_binary": "telnet",
+   "modbus": "telnet",
+   "mongodb": "telnet",
+   "mqtt": "telnet",
+   "mssql": "telnet",
+   "mysql": "telnet",
+   "newlines": "telnet",
+   "newlines50": "telnet",
+   "oracle": "telnet",
+   "pop3": "telnet",
+   "postgres": "telnet",
+   "pptp": "telnet",
+   "rdp": "telnet",
+   "redis": "telnet",
+   "rtsp": "telnet",
+   "siemens": "telnet",
+   "smb": "telnet",
+   "smtp": "telnet",
+   "ssh": "telnet",
+   "telnet": "telnet",
+   "tls": "telnet",
+   "tls-legacy": "telnet",
+   "vnc": "telnet",
+   "wait": "telnet",
+   "x11": "telnet"
+  }
+ },
+ {
+  "service": "pop3",
+  "server": "Dovecot",
+  "accept": [
+   "pop3"
+  ],
+  "probes": [
+   "amqp",
+   "bgp",
+   "dnp3",
+   "dns",
+   "fox",
+   "ftp",
+   "http",
+   "imap",
+   "ipmi",
+   "ipp",
+   "kubernetes",
+   "memcached_ascii",
+   "memcached_binary",
+   "modbus",
+   "mongodb",
+   "mqtt",
+   "mssql",
+   "mysql",
+   "newlines",
+   "newlines50",
+   "oracle",
+   "pop3",
+   "postgres",
+   "pptp",
+   "rdp",
+   "redis",
+   "rtsp",
+   "siemens",
+   "smb",
+   "smtp",
+   "ssh",
+   "telnet",
+   "tls",
+   "tls-legacy",
+   "vnc",
+   "wait",
+   "x11"
+  ],
+  "reply": "K09LIERvdmVjb3QgcmVhZHkuDQo=",
+  "names": {
+   "amqp": "pop3",
+   "bgp": "pop3",
+   "dnp3": "pop3",
+   "dns": "pop3",
+   "fox": "pop3",
+   "ftp": "pop3",
+   "http": "pop3",
+   "imap": "pop3",
+   "ipmi": "pop3",
+   "ipp": "pop3",
+   "kubernetes": "pop3",
+   "memcached_ascii": "pop3",
+   "memcached_binary": "pop3",
+   "modbus": "pop3",
+   "mongodb": "pop3",
+   "mqtt": "pop3",
+   "mssql": "pop3",
+   "mysql": "pop3",
+   "newlines": "pop3",
+   "newlines50": "pop3",
+   "oracle": "pop3",
+   "pop3": "pop3",
+   "postgres": "pop3",
+   "pptp": "pop3",
+   "rdp": "pop3",
+   "redis": "pop3",
+   "rtsp": "pop3",
+   "siemens": "pop3",
+   "smb": "pop3",
+   "smtp": "pop3",
+   "ssh": "pop3",
+   "telnet": "pop3",
+   "tls": "pop3",
+   "tls-legacy": "pop3",
+   "vnc": "pop3",
+   "wait": "pop3",
+   "x11": "pop3"
+  }
+ },
+ {
+  "service": "imap",
+  "server": "Dovecot",
+  "accept": [
+   "imap"
+  ],
+  "probes": [
+   "amqp",
+   "bgp",
+   "dnp3",
+   "dns",
+   "fox",
+   "ftp",
+   "http",
+   "imap",
+   "ipmi",
+   "ipp",
+   "kubernetes",
+   "memcached_ascii",
+   "memcached_binary",
+   "modbus",
+   "mongodb",
+   "mqtt",
+   "mssql",
+   "mysql",
+   "newlines",
+   "newlines50",
+   "oracle",
+   "pop3",
+   "postgres",
+   "pptp",
+   "rdp",
+   "redis",
+   "rtsp",
+   "siemens",
+   "smb",
+   "smtp",
+   "ssh",
+   "telnet",
+   "tls",
+   "tls-legacy",
+   "vnc",
+   "wait",
+   "x11"
+  ],
+  "reply": "KiBPSyBbQ0FQQUJJTElUWSBJTUFQNHJldjEgTE9HSU4tUkVGRVJSQUxTIElEIEVOQUJMRSBJRExFIFNBU0wtSVIgTElURVJBTCsgU1RBUlRUTFMgTE9HSU5ESVNBQkxFRF0gRG92ZWNvdCByZWFkeS4NCg==",
+  "names": {
+   "amqp": "imap",
+   "bgp": "imap",
+   "dnp3": "imap",
+   "dns": "imap",
+   "fox": "imap",
+   "ftp": "imap",
+   "http": "imap",
+   "imap": "imap",
+   "ipmi": "imap",
+   "ipp": "imap",
+   "kubernetes": "imap",
+   "memcached_ascii": "imap",
+   "memcached_binary": "imap",
+   "modbus": "imap",
+   "mongodb": "imap",
+   "mqtt": "imap",
+   "mssql": "imap",
+   "mysql": "imap",
+   "newlines": "imap",
+   "newlines50": "imap",
+   "oracle": "imap",
+   "pop3": "imap",
+   "postgres": "imap",
+   "pptp": "imap",
+   "rdp": "imap",
+   "redis": "imap",
+   "rtsp": "imap",
+   "siemens": "imap",
+   "smb": "imap",
+   "smtp": "imap",
+   "ssh": "imap",
+   "telnet": "imap",
+   "tls": "imap",
+   "tls-legacy": "imap",
+   "vnc": "imap",
+   "wait": "imap",
+   "x11": "imap"
+  }
+ },
+ {
+  "service": "bgp",
+  "server": "FRR bgpd",
+  "accept": [
+   "bgp"
+  ],
+  "probes": [
+   "amqp",
+   "bgp",
+   "ftp",
+   "imap",
+   "memcached_ascii",
+   "modbus",
+   "mqtt",
+   "mysql",
+   "newlines",
+   "pop3",
+   "postgres",
+   "redis",
+   "smtp",
+   "ssh",
+   "telnet",
+   "vnc",
+   "wait",
+   "x11"
+  ],
+  "reply": "/////////////////////wBtAQT96QC0CgAAAVACBgEEAAEAAQICAgACAkYAAgZBBAAA/ekCAgYAAgZFBAABAQECB0wFAAEBAAACEEkODGY4NjRmMjEzZTIxMgACBEACQHgCCUcHAAEBgAAAAA==",
+  "names": {
+   "amqp": "bgp",
+   "bgp": "bgp",
+   "ftp": "bgp",
+   "imap": "bgp",
+   "memcached_ascii": "bgp",
+   "modbus": "bgp",
+   "mqtt": "bgp",
+   "mysql": "bgp",
+   "newlines": "bgp",
+   "pop3": "bgp",
+   "postgres": "bgp",
+   "redis": "bgp",
+   "smtp": "bgp",
+   "ssh": "bgp",
+   "telnet": "bgp",
+   "vnc": "bgp",
+   "wait": "bgp",
+   "x11": "bgp"
+  }
+ },
+ {
+  "service": "bgp",
+  "server": "FRR bgpd",
+  "accept": [
+   "bgp"
+  ],
+  "probes": [
+   "dnp3",
+   "dns",
+   "fox",
+   "http",
+   "ipmi",
+   "ipp",
+   "kubernetes",
+   "memcached_binary",
+   "mongodb",
+   "mssql",
+   "newlines50",
+   "oracle",
+   "pptp",
+   "rdp",
+   "rtsp",
+   "siemens",
+   "smb",
+   "tls",
+   "tls-legacy"
+  ],
+  "reply": "/////////////////////wAVAwEB",
+  "names": {
+   "dnp3": "bgp",
+   "dns": "bgp",
+   "fox": "bgp",
+   "http": "bgp",
+   "ipmi": "bgp",
+   "ipp": "bgp",
+   "kubernetes": "bgp",
+   "memcached_binary": "bgp",
+   "mongodb": "bgp",
+   "mssql": "bgp",
+   "newlines50": "bgp",
+   "oracle": "bgp",
+   "pptp": "bgp",
+   "rdp": "bgp",
+   "rtsp": "bgp",
+   "siemens": "bgp",
+   "smb": "bgp",
+   "tls": "bgp",
+   "tls-legacy": "bgp"
+  }
+ },
+ {
+  "service": "fox",
+  "server": "emulated (Fox spec)",
+  "accept": [
+   "fox"
+  ],
+  "probes": [
+   "amqp",
+   "bgp",
+   "dnp3",
+   "dns",
+   "fox",
+   "http",
+   "ipmi",
+   "ipp",
+   "kubernetes",
+   "memcached_ascii",
+   "memcached_binary",
+   "modbus",
+   "mongodb",
+   "mqtt",
+   "mssql",
+   "newlines",
+   "newlines50",
+   "oracle",
+   "postgres",
+   "pptp",
+   "rdp",
+   "redis",
+   "rtsp",
+   "siemens",
+   "smb",
+   "smtp",
+   "ssh",
+   "tls",
+   "tls-legacy",
+   "x11"
+  ],
+  "reply": "Zm94IGEgMCAtMSBmb3ggaGVsbG8Kewpmb3gudmVyc2lvbj1zOjEuMApob3N0TmFtZT1zOmJlbmNoCmhvc3RBZGRyZXNzPXM6MTcyLjMxLjk4LjEwCmFwcC5uYW1lPXM6U3RhdGlvbgphcHAudmVyc2lvbj1zOjQuNC43My4yNAp2bS5uYW1lPXM6SmF2YSBIb3RTcG90KFRNKQpvcy5uYW1lPXM6UU5YCnN0YXRpb24ubmFtZT1zOkJFTkNICn07Owo=",
+  "names": {
+   "amqp": "fox",
+   "bgp": "fox",
+   "dnp3": "fox",
+   "dns": "fox",
+   "fox": "fox",
+   "http": "fox",
+   "ipmi": "fox",
+   "ipp": "fox",
+   "kubernetes": "fox",
+   "memcached_ascii": "fox",
+   "memcached_binary": "fox",
+   "modbus": "fox",
+   "mongodb": "fox",
+   "mqtt": "fox",
+   "mssql": "fox",
+   "newlines": "fox",
+   "newlines50": "fox",
+   "oracle": "fox",
+   "postgres": "fox",
+   "pptp": "fox",
+   "rdp": "fox",
+   "redis": "fox",
+   "rtsp": "fox",
+   "siemens": "fox",
+   "smb": "fox",
+   "smtp": "fox",
+   "ssh": "fox",
+   "tls": "fox",
+   "tls-legacy": "fox",
+   "x11": "fox"
+  }
+ },
+ {
+  "service": "mysql",
+  "server": "MySQL 8.4",
+  "accept": [
+   "mysql"
+  ],
+  "probes": [
+   "amqp",
+   "bgp",
+   "dnp3",
+   "dns",
+   "fox",
+   "ftp",
+   "http",
+   "imap",
+   "ipmi",
+   "ipp",
+   "kubernetes",
+   "memcached_ascii",
+   "memcached_binary",
+   "modbus",
+   "mongodb",
+   "mqtt",
+   "mssql",
+   "mysql",
+   "newlines",
+   "newlines50",
+   "oracle",
+   "pop3",
+   "postgres",
+   "pptp",
+   "rdp",
+   "redis",
+   "rtsp",
+   "siemens",
+   "smb",
+   "smtp",
+   "ssh",
+   "telnet",
+   "tls",
+   "tls-legacy",
+   "vnc",
+   "wait",
+   "x11"
+  ],
+  "reply": "SgAAAAo4LjQuMTMACAAAAFVIMQ05RxkHAP///wIA/98VAAAAAAAAAAAAAGphPSc3UyJ2B1wpAwBjYWNoaW5nX3NoYTJfcGFzc3dvcmQA",
+  "names": {
+   "amqp": "mysql",
+   "bgp": "mysql",
+   "dnp3": "mysql",
+   "dns": "mysql",
+   "fox": "mysql",
+   "ftp": "mysql",
+   "http": "mysql",
+   "imap": "mysql",
+   "ipmi": "mysql",
+   "ipp": "mysql",
+   "kubernetes": "mysql",
+   "memcached_ascii": "mysql",
+   "memcached_binary": "mysql",
+   "modbus": "mysql",
+   "mongodb": "mysql",
+   "mqtt": "mysql",
+   "mssql": "mysql",
+   "mysql": "mysql",
+   "newlines": "mysql",
+   "newlines50": "mysql",
+   "oracle": "mysql",
+   "pop3": "mysql",
+   "postgres": "mysql",
+   "pptp": "mysql",
+   "rdp": "mysql",
+   "redis": "mysql",
+   "rtsp": "mysql",
+   "siemens": "mysql",
+   "smb": "mysql",
+   "smtp": "mysql",
+   "ssh": "mysql",
+   "telnet": "mysql",
+   "tls": "mysql",
+   "tls-legacy": "mysql",
+   "vnc": "mysql",
+   "wait": "mysql",
+   "x11": "mysql"
+  }
+ },
+ {
+  "service": "mysql",
+  "server": "MySQL 8.4",
+  "accept": [
+   "mysql"
+  ],
+  "probes": [
+   "amqp"
+  ],
+  "reply": "SgAAAAo4LjQuMTMACQAAADkebQFMFyBKAP///wIA/98VAAAAAAAAAAAAAH5faWI9Dwc8IVceQgBjYWNoaW5nX3NoYTJfcGFzc3dvcmQA",
+  "names": {
+   "amqp": "mysql"
+  }
+ },
+ {
+  "service": "amqp",
+  "server": "RabbitMQ 4",
+  "accept": [
+   "amqp"
+  ],
+  "probes": [
+   "amqp",
+   "dnp3",
+   "dns",
+   "fox",
+   "http",
+   "ipmi",
+   "ipp",
+   "kubernetes",
+   "memcached_binary",
+   "modbus",
+   "mongodb",
+   "mqtt",
+   "mssql",
+   "newlines50",
+   "oracle",
+   "postgres",
+   "pptp",
+   "rdp",
+   "redis",
+   "rtsp",
+   "siemens",
+   "smb",
+   "ssh",
+   "tls",
+   "tls-legacy",
+   "x11"
+  ],
+  "reply": "QU1RUAMBAAA=",
+  "names": {
+   "amqp": "amqp",
+   "dnp3": "amqp",
+   "dns": "amqp",
+   "fox": "amqp",
+   "http": "amqp",
+   "ipmi": "amqp",
+   "ipp": "amqp",
+   "kubernetes": "amqp",
+   "memcached_binary": "amqp",
+   "modbus": "amqp",
+   "mongodb": "amqp",
+   "mqtt": "amqp",
+   "mssql": "amqp",
+   "newlines50": "amqp",
+   "oracle": "amqp",
+   "postgres": "amqp",
+   "pptp": "amqp",
+   "rdp": "amqp",
+   "redis": "amqp",
+   "rtsp": "amqp",
+   "siemens": "amqp",
+   "smb": "amqp",
+   "ssh": "amqp",
+   "tls": "amqp",
+   "tls-legacy": "amqp",
+   "x11": "amqp"
+  }
+ },
+ {
+  "service": "imap",
+  "server": "Dovecot",
+  "accept": [
+   "imap"
+  ],
+  "probes": [
+   "amqp",
+   "bgp",
+   "dnp3",
+   "dns",
+   "fox",
+   "http",
+   "ipmi",
+   "ipp",
+   "kubernetes",
+   "memcached_binary",
+   "modbus",
+   "mqtt",
+   "mssql",
+   "newlines50",
+   "oracle",
+   "postgres",
+   "pptp",
+   "rdp",
+   "redis",
+   "rtsp",
+   "siemens",
+   "smb",
+   "smtp",
+   "ssh",
+   "tls",
+   "tls-legacy",
+   "x11"
+  ],
+  "reply": "KiBPSyBXYWl0aW5nIGZvciBhdXRoZW50aWNhdGlvbiBwcm9jZXNzIHRvIHJlc3BvbmQuLg0K",
+  "names": {
+   "amqp": "imap",
+   "bgp": "imap",
+   "dnp3": "imap",
+   "dns": "imap",
+   "fox": "imap",
+   "http": "imap",
+   "ipmi": "imap",
+   "ipp": "imap",
+   "kubernetes": "imap",
+   "memcached_binary": "imap",
+   "modbus": "imap",
+   "mqtt": "imap",
+   "mssql": "imap",
+   "newlines50": "imap",
+   "oracle": "imap",
+   "postgres": "imap",
+   "pptp": "imap",
+   "rdp": "imap",
+   "redis": "imap",
+   "rtsp": "imap",
+   "siemens": "imap",
+   "smb": "imap",
+   "smtp": "imap",
+   "ssh": "imap",
+   "tls": "imap",
+   "tls-legacy": "imap",
+   "x11": "imap"
+  }
+ },
+ {
+  "service": "memcached",
+  "server": "memcached",
+  "accept": [
+   "memcached_ascii",
+   "memcached_binary"
+  ],
+  "probes": [
+   "bgp",
+   "dnp3",
+   "kubernetes",
+   "newlines",
+   "newlines50",
+   "redis",
+   "rtsp",
+   "tls",
+   "tls-legacy"
+  ],
+  "reply": "RVJST1INCkVSUk9SDQo=",
+  "names": {
+   "bgp": "memcached_binary",
+   "dnp3": "memcached_binary",
+   "kubernetes": "memcached_binary",
+   "newlines": "memcached_binary",
+   "newlines50": "memcached_binary",
+   "redis": "memcached_binary",
+   "rtsp": "memcached_binary",
+   "tls": "memcached_binary",
+   "tls-legacy": "memcached_binary"
+  }
+ },
+ {
+  "service": "memcached",
+  "server": "memcached",
+  "accept": [
+   "memcached_ascii",
+   "memcached_binary"
+  ],
+  "probes": [
+   "fox"
+  ],
+  "reply": "RVJST1INCkVSUk9SDQpFUlJPUg0KRVJST1INCkVSUk9SDQpFUlJPUg0KRVJST1INCkVSUk9SDQpFUlJPUg0KRVJST1INCkVSUk9SDQpFUlJPUg0KRVJST1INCkVSUk9SDQpFUlJPUg0KRVJST1INCkVSUk9SDQpFUlJPUg0K",
+  "names": {
+   "fox": "memcached_binary"
+  }
+ },
+ {
+  "service": "rdp",
+  "server": "xrdp",
+  "accept": [
+   "rdp"
+  ],
+  "probes": [
+   "dnp3",
+   "dns",
+   "fox",
+   "http",
+   "ipmi",
+   "ipp",
+   "kubernetes",
+   "memcached_binary",
+   "mongodb",
+   "mqtt",
+   "mssql",
+   "newlines50",
+   "oracle",
+   "postgres",
+   "siemens",
+   "smb",
+   "tls",
+   "tls-legacy",
+   "x11"
+  ],
+  "reply": "AwAACQLwgCGA",
+  "names": {
+   "dnp3": "unknown",
+   "dns": "unknown",
+   "fox": "unknown",
+   "http": "unknown",
+   "ipmi": "unknown",
+   "ipp": "unknown",
+   "kubernetes": "unknown",
+   "memcached_binary": "unknown",
+   "mongodb": "unknown",
+   "mqtt": "unknown",
+   "mssql": "unknown",
+   "newlines50": "unknown",
+   "oracle": "unknown",
+   "postgres": "unknown",
+   "siemens": "unknown",
+   "smb": "unknown",
+   "tls": "unknown",
+   "tls-legacy": "unknown",
+   "x11": "unknown"
+  }
+ },
+ {
+  "service": "dnp3",
+  "server": "emulated (DNP3 spec)",
+  "accept": [
+   "dnp3"
+  ],
+  "probes": [
+   "dnp3"
+  ],
+  "reply": "BWQFAAoAAQAAo8g=",
+  "names": {
+   "dnp3": "dnp3"
+  }
+ },
+ {
+  "service": "dns",
+  "server": "dnsmasq",
+  "accept": [
+   "dns"
+  ],
+  "probes": [
+   "dns"
+  ],
+  "reply": "ACM5YoGFAAEAAAAAAAANc3RhY2tvdmVyZmxvdwNjb20AAAEAAQ==",
+  "names": {
+   "dns": "dns"
+  }
+ },
+ {
+  "service": "redis",
+  "server": "Redis 7",
+  "accept": [
+   "redis"
+  ],
+  "probes": [
+   "fox",
+   "rtsp",
+   "smtp",
+   "ssh"
+  ],
+  "reply": "LUVSUiB1bmtub3duIGNvbW1hbmQgJ2ZveCcsIHdpdGggYXJncyBiZWdpbm5pbmcgd2l0aDogJ2EnICcxJyAnLTEnICdmb3gnICdoZWxsbycgDQotRVJSIHVua25vd24gY29tbWFuZCAneycsIHdpdGggYXJncyBiZWdpbm5pbmcgd2l0aDogDQotRVJSIHVua25vd24gY29tbWFuZCAnZm94LnZlcnNpb249czoxLjAnLCB3aXRoIGFyZ3MgYmVnaW5uaW5nIHdpdGg6IA0KLUVSUiB1bmtub3duIGNvbW1hbmQgJ2lkPWk6MScsIHdpdGggYXJncyBiZWdpbm5pbmcgd2l0aDogDQotRVJSIHVua25vd24gY29tbWFuZCAnaG9zdE5hbWU9czp4cHZtLTBvbWRjMDF4bXknLCB3aXRoIGFyZ3MgYmVnaW5uaW5nIHdpdGg6IA0KLUVSUiB1bmtub3duIGNvbW1hbmQgJ2hvc3RBZGRyZXNzPXM6MTkyLjE2OC4xLjEyNScsIHdpdGggYXJncyBiZWdpbm5pbmcgd2l0aDogDQotRVJSIHVua25vd24gY29tbWFuZCAnYXBwLm5hbWU9czpXb3JrYmVuY2gnLCB3aXRoIGFyZ3MgYmVnaW5uaW5nIHdpdGg6IA0KLUVSUiB1bmtub3duIGNvbW1hbmQgJ2FwcC52ZXJzaW9uPXM6My43LjQ0Jywgd2l0aCBhcmdzIGJlZ2lubmluZyB3aXRoOiANCi1FUlIgdW5rbm93biBjb21tYW5kICd2bS5uYW1lPXM6SmF2YScsIHdpdGggYXJncyBiZWdpbm5pbmcgd2l0aDogJ0hvdFNwb3QoVE0pJyAnU2VydmVyJyAnVk0nIA0KLUVSUiB1bmtub3duIGNvbW1hbmQgJ3ZtLnZlcnNpb249czoyMC40LWIwMicsIHdpdGggYXJncyBiZWdpbm5pbmcgd2l0aDogDQotRVJSIHVua25vd24gY29tbWFuZCAnb3MubmFtZT1zOldpbmRvd3MnLCB3aXRoIGFyZ3MgYmVnaW5uaW5nIHdpdGg6ICdYUCcgDQotRVJSIHVua25vd24gY29tbWFuZCAnb3MudmVyc2lvbj1zOjUuMScsIHdpdGggYXJncyBiZWdpbm5pbmcgd2l0aDogDQotRVJSIHVua25vd24gY29tbWFuZCAnbGFuZz1zOmVuJywgd2l0aCBhcmdzIGJlZ2lubmluZyB3aXRoOiANCi1FUlIgdW5rbm93biBjb21tYW5kICd0aW1lWm9uZT1zOkFtZXJpY2EvTG9zX0FuZ2VsZXM7LTI4ODAwMDAwOzM2MDAwMDA7MDI6MDA6MDAuMDAwLHdhbGwsbWFyY2gsOCxvbicsIHdpdGggYXJncyBiZWdpbm5pbmcgd2l0aDogJ29yJyAnYWZ0ZXIsc3VuZGF5LHVuZGVmaW5lZDswMjowMDowMC4wMDAsd2FsbCxub3ZlbWJlciwxLG9uJyAnb3InICdhZnRlcixzdW5kYXksdW5kZWZpbmVkJyANCi1FUlIgdW5rbm93biBjb21tYW5kICdob3N0SWQ9czpXaW4tOTlDQi1ENDlELTU0NDItMDdCQicsIHdpdGggYXJncyBiZWdpbm5pbmcgd2l0aDogDQotRVJSIHVua25vd24gY29tbWFuZCAndm1VdWlkPXM6OGI1MzBiYzgtNzZjNS00MTM5LWEyZWEtMGZhYmQzOTRkMzA1Jywgd2l0aCBhcmdzIGJlZ2lubmluZyB3aXRoOiANCi1FUlIgdW5rbm93biBjb21tYW5kICdicmFuZElkPXM6dnlrb24nLCB3aXRoIGFyZ3MgYmVnaW5uaW5nIHdpdGg6IA0KLUVSUiB1bmtub3duIGNvbW1hbmQgJ307OycsIHdpdGggYXJncyBiZWdpbm5pbmcgd2l0aDogDQo=",
+  "names": {
+   "fox": "redis",
+   "rtsp": "redis",
+   "smtp": "redis",
+   "ssh": "redis"
+  }
+ },
+ {
+  "service": "redis",
+  "server": "Redis 7",
+  "accept": [
+   "redis"
+  ],
+  "probes": [
+   "memcached_ascii"
+  ],
+  "reply": "LUVSUiB1bmtub3duIGNvbW1hbmQgJ3N0YXRzJywgd2l0aCBhcmdzIGJlZ2lubmluZyB3aXRoOiANCg==",
+  "names": {
+   "memcached_ascii": "redis"
+  }
+ },
+ {
+  "service": "smtp",
+  "server": "Postfix (Debian trixie)",
+  "accept": [
+   "smtp"
+  ],
+  "probes": [
+   "ftp",
+   "imap",
+   "mysql",
+   "pop3",
+   "telnet",
+   "vnc",
+   "wait"
+  ],
+  "reply": "MjIwIGJlbmNoLmxvY2FsIEVTTVRQIFBvc3RmaXggKERlYmlhbikNCg==",
+  "names": {
+   "ftp": "smtp",
+   "imap": "smtp",
+   "mysql": "smtp",
+   "pop3": "smtp",
+   "telnet": "smtp",
+   "vnc": "smtp",
+   "wait": "smtp"
+  }
+ },
+ {
+  "service": "vnc",
+  "server": "x11vnc",
+  "accept": [
+   "vnc"
+  ],
+  "probes": [
+   "ftp",
+   "imap",
+   "mysql",
+   "pop3",
+   "telnet",
+   "vnc",
+   "wait"
+  ],
+  "reply": "UkZCIDAwMy4wMDgK",
+  "names": {
+   "ftp": "vnc",
+   "imap": "vnc",
+   "mysql": "vnc",
+   "pop3": "vnc",
+   "telnet": "vnc",
+   "vnc": "vnc",
+   "wait": "vnc"
+  }
+ },
+ {
+  "service": "ipp",
+  "server": "CUPS 2.4",
+  "accept": [
+   "ipp",
+   "http",
+   "tls"
+  ],
+  "probes": [
+   "http"
+  ],
+  "reply": "SFRUUC8xLjEgMjAwIE9LDQpDb25uZWN0aW9uOiBLZWVwLUFsaXZlDQpDb250ZW50LUxhbmd1YWdlOiBlbl9VUw0KQ29udGVudC1MZW5ndGg6IDIyNjQNCkNvbnRlbnQtVHlwZTogdGV4dC9odG1sOyBjaGFyc2V0PXV0Zi04DQpEYXRlOiBTYXQsIDI4IE5vdiAyMDI2IDA4OjM1OjAyIEdNVA0KS2VlcC1BbGl2ZTogdGltZW91dD0xMA0KTGFzdC1Nb2RpZmllZDogV2VkLCAwNSBOb3YgMjAyNSAxNDo0NTowNSBHTVQNCkFjY2VwdC1FbmNvZGluZzogZ3ppcCwgZGVmbGF0ZSwgaWRlbnRpdHkNClNlcnZlcjogQ1VQUy8yLjQgSVBQLzIuMQ0KWC1GcmFtZS1PcHRpb25zOiBERU5ZDQpDb250ZW50LVNlY3VyaXR5LVBvbGljeTogZnJhbWUtYW5jZXN0b3JzICdub25lJw0KDQo=",
+  "names": {
+   "http": "http"
+  }
+ },
+ {
+  "service": "ipp",
+  "server": "CUPS 2.4",
+  "accept": [
+   "ipp",
+   "http",
+   "tls"
+  ],
+  "probes": [
+   "ipp"
+  ],
+  "reply": "SFRUUC8xLjEgMjAwIE9LDQpDb25uZWN0aW9uOiBLZWVwLUFsaXZlDQpDb250ZW50LUxhbmd1YWdlOiBlbg0KQ29udGVudC1MZW5ndGg6IDEyNw0KQ29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi9pcHANCkRhdGU6IFNhdCwgMjggTm92IDIwMjYgMDg6MzU6MjMgR01UDQpLZWVwLUFsaXZlOiB0aW1lb3V0PTEwDQpBY2NlcHQtRW5jb2Rpbmc6IGd6aXAsIGRlZmxhdGUsIGlkZW50aXR5DQpTZXJ2ZXI6IENVUFMvMi40IElQUC8yLjENClgtRnJhbWUtT3B0aW9uczogREVOWQ0KQ29udGVudC1TZWN1cml0eS1Qb2xpY3k6IGZyYW1lLWFuY2VzdG9ycyAnbm9uZScNCg0K",
+  "names": {
+   "ipp": "ipp"
+  }
+ },
+ {
+  "service": "rtsp",
+  "server": "MediaMTX",
+  "accept": [
+   "rtsp",
+   "http"
+  ],
+  "probes": [
+   "http",
+   "ipp"
+  ],
+  "reply": "SFRUUC8xLjEgNDAwIEJhZCBSZXF1ZXN0DQpDb250ZW50LUxlbmd0aDogMA0KDQo=",
+  "names": {
+   "http": "http",
+   "ipp": "http"
+  }
+ },
+ {
+  "service": "kubernetes",
+  "server": "k3s",
+  "accept": [
+   "kubernetes",
+   "tls"
+  ],
+  "probes": [
+   "http",
+   "ipp",
+   "rtsp"
+  ],
+  "reply": "SFRUUC8xLjAgNDAwIEJhZCBSZXF1ZXN0DQoNCkNsaWVudCBzZW50IGFuIEhUVFAgcmVxdWVzdCB0byBhbiBIVFRQUyBzZXJ2ZXIuCg==",
+  "names": {
+   "http": "tls",
+   "ipp": "tls",
+   "rtsp": "tls"
+  }
+ },
+ {
+  "service": "ipp",
+  "server": "CUPS 2.4",
+  "accept": [
+   "ipp",
+   "http",
+   "tls"
+  ],
+  "probes": [
+   "kubernetes"
+  ],
+  "reply": "FgMDAFcCAABTAwNdgDycl77bcV6DQifAKQhOKN0amq4j77pET1dOR1JEASAtZN8M/XAtDi+0hZ4966/eryaCnRB/JikbzjGdj4UOE8AvAAALAAsAAgEA/wEAAQA=",
+  "names": {
+   "kubernetes": "tls"
+  }
+ },
+ {
+  "service": "ipp",
+  "server": "CUPS 2.4",
+  "accept": [
+   "ipp",
+   "http",
+   "tls"
+  ],
+  "probes": [
+   "kubernetes"
+  ],
+  "reply": "FgMDAFcCAABTAwOYeR7X8h50yjsrN26mlIGokiSH60KDQXNET1dOR1JEASCjIgREw5gYRgkxHl8OjGtS1giSJw6pTixGogKSYKPl3MAvAAALAAsAAgEA/wEAAQA=",
+  "names": {
+   "kubernetes": "tls"
+  }
+ },
+ {
+  "service": "kubernetes",
+  "server": "k3s",
+  "accept": [
+   "kubernetes",
+   "tls"
+  ],
+  "probes": [
+   "kubernetes"
+  ],
+  "reply": "FgMDADcCAAAzAwM8TV4rbnM4TCFcoKW+U6KcUuFf5SqoPJBET1dOR1JEAQDAKwAAC/8BAAEAAAsAAgEAFgMDA7MLAAOvAAOsAAIrMIICJzCCAc6gAwIBAgIIN/uwFJhB1uowCgYIKoZIzj0EAwIwIzEhMB8GA1UEAwwYazNzLXNlcnZlci1jYUAxNzk1ODU0NzkzMB4XDTI2MTEyODA4MzMxM1oXDTI3MTEyODA4MzMxNFowHDEMMAoGA1UEChMDazNzMQwwCgYDVQQDEwNrM3MwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARIgDsat/TcA/vw657uCmPEw+uLkV2UcJBbCY2rDDgWkeFRwL8pP1LBUzBcpfITnIXTlVtUM74R3SDBd0zE1DsPo4HyMIHvMA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDATAfBgNVHSMEGDAWgBRjFlzqDrmcHj68J8nvGWy5dj8vpzCBpgYDVR0RBIGeMIGbggw2NThkYjdkZDYwMDeCCmt1YmVybmV0ZXOCEmt1YmVybmV0ZXMuZGVmYXVsdIIWa3ViZXJuZXRlcy5kZWZhdWx0LnN2Y4Ika3ViZXJuZXRlcy5kZWZhdWx0LnN2Yy5jbHVzdGVyLmxvY2Fsgglsb2NhbGhvc3SHBAorAAGHBH8AAAGHBKwfYgWHEAAAAAAAAAAAAAAAAAAAAAEwCgYIKoZIzj0EAwIDRwAwRAIgcvUsZz1w+soJePVDZ4OAE+rDOmNudYe4mZAKYEe1x68CIGikqNMIe068GD5eLARoaUSbgH6yGda2N9cF+3G9FwdVAAF7MIIBdzCCAR2gAwIBAgIBADAKBggqhkjOPQQDAjAjMSEwHwYDVQQDDBhrM3Mtc2VydmVyLWNhQDE3OTU4NTQ3OTMwHhcNMjYxMTI4MDgzMzEzWhcNMzYxMTI1MDgzMzEzWjAjMSEwHwYDVQQDDBhrM3Mtc2VydmVyLWNhQDE3OTU4NTQ3OTMwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ0XMYIupDpqpgTli/F8xAjHmibTi0GfwDQR+tXL4QuSPSf7hoKB774mdlnuyhaIP3Ml93YyBZwaJ/YpT832Yxpo0IwQDAOBgNVHQ8BAf8EBAMCAqQwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUYxZc6g65nB4+vCfJ7xlsuXY/L6cwCgYIKoZIzj0EAwIDSAAwRQIhANk8wNmkuxmND2d7M5iegooOqJbGTBInACHW2N289StRAiAEEavP8V9Zf1T19EbQPcKTrjUQPoX9IC58u38wqXzNyBYDAwCVDAAAkQMAF0EE6K7ZjhtmjQF2gptFCO17e41qAik+BST42/JcYmi8/BHxw/ODhMJXixLoiWpobTkFT6Vy2AYdJefraE7NbIcuZQQDAEgwRgIhALBOApXuKEH3MiyfI7+BCM2KLjCGHiSoNTC78R7HMoWRAiEAyG0Tobr9X7WeuD6+1slRARtJoiScOBcdhD75Crer3eMWAwMAIw0AAB8CAUAAGAgEBAMIBwgFCAYEAQUBBgEFAwYDAgECAwAAFgMDAAQOAAAA",
+  "names": {
+   "kubernetes": "kubernetes"
+  }
+ },
+ {
+  "service": "kubernetes",
+  "server": "k3s",
+  "accept": [
+   "kubernetes",
+   "tls"
+  ],
+  "probes": [
+   "kubernetes"
+  ],
+  "reply": "FgMDADcCAAAzAwOwbagnNwFqgUIxLJRDamuS52cdjN1n19tET1dOR1JEAQDAKwAAC/8BAAEAAAsAAgEAFgMDA7MLAAOvAAOsAAIrMIICJzCCAc6gAwIBAgIIN/uwFJhB1uowCgYIKoZIzj0EAwIwIzEhMB8GA1UEAwwYazNzLXNlcnZlci1jYUAxNzk1ODU0NzkzMB4XDTI2MTEyODA4MzMxM1oXDTI3MTEyODA4MzMxNFowHDEMMAoGA1UEChMDazNzMQwwCgYDVQQDEwNrM3MwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARIgDsat/TcA/vw657uCmPEw+uLkV2UcJBbCY2rDDgWkeFRwL8pP1LBUzBcpfITnIXTlVtUM74R3SDBd0zE1DsPo4HyMIHvMA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDATAfBgNVHSMEGDAWgBRjFlzqDrmcHj68J8nvGWy5dj8vpzCBpgYDVR0RBIGeMIGbggw2NThkYjdkZDYwMDeCCmt1YmVybmV0ZXOCEmt1YmVybmV0ZXMuZGVmYXVsdIIWa3ViZXJuZXRlcy5kZWZhdWx0LnN2Y4Ika3ViZXJuZXRlcy5kZWZhdWx0LnN2Yy5jbHVzdGVyLmxvY2Fsgglsb2NhbGhvc3SHBAorAAGHBH8AAAGHBKwfYgWHEAAAAAAAAAAAAAAAAAAAAAEwCgYIKoZIzj0EAwIDRwAwRAIgcvUsZz1w+soJePVDZ4OAE+rDOmNudYe4mZAKYEe1x68CIGikqNMIe068GD5eLARoaUSbgH6yGda2N9cF+3G9FwdVAAF7MIIBdzCCAR2gAwIBAgIBADAKBggqhkjOPQQDAjAjMSEwHwYDVQQDDBhrM3Mtc2VydmVyLWNhQDE3OTU4NTQ3OTMwHhcNMjYxMTI4MDgzMzEzWhcNMzYxMTI1MDgzMzEzWjAjMSEwHwYDVQQDDBhrM3Mtc2VydmVyLWNhQDE3OTU4NTQ3OTMwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ0XMYIupDpqpgTli/F8xAjHmibTi0GfwDQR+tXL4QuSPSf7hoKB774mdlnuyhaIP3Ml93YyBZwaJ/YpT832Yxpo0IwQDAOBgNVHQ8BAf8EBAMCAqQwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUYxZc6g65nB4+vCfJ7xlsuXY/L6cwCgYIKoZIzj0EAwIDSAAwRQIhANk8wNmkuxmND2d7M5iegooOqJbGTBInACHW2N289StRAiAEEavP8V9Zf1T19EbQPcKTrjUQPoX9IC58u38wqXzNyBYDAwCUDAAAkAMAF0EE9kgUlrdm/LHdkDkpe7NpAkZq3nypecoKZloFOmZxB9UYVIyUQtOGxf63dwlJARp8dmz9enlnAJoNYg8ipWDaBAQDAEcwRQIhAIsxaD5kyha/qlS/9rh6RMbAj744LywHvf+nShRaaGMeAiAnYKtm1zfC6S+BQmgwV3Tp8cevwUNAt2DIdCkcWABxbRYDAwAjDQAAHwIBQAAYCAQEAwgHCAUIBgQBBQEGAQUDBgMCAQIDAAAWAwMABA4AAAA=",
+  "names": {
+   "kubernetes": "kubernetes"
+  }
+ },
+ {
+  "service": "memcached",
+  "server": "memcached",
+  "accept": [
+   "memcached_ascii",
+   "memcached_binary"
+  ],
+  "probes": [
+   "memcached_ascii"
+  ],
+  "reply": "U1RBVCBwaWQgMTkyDQpTVEFUIHVwdGltZSAzMTgNClNUQVQgdGltZSAxNzk1ODU0OTM2DQpTVEFUIHZlcnNpb24gMS42LjM4DQpTVEFUIGxpYmV2ZW50IDIuMS4xMy1zdGFibGUNClNUQVQgcG9pbnRlcl9zaXplIDY0DQpTVEFUIHJ1c2FnZV91c2VyIDAuMDM0NjUyDQpTVEFUIHJ1c2FnZV9zeXN0ZW0gMC4wMDk4NjcNClNUQVQgbWF4X2Nvbm5lY3Rpb25zIDEwMjQNClNUQVQgY3Vycl9jb25uZWN0aW9ucyA3DQpTVEFUIHRvdGFsX2Nvbm5lY3Rpb25zIDI0DQpTVEFUIHJlamVjdGVkX2Nvbm5lY3Rpb25zIDANClNUQVQgY29ubmVjdGlvbl9zdHJ1Y3R1cmVzIDgNClNUQVQgcmVzcG9uc2Vfb2JqX29vbSAwDQpTVEFUIHJlc3BvbnNlX29ial9jb3VudCAxDQpTVEFUIHJlc3BvbnNlX29ial9ieXRlcyA2NTUzNg0KU1RBVCByZWFkX2J1Zl9jb3VudCAxNA0KU1RBVCByZWFkX2J1Zl9ieXRlcyAyMjkzNzYNClNUQVQgcmVhZF9idWZfYnl0ZXNfZnJlZSA0OTE1Mg0KU1RBVCByZWFkX2J1Zl9vb20gMA0KU1RBVCByZXNlcnZlZF9mZHMgMjANClNUQVQgY21kX2dldCAwDQpTVEFUIGNtZF9zZXQgMA0KU1RBVCBjbWRfZmx1c2ggMA0KU1RBVCBjbWRfdG91Y2ggMA0KU1RBVCBjbWRfbWV0YSAwDQpTVEFUIGdldF9oaXRzIDANClNUQVQgZ2V0X21pc3NlcyAwDQpTVEFUIGdldF9leHBpcmVkIDANClNUQVQgZ2V0X2ZsdXNoZWQgMA0KU1RBVCBkZWxldGVfbWlzc2VzIDANClNUQVQgZGVsZXRlX2hpdHMgMA0KU1RBVCBpbmNyX21pc3NlcyAwDQpTVEFUIGluY3JfaGl0cyAwDQpTVEFUIGRlY3JfbWlzc2VzIDANClNUQVQgZGVjcl9oaXRzIDANClNUQVQgY2FzX21pc3NlcyAwDQpTVEFUIGNhc19oaXRzIDANClNUQVQgY2FzX2JhZHZhbCAwDQpTVEFUIHRvdWNoX2hpdHMgMA0KU1RBVCB0b3VjaF9taXNzZXMgMA0KU1RBVCBzdG9yZV90b29fbGFyZ2UgMA0KU1RBVCBzdG9yZV9ub19tZW1vcnkgMA0KU1RBVCBhdXRoX2NtZHMgMA0KU1RBVCBhdXRoX2Vycm9ycyAwDQpTVEFUIGJ5dGVzX3JlYWQgNDU0Mw0KU1RBVCBieXRlc193cml0dGVuIDM2NA0KU1RBVCBsaW1pdF9tYXhieXRlcyA2NzEwODg2NA0KU1RBVCBhY2NlcHRpbmdfY29ubnMgMQ0KU1RBVCBsaXN0ZW5fZGlzYWJsZWRfbnVtIDANClNUQVQgdGltZV9pbl9saXN0ZW5fZGlzYWJsZWRfdXMgMA0KU1RBVCB0aHJlYWRzIDQNClNUQVQgY29ubl95aWVsZHMgMA0KU1RBVCBoYXNoX3Bvd2VyX2xldmVsIDE2DQpTVEFUIGhhc2hfYnl0ZXMgNTI0Mjg4DQpTVEFUIGhhc2hfaXNfZXhwYW5kaW5nIDANClNUQVQgc2xhYl9yZWFzc2lnbl9yZXNjdWVzIDANClNUQVQgc2xhYl9yZWFzc2lnbl9jaHVua19yZXNjdWVzIDANClNUQVQgc2xhYl9yZWFzc2lnbl9pbmxpbmVfcmVjbGFpbSAwDQpTVEFUIHNsYWJfcmVhc3NpZ25fYnVzeV9pdGVtcyAwDQpTVEFUIHNsYWJfcmVhc3NpZ25fYnVzeV9kZWxldGVzIDANClNUQVQgc2xhYl9yZWFzc2lnbl9idXN5X25vbWVtIDANClNUQVQgc2xhYl9yZWFzc2lnbl9ydW5uaW5nIDANClNUQVQgc2xhYnNfbW92ZWQgMA0KU1RBVCBscnVfY3Jhd2xlcl9ydW5uaW5nIDANClNUQVQgbHJ1X2NyYXdsZXJfc3RhcnRzIDMNClNUQVQgbHJ1X21haW50YWluZXJfanVnZ2xlcyAzNjcNClNUQVQgbWFsbG9jX2ZhaWxzIDANClNUQVQgbG9nX3dvcmtlcl9kcm9wcGVkIDANClNUQVQgbG9nX3dvcmtlcl93cml0dGVuIDANClNUQVQgbG9nX3dhdGNoZXJfc2tpcHBlZCAwDQpTVEFUIGxvZ193YXRjaGVyX3NlbnQgMA0KU1RBVCBsb2dfd2F0Y2hlcnMgMA0KU1RBVCB1bmV4cGVjdGVkX25hcGlfaWRzIDANClNUQVQgcm91bmRfcm9iaW5fZmFsbGJhY2sgMA0KU1RBVCBieXRlcyAwDQpTVEFUIGN1cnJfaXRlbXMgMA0KU1RBVCB0b3RhbF9pdGVtcyAwDQpTVEFUIHNsYWJfZ2xvYmFsX3BhZ2VfcG9vbCAwDQpTVEFUIGV4cGlyZWRfdW5mZXRjaGVkIDANClNUQVQgZXZpY3RlZF91bmZldGNoZWQgMA0KU1RBVCBldmljdGVkX2FjdGl2ZSAwDQpTVEFUIGV2aWN0aW9ucyAwDQpTVEFUIHJlY2xhaW1lZCAwDQpTVEFUIGNyYXdsZXJfcmVjbGFpbWVkIDANClNUQVQgY3Jhd2xlcl9pdGVtc19jaGVja2VkIDANClNUQVQgbHJ1dGFpbF9yZWZsb2NrZWQgMA0KU1RBVCBtb3Zlc190b19jb2xkIDANClNUQVQgbW92ZXNfdG9fd2FybSAwDQpTVEFUIG1vdmVzX3dpdGhpbl9scnUgMA0KU1RBVCBkaXJlY3RfcmVjbGFpbXMgMA0KU1RBVCBscnVfYnVtcHNfZHJvcHBlZCAwDQpFTkQNCg==",
+  "names": {
+   "memcached_ascii": "memcached_ascii"
+  }
+ },
+ {
+  "service": "memcached",
+  "server": "memcached",
+  "accept": [
+   "memcached_ascii",
+   "memcached_binary"
+  ],
+  "probes": [
+   "memcached_ascii"
+  ],
+  "reply": "U1RBVCBwaWQgMTkyDQpTVEFUIHVwdGltZSAzMTgNClNUQVQgdGltZSAxNzk1ODU0OTM2DQpTVEFUIHZlcnNpb24gMS42LjM4DQpTVEFUIGxpYmV2ZW50IDIuMS4xMy1zdGFibGUNClNUQVQgcG9pbnRlcl9zaXplIDY0DQpTVEFUIHJ1c2FnZV91c2VyIDAuMDM0OTAyDQpTVEFUIHJ1c2FnZV9zeXN0ZW0gMC4wMDk4NjcNClNUQVQgbWF4X2Nvbm5lY3Rpb25zIDEwMjQNClNUQVQgY3Vycl9jb25uZWN0aW9ucyA3DQpTVEFUIHRvdGFsX2Nvbm5lY3Rpb25zIDI1DQpTVEFUIHJlamVjdGVkX2Nvbm5lY3Rpb25zIDANClNUQVQgY29ubmVjdGlvbl9zdHJ1Y3R1cmVzIDgNClNUQVQgcmVzcG9uc2Vfb2JqX29vbSAwDQpTVEFUIHJlc3BvbnNlX29ial9jb3VudCAxDQpTVEFUIHJlc3BvbnNlX29ial9ieXRlcyA2NTUzNg0KU1RBVCByZWFkX2J1Zl9jb3VudCAxNA0KU1RBVCByZWFkX2J1Zl9ieXRlcyAyMjkzNzYNClNUQVQgcmVhZF9idWZfYnl0ZXNfZnJlZSA0OTE1Mg0KU1RBVCByZWFkX2J1Zl9vb20gMA0KU1RBVCByZXNlcnZlZF9mZHMgMjANClNUQVQgY21kX2dldCAwDQpTVEFUIGNtZF9zZXQgMA0KU1RBVCBjbWRfZmx1c2ggMA0KU1RBVCBjbWRfdG91Y2ggMA0KU1RBVCBjbWRfbWV0YSAwDQpTVEFUIGdldF9oaXRzIDANClNUQVQgZ2V0X21pc3NlcyAwDQpTVEFUIGdldF9leHBpcmVkIDANClNUQVQgZ2V0X2ZsdXNoZWQgMA0KU1RBVCBkZWxldGVfbWlzc2VzIDANClNUQVQgZGVsZXRlX2hpdHMgMA0KU1RBVCBpbmNyX21pc3NlcyAwDQpTVEFUIGluY3JfaGl0cyAwDQpTVEFUIGRlY3JfbWlzc2VzIDANClNUQVQgZGVjcl9oaXRzIDANClNUQVQgY2FzX21pc3NlcyAwDQpTVEFUIGNhc19oaXRzIDANClNUQVQgY2FzX2JhZHZhbCAwDQpTVEFUIHRvdWNoX2hpdHMgMA0KU1RBVCB0b3VjaF9taXNzZXMgMA0KU1RBVCBzdG9yZV90b29fbGFyZ2UgMA0KU1RBVCBzdG9yZV9ub19tZW1vcnkgMA0KU1RBVCBhdXRoX2NtZHMgMA0KU1RBVCBhdXRoX2Vycm9ycyAwDQpTVEFUIGJ5dGVzX3JlYWQgNDU1MA0KU1RBVCBieXRlc193cml0dGVuIDI1NzYNClNUQVQgbGltaXRfbWF4Ynl0ZXMgNjcxMDg4NjQNClNUQVQgYWNjZXB0aW5nX2Nvbm5zIDENClNUQVQgbGlzdGVuX2Rpc2FibGVkX251bSAwDQpTVEFUIHRpbWVfaW5fbGlzdGVuX2Rpc2FibGVkX3VzIDANClNUQVQgdGhyZWFkcyA0DQpTVEFUIGNvbm5feWllbGRzIDANClNUQVQgaGFzaF9wb3dlcl9sZXZlbCAxNg0KU1RBVCBoYXNoX2J5dGVzIDUyNDI4OA0KU1RBVCBoYXNoX2lzX2V4cGFuZGluZyAwDQpTVEFUIHNsYWJfcmVhc3NpZ25fcmVzY3VlcyAwDQpTVEFUIHNsYWJfcmVhc3NpZ25fY2h1bmtfcmVzY3VlcyAwDQpTVEFUIHNsYWJfcmVhc3NpZ25faW5saW5lX3JlY2xhaW0gMA0KU1RBVCBzbGFiX3JlYXNzaWduX2J1c3lfaXRlbXMgMA0KU1RBVCBzbGFiX3JlYXNzaWduX2J1c3lfZGVsZXRlcyAwDQpTVEFUIHNsYWJfcmVhc3NpZ25fYnVzeV9ub21lbSAwDQpTVEFUIHNsYWJfcmVhc3NpZ25fcnVubmluZyAwDQpTVEFUIHNsYWJzX21vdmVkIDANClNUQVQgbHJ1X2NyYXdsZXJfcnVubmluZyAwDQpTVEFUIGxydV9jcmF3bGVyX3N0YXJ0cyAzDQpTVEFUIGxydV9tYWludGFpbmVyX2p1Z2dsZXMgMzY3DQpTVEFUIG1hbGxvY19mYWlscyAwDQpTVEFUIGxvZ193b3JrZXJfZHJvcHBlZCAwDQpTVEFUIGxvZ193b3JrZXJfd3JpdHRlbiAwDQpTVEFUIGxvZ193YXRjaGVyX3NraXBwZWQgMA0KU1RBVCBsb2dfd2F0Y2hlcl9zZW50IDANClNUQVQgbG9nX3dhdGNoZXJzIDANClNUQVQgdW5leHBlY3RlZF9uYXBpX2lkcyAwDQpTVEFUIHJvdW5kX3JvYmluX2ZhbGxiYWNrIDANClNUQVQgYnl0ZXMgMA0KU1RBVCBjdXJyX2l0ZW1zIDANClNUQVQgdG90YWxfaXRlbXMgMA0KU1RBVCBzbGFiX2dsb2JhbF9wYWdlX3Bvb2wgMA0KU1RBVCBleHBpcmVkX3VuZmV0Y2hlZCAwDQpTVEFUIGV2aWN0ZWRfdW5mZXRjaGVkIDANClNUQVQgZXZpY3RlZF9hY3RpdmUgMA0KU1RBVCBldmljdGlvbnMgMA0KU1RBVCByZWNsYWltZWQgMA0KU1RBVCBjcmF3bGVyX3JlY2xhaW1lZCAwDQpTVEFUIGNyYXdsZXJfaXRlbXNfY2hlY2tlZCAwDQpTVEFUIGxydXRhaWxfcmVmbG9ja2VkIDANClNUQVQgbW92ZXNfdG9fY29sZCAwDQpTVEFUIG1vdmVzX3RvX3dhcm0gMA0KU1RBVCBtb3Zlc193aXRoaW5fbHJ1IDANClNUQVQgZGlyZWN0X3JlY2xhaW1zIDANClNUQVQgbHJ1X2J1bXBzX2Ryb3BwZWQgMA0KRU5EDQo=",
+  "names": {
+   "memcached_ascii": "memcached_ascii"
+  }
+ },
+ {
+  "service": "memcached",
+  "server": "memcached",
+  "accept": [
+   "memcached_ascii",
+   "memcached_binary"
+  ],
+  "probes": [
+   "memcached_binary"
+  ],
+  "reply": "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",
+  "names": {
+   "memcached_binary": "memcached_binary"
+  }
+ },
+ {
+  "service": "memcached",
+  "server": "memcached",
+  "accept": [
+   "memcached_ascii",
+   "memcached_binary"
+  ],
+  "probes": [
+   "memcached_binary"
+  ],
+  "reply": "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",
+  "names": {
+   "memcached_binary": "memcached_binary"
+  }
+ },
+ {
+  "service": "kubernetes",
+  "server": "k3s",
+  "accept": [
+   "kubernetes",
+   "tls"
+  ],
+  "probes": [
+   "memcached_binary"
+  ],
+  "reply": "FQMBAAICRg==",
+  "names": {
+   "memcached_binary": "tls"
+  }
+ },
+ {
+  "service": "modbus",
+  "server": "pymodbus 3",
+  "accept": [
+   "modbus"
+  ],
+  "probes": [
+   "modbus"
+  ],
+  "reply": "WkcAAAAeACsOAYMAAAMAC0JlbmNoVmVuZG9yAQJCUAIDMS4w",
+  "names": {
+   "modbus": "modbus"
+  }
+ },
+ {
+  "service": "mongodb",
+  "server": "MongoDB 8",
+  "accept": [
+   "mongodb"
+  ],
+  "probes": [
+   "mongodb"
+  ],
+  "reply": "PwEAAAYAAAAAAAAAAQAAAAgAAAAAAAAAAAAAAAAAAAABAAAAGwEAAAhpc21hc3RlcgABA3RvcG9sb2d5VmVyc2lvbgAtAAAAB3Byb2Nlc3NJZABrCpE6oPuH1OZRt8YSY291bnRlcgAAAAAAAAAAAAAQbWF4QnNvbk9iamVjdFNpemUAAAAAARBtYXhNZXNzYWdlU2l6ZUJ5dGVzAABs3AIQbWF4V3JpdGVCYXRjaFNpemUAoIYBAAlsb2NhbFRpbWUAIwxMIaIBAAAQbG9naWNhbFNlc3Npb25UaW1lb3V0TWludXRlcwAeAAAAEGNvbm5lY3Rpb25JZAAdAAAAEG1pbldpcmVWZXJzaW9uAAAAAAAQbWF4V2lyZVZlcnNpb24AHAAAAAhyZWFkT25seQAAAW9rAAAAAAAAAPA/AA==",
+  "names": {
+   "mongodb": "mongodb"
+  }
+ },
+ {
+  "service": "mongodb",
+  "server": "MongoDB 8",
+  "accept": [
+   "mongodb"
+  ],
+  "probes": [
+   "mongodb"
+  ],
+  "reply": "PwEAAAYAAAAAAAAAAQAAAAgAAAAAAAAAAAAAAAAAAAABAAAAGwEAAAhpc21hc3RlcgABA3RvcG9sb2d5VmVyc2lvbgAtAAAAB3Byb2Nlc3NJZABrCoV81YOmBHokhScSY291bnRlcgAAAAAAAAAAAAAQbWF4QnNvbk9iamVjdFNpemUAAAAAARBtYXhNZXNzYWdlU2l6ZUJ5dGVzAABs3AIQbWF4V3JpdGVCYXRjaFNpemUAoIYBAAlsb2NhbFRpbWUAXz8hIaIBAAAQbG9naWNhbFNlc3Npb25UaW1lb3V0TWludXRlcwAeAAAAEGNvbm5lY3Rpb25JZAAiAAAAEG1pbldpcmVWZXJzaW9uAAAAAAAQbWF4V2lyZVZlcnNpb24AHAAAAAhyZWFkT25seQAAAW9rAAAAAAAAAPA/AA==",
+  "names": {
+   "mongodb": "mongodb"
+  }
+ },
+ {
+  "service": "mongodb",
+  "server": "MongoDB 8",
+  "accept": [
+   "mongodb"
+  ],
+  "probes": [
+   "mongodb"
+  ],
+  "reply": "PwEAAAcAAAAAAAAAAQAAAAgAAAAAAAAAAAAAAAAAAAABAAAAGwEAAAhpc21hc3RlcgABA3RvcG9sb2d5VmVyc2lvbgAtAAAAB3Byb2Nlc3NJZABrCpE6oPuH1OZRt8YSY291bnRlcgAAAAAAAAAAAAAQbWF4QnNvbk9iamVjdFNpemUAAAAAARBtYXhNZXNzYWdlU2l6ZUJ5dGVzAABs3AIQbWF4V3JpdGVCYXRjaFNpemUAoIYBAAlsb2NhbFRpbWUAQAxMIaIBAAAQbG9naWNhbFNlc3Npb25UaW1lb3V0TWludXRlcwAeAAAAEGNvbm5lY3Rpb25JZAAeAAAAEG1pbldpcmVWZXJzaW9uAAAAAAAQbWF4V2lyZVZlcnNpb24AHAAAAAhyZWFkT25seQAAAW9rAAAAAAAAAPA/AA==",
+  "names": {
+   "mongodb": "mongodb"
+  }
+ },
+ {
+  "service": "mongodb",
+  "server": "MongoDB 8",
+  "accept": [
+   "mongodb"
+  ],
+  "probes": [
+   "mongodb"
+  ],
+  "reply": "PwEAAAcAAAAAAAAAAQAAAAgAAAAAAAAAAAAAAAAAAAABAAAAGwEAAAhpc21hc3RlcgABA3RvcG9sb2d5VmVyc2lvbgAtAAAAB3Byb2Nlc3NJZABrCoV81YOmBHokhScSY291bnRlcgAAAAAAAAAAAAAQbWF4QnNvbk9iamVjdFNpemUAAAAAARBtYXhNZXNzYWdlU2l6ZUJ5dGVzAABs3AIQbWF4V3JpdGVCYXRjaFNpemUAoIYBAAlsb2NhbFRpbWUAfD8hIaIBAAAQbG9naWNhbFNlc3Npb25UaW1lb3V0TWludXRlcwAeAAAAEGNvbm5lY3Rpb25JZAAjAAAAEG1pbldpcmVWZXJzaW9uAAAAAAAQbWF4V2lyZVZlcnNpb24AHAAAAAhyZWFkT25seQAAAW9rAAAAAAAAAPA/AA==",
+  "names": {
+   "mongodb": "mongodb"
+  }
+ },
+ {
+  "service": "memcached",
+  "server": "memcached",
+  "accept": [
+   "memcached_ascii",
+   "memcached_binary"
+  ],
+  "probes": [
+   "mqtt",
+   "rdp",
+   "siemens",
+   "smtp",
+   "ssh"
+  ],
+  "reply": "RVJST1INCg==",
+  "names": {
+   "mqtt": "memcached_binary",
+   "rdp": "memcached_binary",
+   "siemens": "memcached_binary",
+   "smtp": "memcached_binary",
+   "ssh": "memcached_binary"
+  }
+ },
+ {
+  "service": "mqtt",
+  "server": "Mosquitto 2",
+  "accept": [
+   "mqtt"
+  ],
+  "probes": [
+   "mqtt"
+  ],
+  "reply": "IAIAAA==",
+  "names": {
+   "mqtt": "mqtt"
+  }
+ },
+ {
+  "service": "mqtt",
+  "server": "Mosquitto 2",
+  "accept": [
+   "mqtt"
+  ],
+  "probes": [
+   "mqtt"
+  ],
+  "reply": "IAIBAA==",
+  "names": {
+   "mqtt": "mqtt"
+  }
+ },
+ {
+  "service": "mssql",
+  "server": "SQL Server 2022",
+  "accept": [
+   "mssql"
+  ],
+  "probes": [
+   "mssql"
+  ],
+  "reply": "BAEAKwAAAQAAABoABgEAIAABAgAhAAEDACIAAAQAIgAB/xAAEOUAAAEAAA==",
+  "names": {
+   "mssql": "mssql"
+  }
+ },
+ {
+  "service": "oracle",
+  "server": "Oracle Free 23",
+  "accept": [
+   "oracle"
+  ],
+  "probes": [
+   "oracle"
+  ],
+  "reply": "ACAAAAIAAAABOAhBIAD//wEAAAAAIEFBAAAAAAAAAAA=",
+  "names": {
+   "oracle": "oracle"
+  }
+ },
+ {
+  "service": "postgres",
+  "server": "PostgreSQL 17",
+  "accept": [
+   "postgres"
+  ],
+  "probes": [
+   "postgres"
+  ],
+  "reply": "Tg==",
+  "names": {
+   "postgres": "postgres"
+  }
+ },
+ {
+  "service": "pptp",
+  "server": "pptpd",
+  "accept": [
+   "pptp"
+  ],
+  "probes": [
+   "pptp"
+  ],
+  "reply": "AJwAARorPE0AAgAAAQABAAAAAAAAAAAAAAEAAWxvY2FsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABsaW51eAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "names": {
+   "pptp": "pptp"
+  }
+ },
+ {
+  "service": "rdp",
+  "server": "xrdp",
+  "accept": [
+   "rdp"
+  ],
+  "probes": [
+   "rdp"
+  ],
+  "reply": "AwAAEw7QAAASNAACAQgAAQAAAA==",
+  "names": {
+   "rdp": "rdp"
+  }
+ },
+ {
+  "service": "siemens",
+  "server": "snap7",
+  "accept": [
+   "siemens"
+  ],
+  "probes": [
+   "rdp"
+  ],
+  "reply": "AwAADgnQ/soAAQDAAQo=",
+  "names": {
+   "rdp": "unknown"
+  }
+ },
+ {
+  "service": "redis",
+  "server": "Redis 7",
+  "accept": [
+   "redis"
+  ],
+  "probes": [
+   "redis"
+  ],
+  "reply": "K1BPTkcNCg==",
+  "names": {
+   "redis": "redis"
+  }
+ },
+ {
+  "service": "rtsp",
+  "server": "MediaMTX",
+  "accept": [
+   "rtsp",
+   "http"
+  ],
+  "probes": [
+   "rtsp"
+  ],
+  "reply": "UlRTUC8xLjAgMjAwIE9LDQpDU2VxOiAxDQpQdWJsaWM6IERFU0NSSUJFLCBBTk5PVU5DRSwgU0VUVVAsIFBMQVksIFJFQ09SRCwgUEFVU0UsIEdFVF9QQVJBTUVURVIsIFRFQVJET1dODQpTZXJ2ZXI6IGdvcnRzcGxpYg0KDQo=",
+  "names": {
+   "rtsp": "rtsp"
+  }
+ },
+ {
+  "service": "siemens",
+  "server": "snap7",
+  "accept": [
+   "siemens"
+  ],
+  "probes": [
+   "siemens"
+  ],
+  "reply": "AwAAFhHQAAQAAQDAAQrBAgEAwgICAA==",
+  "names": {
+   "siemens": "siemens"
+  }
+ },
+ {
+  "service": "smb",
+  "server": "Samba 4",
+  "accept": [
+   "smb"
+  ],
+  "probes": [
+   "smb"
+  ],
+  "reply": "AAAAyv5TTUJAAAAAAAAAAAAAAQABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBAAEA/wIAAGY4NjRmMjEzZTIxMgAAAAAHAAAAAACAAAAAgAAAAIAAqpaDvxN/3QEAAAAAAAAAAIAASgAAAAAAYEgGBisGAQUFAqA+MDygDjAMBgorBgEEAYI3AgIKoyowKKAmGyRub3RfZGVmaW5lZF9pbl9SRkM0MTc4QHBsZWFzZV9pZ25vcmU=",
+  "names": {
+   "smb": "smb"
+  }
+ },
+ {
+  "service": "smb",
+  "server": "Samba 4",
+  "accept": [
+   "smb"
+  ],
+  "probes": [
+   "smb"
+  ],
+  "reply": "AAAAyv5TTUJAAAAAAAAAAAAAAQABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBAAEA/wIAAGY4NjRmMjEzZTIxMgAAAAAHAAAAAACAAAAAgAAAAIAA4FOGvxN/3QEAAAAAAAAAAIAASgAAAAAAYEgGBisGAQUFAqA+MDygDjAMBgorBgEEAYI3AgIKoyowKKAmGyRub3RfZGVmaW5lZF9pbl9SRkM0MTc4QHBsZWFzZV9pZ25vcmU=",
+  "names": {
+   "smb": "smb"
+  }
+ },
+ {
+  "service": "postgres",
+  "server": "PostgreSQL 17",
+  "accept": [
+   "postgres"
+  ],
+  "probes": [
+   "smb"
+  ],
+  "reply": "RQAAAI9TRkFUQUwAVkZBVEFMAEMwQTAwMABNdW5zdXBwb3J0ZWQgZnJvbnRlbmQgcHJvdG9jb2wgNjUzNjMuMTk3Nzg6IHNlcnZlciBzdXBwb3J0cyAzLjAgdG8gMy4wAEZiYWNrZW5kX3N0YXJ0dXAuYwBMNzAzAFJQcm9jZXNzU3RhcnR1cFBhY2tldAAA",
+  "names": {
+   "smb": "unknown"
+  }
+ },
+ {
+  "service": "ipp",
+  "server": "CUPS 2.4",
+  "accept": [
+   "ipp",
+   "http",
+   "tls"
+  ],
+  "probes": [
+   "tls"
+  ],
+  "reply": "FgMDAHoCAAB2AwN6GT2DJSaLAlJkWi6rTNCZMLWHO8L1AlFWpEI2IoK0AiA7sXUrGOEGnuucie1Nvvdnq27pjlHCUJUVEWOZdMHcrxMBAAAuADMAJAAdACCGEC5SPWZF02A/QZNmn9wQSEEpnafJcQWI6k+D72RACwArAAIDBA==",
+  "names": {
+   "tls": "tls"
+  }
+ },
+ {
+  "service": "ipp",
+  "server": "CUPS 2.4",
+  "accept": [
+   "ipp",
+   "http",
+   "tls"
+  ],
+  "probes": [
+   "tls"
+  ],
+  "reply": "FgMDAHoCAAB2AwMuCWrEoh8c/NBo+t10dMnwJvLU++AqY/x74aS4HLiwJSA3FmdyifvDdRvW15CtlAITpDt0bB3r/zaNJ3PhGr5uLxMBAAAuADMAJAAdACB6GeCZny00U3OhW7mCzvYFJS9J7shPP2RNi95bJpC6SQArAAIDBA==",
+  "names": {
+   "tls": "tls"
+  }
+ },
+ {
+  "service": "kubernetes",
+  "server": "k3s",
+  "accept": [
+   "kubernetes",
+   "tls"
+  ],
+  "probes": [
+   "tls"
+  ],
+  "reply": "FgMDAHoCAAB2AwNBKqmACzUBEDPiiWDrnTx9s+WH0qC1FGfizISyKOVwHiDxmqLEV13Hn/gJrIoKCvYxfHCoWTihHdACFrfPXmdraxMBAAAuACsAAgMEADMAJAAdACCqpHvwh9p1ChAOaygWm9z+KvUuGwwekB6KeKZBONe5XxQDAwABARcDAwAgEwOmG+PBI8FoTGvZQ2A6+bIM2HW/0dAZiC3oDY+wfqIXAwMAPg5GfPyrEk8XH798UkX4YeSOKjoz9sm7NvIsTRXvTBalO+crAxC4Vl1b+twJtqG0oL6lMChZvMNlMjhiT9f0FwMDA8kbGNTPA5/6SQITCPr0BimRqOBEN1fnhD8VDFxg339dRODdS6pLaZHYCMUQmlcUbpY5SpRli60cnUF08PHOASpU+Ncqh6CVXHFfME+CJ5PCHaPcnlbwiA8H/cLiu0Ws6EG8TX0r6e4b/fXVoh5/WI+IEyFL/omlMWaZNU5dkoSCLXJ4YUuKgG3zW5gzKurfsU2GcdHRor+daWM7fnRELrGDiyYGzBn/aX4pN/xmQzMqCiFbPno+OCMxuc34yNQ+NN+AmzHkI+pyc28NhNgwRCNb3dS4qHCWjAeKH9t+KtprR7oonIEXuHWcWLo41BiaJ+rCTQyx4rtGNlx2OSTElQcrFLhtSSKBi2eIjlYvlw51ie2RLhdgFV7O13AVYns/hvuw0WlNpWLHy2zVqlUMXXElYchvBN8GCfG7D/NAoB+uFig+UyLyjz8E7GT8QvgSraF59+MwxYg+u16iBhZyswe+5Ujtoq0aXeeWgMM5Ly+bz6LAD+k67uS647YQv6UjZp2EvwvAfWW+DcDtP8o4g1J4pTsLa8lvipsnBesLGaOqrEgoq7Eeds/ya2dNwr7hPJ3jWlMd7jpjLQdYBuWTUvXYrUpSx232Io/zZXgMfRW50fMSb84zJpCwZ0LXeZg1wf2Q/JLqPQ1pMyuVhzQFyDNEfwnf2MO2KaIGvO/sbGDC3Sl3BKL4LZrb/VxvRs5iHB8wT/YHMgq0JUfKM4j056+DSKmTct9lT0p+HMEEVfhnfg6nxjgYz25aRWD8M8+wgAoHWt0tc3jU0eENGG5O5PAsBzkjukpYVyq9+231qWHJr4Bh/fLIhHZTUOezbkdqWGy+BujSOQPOD4lGacWhCBIEUEGx2ugOqeZ1nrO4JMHWflORV1GwSfQPMz5VzgoyaloUD7t5KeC/L73qPX854XWVRZGEF6mObKMDBhmCm0vgNilKtPluyJrdRnyXrHGwn/4K23D1yg+pUptgwPj9E7Hs1e2AaM4IhIvfLUM2rC4dnK6P/Z9FsNAYcMfViNpfu76W/IlTBrZ1tUf9GemNA8ugAJalgF0MGULbMykB3siubCvXmHfuK8wXNOD8fYlTimwvdvdDJQb6J0mavtVJn7JCfUVbC1/SFyUBON6PrSLC2bOzWIFYNIfk0fu8CETHE5+wKHCoB93LwtMy5MATtQ3mfuTHNQdmtdNNmGh7Ykigbg+SbGB5IO/uWf2YWz55q0J5EtFLVyFYktg0orwV8tK50UbcsrBHmEE7n10HeQ1Q659der3aL28RwbxRx5eYlfPMLSfwuYoz7W0XAwMAX6jSgPXKzdUdhE15kYuH7vaoy04TpCmkeF4xy1ljZjT7zN2TVrnoq25puZ22O8nDvn8/xMjvJSDwHSb2rQgtFV+KBtwFD4/l6nUSRHG/O2CifnwJXurTXzck0aYrR5BnFwMDADWg1Gqa109GWMK8yWqyBla9aPU2sN1dCDwDo11OAk1Czl5IZViMnGQA4lD4u9mIf1zTj3IsIQ==",
+  "names": {
+   "tls": "tls"
+  }
+ },
+ {
+  "service": "kubernetes",
+  "server": "k3s",
+  "accept": [
+   "kubernetes",
+   "tls"
+  ],
+  "probes": [
+   "tls"
+  ],
+  "reply": "FgMDAHoCAAB2AwPR0ycPNQJFE72P6ILuMEApGZribW6S+pK82AKGt1Uu+iAKFdTrTB6/VA3cnZ6Oafu8p5fkF6hZaxbp9II5TFSXlxMBAAAuACsAAgMEADMAJAAdACBQ3UPNOVY9WKKsPgH/pdBI/WUv7bPUje2QLW/JbWS1HBQDAwABARcDAwAgiVGaWbJtjv6DhZfIdIoUfA19ecJjayLb2Vtz7tOa82gXAwMAPt3KR9FW5gosWe0N8+UXSS/JB1fMKrCXCmS3qnFK2Il1ibKkeWS4SsHpHW5v7Zaraw4F0d1o5PsxwQHQSKDwFwMDA8lUZ4wAIT6Iq6NtRH+EhaMQbA1KRqLLlddd/0XhMzvCB+KFNy4ARxwcnZh92I+xAOEE6uiyg18QLMYN2t7MhRApojoz/SH/jYSlypOaSc8wXI4l/jsh0JxbwdxFuKSxw6GR4wGz1fI2M2gehmmGCiKxwy2vYB3fFyB8bxIaPkMHUpk53vAeKlFCaOWfxDAcsRYdwT47UyPgz7yi6FCL/WWPivPtlDaxdxQAx9OFgMgihb5XOqWW0HPXVEzTFxCUar+SoZLCpY367mRH+CEp653JbZR4d7KU7U8mVj+/UJDLkNgpz2uCS/AgXV+0vb/a/ZaKq9KnCKoGf6lY4uwi5o+85wqmJQbmP0Ah6N90w9w4FfObTo9b0yk52qKfx9UWclRgEPPS6eOSt6PRgYJhJCvgR7+PqV8/pXvgB89HdBiIznIycQfk+7epsY6pHblhj02cjC16dJsmmJ4SaI1st5NM6t/DD0UF5GlrStvyD1lh3yH4n6QYTsQDP8/5S5aKWXrLwRS63I4P8+xVNMzjH29qRuCT8DOpeGlApPVse6YCUN0/qiVRVDjP/C/ODDb8NgCm/RQaIblhYDxK7lSwwK+j5tjlGcNQGKFw2+tjXwzahjuLgRP+6rCu7gLDGWMxEP7J7ULYhJpSj3cnSWs1x5fX9Ggstk4NPOIa4m4lDa4hYgCf4YhCVsilqVb5lhj8qa81XVw4LdP7YVo5lVx+a6Vhplx5+kpKGpfvOS1pwa8cfVf18RoOKC+7+beJFIBakxig3X73jpBOVb3HRP59BAsROltBxXfB21kuZUEZl50reAl8qUQ5XQzltEgO5tiT4U/qqlyTK1XuPxhMvY0LpVqgwJWBm/wlkVTxUqJHSZtUN3uoW37ufieuAxxb40XNumCkSX/asba2lRb/HYbNT04rHuPQc9Ni8B52hHhutRDJtXMZg7sRB9oNlTrZx15DZ7+kC7Ui+8d2e3kz71ZNU3l+FZ6c63S2g2Gtn/W8yFKVpcpMorsBDYN+R5+COX9Ddzzy3xoBWvUsWN62pc4xRKFvCmZ/gmY6EzxIopkWUYrgx7TP3yVVlTjCzUjTOri+vzL4JkuP4+1q/8kpHYMJDRQ2CtNq45SIcWpCp8Mibx+QZ29cuV2PckKVi5qBq5zJhoEqCAA2K6R+XeMIkrmOJXDDiBOhuNQJ7a31HL9x9HGPggnRoyh24aJv9R/H3McLjQxLgRiG5O8GLQ4ArUeFRoNp3St3ojykZ9c5bd9+0r0mNCfFm2GI07e/zAWZlz0UPIpGrm/bl2CTe+cXAwMAYFn1YexW8p3HlgAgjYK06Cup/9uPODU121RcdROYpaM3PcCNcyE7Ydt1GZKTLHsnfFrgWpuscrs9bpEcCBQqFensAdnEV2F6d58HFHGtlLBwTAEj0We5vSMk1tYkYKXIXhcDAwA1GoY0uS/vtJWexCqzHTphUVzITxHFExYfUkgmDBk25gSK2i15HYT2RrweU9REuZKcjKOuNrY=",
+  "names": {
+   "tls": "tls"
+  }
+ },
+ {
+  "service": "ipp",
+  "server": "CUPS 2.4",
+  "accept": [
+   "ipp",
+   "http",
+   "tls"
+  ],
+  "probes": [
+   "tls-legacy"
+  ],
+  "reply": "FgMDAFcCAABTAwPCt3zkIWAg/1izm2uuX66ewj3eQ4DwF25ET1dOR1JEASC11sNHtBfEs8/9YvLTahmFLHQGE8Z7P+3dN3VlUUDeLsAvAAALAAsAAgEA/wEAAQA=",
+  "names": {
+   "tls-legacy": "tls"
+  }
+ },
+ {
+  "service": "ipp",
+  "server": "CUPS 2.4",
+  "accept": [
+   "ipp",
+   "http",
+   "tls"
+  ],
+  "probes": [
+   "tls-legacy"
+  ],
+  "reply": "FgMDAFcCAABTAwPX6fmGIK6YZ4o89xp3pZxs6uYa1n8v5l5ET1dOR1JEASA5Cj8+ZcrHDrhPV8xzsbaVKLVDhYsuvMLiOSKxgssyzsAvAAALAAsAAgEA/wEAAQA=",
+  "names": {
+   "tls-legacy": "tls"
+  }
+ },
+ {
+  "service": "kubernetes",
+  "server": "k3s",
+  "accept": [
+   "kubernetes",
+   "tls"
+  ],
+  "probes": [
+   "tls-legacy"
+  ],
+  "reply": "FgMDADcCAAAzAwNF0hogYXk5KsfzI4QnaAzFWiCiOh0sKO1ET1dOR1JEAQDAKwAAC/8BAAEAAAsAAgEAFgMDA7MLAAOvAAOsAAIrMIICJzCCAc6gAwIBAgIIN/uwFJhB1uowCgYIKoZIzj0EAwIwIzEhMB8GA1UEAwwYazNzLXNlcnZlci1jYUAxNzk1ODU0NzkzMB4XDTI2MTEyODA4MzMxM1oXDTI3MTEyODA4MzMxNFowHDEMMAoGA1UEChMDazNzMQwwCgYDVQQDEwNrM3MwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARIgDsat/TcA/vw657uCmPEw+uLkV2UcJBbCY2rDDgWkeFRwL8pP1LBUzBcpfITnIXTlVtUM74R3SDBd0zE1DsPo4HyMIHvMA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDATAfBgNVHSMEGDAWgBRjFlzqDrmcHj68J8nvGWy5dj8vpzCBpgYDVR0RBIGeMIGbggw2NThkYjdkZDYwMDeCCmt1YmVybmV0ZXOCEmt1YmVybmV0ZXMuZGVmYXVsdIIWa3ViZXJuZXRlcy5kZWZhdWx0LnN2Y4Ika3ViZXJuZXRlcy5kZWZhdWx0LnN2Yy5jbHVzdGVyLmxvY2Fsgglsb2NhbGhvc3SHBAorAAGHBH8AAAGHBKwfYgWHEAAAAAAAAAAAAAAAAAAAAAEwCgYIKoZIzj0EAwIDRwAwRAIgcvUsZz1w+soJePVDZ4OAE+rDOmNudYe4mZAKYEe1x68CIGikqNMIe068GD5eLARoaUSbgH6yGda2N9cF+3G9FwdVAAF7MIIBdzCCAR2gAwIBAgIBADAKBggqhkjOPQQDAjAjMSEwHwYDVQQDDBhrM3Mtc2VydmVyLWNhQDE3OTU4NTQ3OTMwHhcNMjYxMTI4MDgzMzEzWhcNMzYxMTI1MDgzMzEzWjAjMSEwHwYDVQQDDBhrM3Mtc2VydmVyLWNhQDE3OTU4NTQ3OTMwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ0XMYIupDpqpgTli/F8xAjHmibTi0GfwDQR+tXL4QuSPSf7hoKB774mdlnuyhaIP3Ml93YyBZwaJ/YpT832Yxpo0IwQDAOBgNVHQ8BAf8EBAMCAqQwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUYxZc6g65nB4+vCfJ7xlsuXY/L6cwCgYIKoZIzj0EAwIDSAAwRQIhANk8wNmkuxmND2d7M5iegooOqJbGTBInACHW2N289StRAiAEEavP8V9Zf1T19EbQPcKTrjUQPoX9IC58u38wqXzNyBYDAwCUDAAAkAMAF0EErIbjdXUmqDio+JFvhNMSfH0xclv8joCv4ei1Vs4kYLf0CK8edr97wM9J13EyW5Qs8rzSqtHHXH5OK1LJcpVaSwQDAEcwRQIgLFVfanvo0PybtSozuZgPKwafzjMu7+Qk6jZ2Q1lfoZ4CIQDIvF4qmgfD3IAjH9MgSiM1mAsLP8ZnnqBJhveLmolMcRYDAwAjDQAAHwIBQAAYCAQEAwgHCAUIBgQBBQEGAQUDBgMCAQIDAAAWAwMABA4AAAA=",
+  "names": {
+   "tls-legacy": "kubernetes"
+  }
+ },
+ {
+  "service": "kubernetes",
+  "server": "k3s",
+  "accept": [
+   "kubernetes",
+   "tls"
+  ],
+  "probes": [
+   "tls-legacy"
+  ],
+  "reply": "FgMDADcCAAAzAwOL+ts39GgGVK76YaTmMljc+RZ9k2CBiJlET1dOR1JEAQDAKwAAC/8BAAEAAAsAAgEAFgMDA7MLAAOvAAOsAAIrMIICJzCCAc6gAwIBAgIIN/uwFJhB1uowCgYIKoZIzj0EAwIwIzEhMB8GA1UEAwwYazNzLXNlcnZlci1jYUAxNzk1ODU0NzkzMB4XDTI2MTEyODA4MzMxM1oXDTI3MTEyODA4MzMxNFowHDEMMAoGA1UEChMDazNzMQwwCgYDVQQDEwNrM3MwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARIgDsat/TcA/vw657uCmPEw+uLkV2UcJBbCY2rDDgWkeFRwL8pP1LBUzBcpfITnIXTlVtUM74R3SDBd0zE1DsPo4HyMIHvMA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDATAfBgNVHSMEGDAWgBRjFlzqDrmcHj68J8nvGWy5dj8vpzCBpgYDVR0RBIGeMIGbggw2NThkYjdkZDYwMDeCCmt1YmVybmV0ZXOCEmt1YmVybmV0ZXMuZGVmYXVsdIIWa3ViZXJuZXRlcy5kZWZhdWx0LnN2Y4Ika3ViZXJuZXRlcy5kZWZhdWx0LnN2Yy5jbHVzdGVyLmxvY2Fsgglsb2NhbGhvc3SHBAorAAGHBH8AAAGHBKwfYgWHEAAAAAAAAAAAAAAAAAAAAAEwCgYIKoZIzj0EAwIDRwAwRAIgcvUsZz1w+soJePVDZ4OAE+rDOmNudYe4mZAKYEe1x68CIGikqNMIe068GD5eLARoaUSbgH6yGda2N9cF+3G9FwdVAAF7MIIBdzCCAR2gAwIBAgIBADAKBggqhkjOPQQDAjAjMSEwHwYDVQQDDBhrM3Mtc2VydmVyLWNhQDE3OTU4NTQ3OTMwHhcNMjYxMTI4MDgzMzEzWhcNMzYxMTI1MDgzMzEzWjAjMSEwHwYDVQQDDBhrM3Mtc2VydmVyLWNhQDE3OTU4NTQ3OTMwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQ0XMYIupDpqpgTli/F8xAjHmibTi0GfwDQR+tXL4QuSPSf7hoKB774mdlnuyhaIP3Ml93YyBZwaJ/YpT832Yxpo0IwQDAOBgNVHQ8BAf8EBAMCAqQwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUYxZc6g65nB4+vCfJ7xlsuXY/L6cwCgYIKoZIzj0EAwIDSAAwRQIhANk8wNmkuxmND2d7M5iegooOqJbGTBInACHW2N289StRAiAEEavP8V9Zf1T19EbQPcKTrjUQPoX9IC58u38wqXzNyBYDAwCUDAAAkAMAF0EEY/ie8Boq5Zs6x/BbwfMdI8/hKoiuycsu782UyRWgwNFbwtKh8TMfRj8882R01SH1Tvl3wLms8bPPI8XI2347kQQDAEcwRQIgZpHDr13KJ6RkGCSGdWdDj618pMM8auTI/M1gO2H9s+cCIQDPs7gfvScMovsCs4nM4yZV3lqZOsic/k9B+dtDA0u9BhYDAwAjDQAAHwIBQAAYCAQEAwgHCAUIBgQBBQEGAQUDBgMCAQIDAAAWAwMABA4AAAA=",
+  "names": {
+   "tls-legacy": "kubernetes"
+  }
+ },
+ {
+  "service": "x11",
+  "server": "Xvfb",
+  "accept": [
+   "x11"
+  ],
+  "probes": [
+   "x11"
+  ],
+  "reply": "AQALAAAAhwI=",
+  "names": {
+   "x11": "x11"
+  }
+ },
+ {
+  "service": "ipp",
+  "server": "CUPS 2.4",
+  "accept": [
+   "ipp",
+   "http",
+   "tls"
+  ],
+  "probes": [
+   "kubernetes"
+  ],
+  "reply": "FgMDAFcCAABTAwMfUnhLGlne+5y1dQbE+qkRKjuAHXtgQMtET1dOR1JEASCWkp9zNU7KhOeJIelNIKGGDf1faqlk5wE2Pe2AOuJXTsAvAAALAAsAAgEA/wEAAQA=",
+  "names": {
+   "kubernetes": "tls"
+  }
+ },
+ {
+  "service": "ipp",
+  "server": "CUPS 2.4",
+  "accept": [
+   "ipp",
+   "http",
+   "tls"
+  ],
+  "probes": [
+   "kubernetes"
+  ],
+  "reply": "FgMDAFcCAABTAwNli3nbmO3se3z/6QDT3lLAP9y+GWI9ve9ET1dOR1JEASB1m9P48IDZBEwgi2BlCL9I1QUWwAaQgJzT51rIlJqu4sAvAAALAAsAAgEA/wEAAQA=",
+  "names": {
+   "kubernetes": "tls"
+  }
+ },
+ {
+  "service": "kubernetes",
+  "server": "k3s",
+  "accept": [
+   "kubernetes",
+   "tls"
+  ],
+  "probes": [
+   "kubernetes"
+  ],
+  "reply": "FgMDADcCAAAzAwM78XRfPzI3HMUC9VuGpnmAxBDpFeXqeudET1dOR1JEAQDAKwAAC/8BAAEAAAsAAgEAFgMDA7YLAAOyAAOvAAItMIICKTCCAc6gAwIBAgIIcuk9K+haBy0wCgYIKoZIzj0EAwIwIzEhMB8GA1UEAwwYazNzLXNlcnZlci1jYUAxNzk1ODUxNjQ0MB4XDTI2MTEyODA3NDA0NFoXDTI3MTEyODA3NDA0NVowHDEMMAoGA1UEChMDazNzMQwwCgYDVQQDEwNrM3MwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASXvsen6SGj0gGazxKOGsCCdrjCUjtpBokoAYVFgirXLBUzFlGSWTXCq4q8fVLWODRFJt8jxA3hsvVxUHJLdfgCo4HyMIHvMA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDATAfBgNVHSMEGDAWgBQGl/B4lACwvqjbo1gE+2DXIiTRVTCBpgYDVR0RBIGeMIGbggxmZjI2N2Y5ODRhOGWCCmt1YmVybmV0ZXOCEmt1YmVybmV0ZXMuZGVmYXVsdIIWa3ViZXJuZXRlcy5kZWZhdWx0LnN2Y4Ika3ViZXJuZXRlcy5kZWZhdWx0LnN2Yy5jbHVzdGVyLmxvY2Fsgglsb2NhbGhvc3SHBAorAAGHBH8AAAGHBKwfYgmHEAAAAAAAAAAAAAAAAAAAAAEwCgYIKoZIzj0EAwIDSQAwRgIhALlFYXZgxk/Yc4hJnUeMSWxxwk8Zm8CJL4u6PbN2dBOjAiEAwyGwTsq4E4t6aXeENFdGj1tCL/7t1ifuHgHVT1hDK8kAAXwwggF4MIIBHaADAgECAgEAMAoGCCqGSM49BAMCMCMxITAfBgNVBAMMGGszcy1zZXJ2ZXItY2FAMTc5NTg1MTY0NDAeFw0yNjExMjgwNzQwNDRaFw0zNjExMjUwNzQwNDRaMCMxITAfBgNVBAMMGGszcy1zZXJ2ZXItY2FAMTc5NTg1MTY0NDBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABL0+nbODOw/lRVrCcIpQ7PaX/9XRDaBafAgBWGQlukfZmBWrijhm+PF/PpIw+UZyay6Gvb9DiAd7e1jFP5FPsB6jQjBAMA4GA1UdDwEB/wQEAwICpDAPBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBQGl/B4lACwvqjbo1gE+2DXIiTRVTAKBggqhkjOPQQDAgNJADBGAiEA+iw6yXCa9l771TcQdWNP+QfNqMY2/Von+eFjKEHczDoCIQDUMeApOpCb+iclWCnEqxuns2gJYQPBYTSw/6YO2fXHZxYDAwCTDAAAjwMAF0EEqonPcSoygOVszEc3PwxN47d8l5oYJnUFCinRI1KpQupsItGnEwi14iJIEt3AXuSvhC6SyHQh43Wwy0EjfZP8lwQDAEYwRAIgSh6JIqUm1wVdE+4dyOa9igutRFg52yKmoizTANN8eQYCIHULxgX1ag+5DHq8GN1Q9Be9HghkmDZmKxK2KzBaajIgFgMDACMNAAAfAgFAABgIBAQDCAcIBQgGBAEFAQYBBQMGAwIBAgMAABYDAwAEDgAAAA==",
+  "names": {
+   "kubernetes": "kubernetes"
+  }
+ },
+ {
+  "service": "kubernetes",
+  "server": "k3s",
+  "accept": [
+   "kubernetes",
+   "tls"
+  ],
+  "probes": [
+   "kubernetes"
+  ],
+  "reply": "FgMDADcCAAAzAwN5BNpSZ0cF5dyzEJ5JdZZJ3RejKOwnWalET1dOR1JEAQDAKwAAC/8BAAEAAAsAAgEAFgMDA7YLAAOyAAOvAAItMIICKTCCAc6gAwIBAgIIcuk9K+haBy0wCgYIKoZIzj0EAwIwIzEhMB8GA1UEAwwYazNzLXNlcnZlci1jYUAxNzk1ODUxNjQ0MB4XDTI2MTEyODA3NDA0NFoXDTI3MTEyODA3NDA0NVowHDEMMAoGA1UEChMDazNzMQwwCgYDVQQDEwNrM3MwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASXvsen6SGj0gGazxKOGsCCdrjCUjtpBokoAYVFgirXLBUzFlGSWTXCq4q8fVLWODRFJt8jxA3hsvVxUHJLdfgCo4HyMIHvMA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDATAfBgNVHSMEGDAWgBQGl/B4lACwvqjbo1gE+2DXIiTRVTCBpgYDVR0RBIGeMIGbggxmZjI2N2Y5ODRhOGWCCmt1YmVybmV0ZXOCEmt1YmVybmV0ZXMuZGVmYXVsdIIWa3ViZXJuZXRlcy5kZWZhdWx0LnN2Y4Ika3ViZXJuZXRlcy5kZWZhdWx0LnN2Yy5jbHVzdGVyLmxvY2Fsgglsb2NhbGhvc3SHBAorAAGHBH8AAAGHBKwfYgmHEAAAAAAAAAAAAAAAAAAAAAEwCgYIKoZIzj0EAwIDSQAwRgIhALlFYXZgxk/Yc4hJnUeMSWxxwk8Zm8CJL4u6PbN2dBOjAiEAwyGwTsq4E4t6aXeENFdGj1tCL/7t1ifuHgHVT1hDK8kAAXwwggF4MIIBHaADAgECAgEAMAoGCCqGSM49BAMCMCMxITAfBgNVBAMMGGszcy1zZXJ2ZXItY2FAMTc5NTg1MTY0NDAeFw0yNjExMjgwNzQwNDRaFw0zNjExMjUwNzQwNDRaMCMxITAfBgNVBAMMGGszcy1zZXJ2ZXItY2FAMTc5NTg1MTY0NDBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABL0+nbODOw/lRVrCcIpQ7PaX/9XRDaBafAgBWGQlukfZmBWrijhm+PF/PpIw+UZyay6Gvb9DiAd7e1jFP5FPsB6jQjBAMA4GA1UdDwEB/wQEAwICpDAPBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBQGl/B4lACwvqjbo1gE+2DXIiTRVTAKBggqhkjOPQQDAgNJADBGAiEA+iw6yXCa9l771TcQdWNP+QfNqMY2/Von+eFjKEHczDoCIQDUMeApOpCb+iclWCnEqxuns2gJYQPBYTSw/6YO2fXHZxYDAwCTDAAAjwMAF0EEk+CXr2TrqkK+vKukA6zir+wngjOhHxdUO+PcxImzIlv2r/2d8r2QG12W5JTJeDIL6bfSwmvY6emVevXf4Wj2ygQDAEYwRAIgc7DEPMTqi2rPZ7BCEt4d+SR4fZZsMc1xjdzmlBf+UbMCIEIv1IjJSB9tooAMOIWFqWhqDCzs345yKcmJx2zleZ/EFgMDACMNAAAfAgFAABgIBAQDCAcIBQgGBAEFAQYBBQMGAwIBAgMAABYDAwAEDgAAAA==",
+  "names": {
+   "kubernetes": "kubernetes"
+  }
+ },
+ {
+  "service": "ipp",
+  "server": "CUPS 2.4",
+  "accept": [
+   "ipp",
+   "http",
+   "tls"
+  ],
+  "probes": [
+   "tls"
+  ],
+  "reply": "FgMDAHoCAAB2AwPvaoEFHatPcckqRHFV0xn9wHWIlxKZr5wxOUr5K9xbRiAHshcTpoWV6byBm+XK6Vn8GmdKHBn06rxXci9AkclysBMBAAAuADMAJAAdACDaOooSfHP/7haliSHOhjJeXWAtJYboC/PPi/DbLZjICwArAAIDBA==",
+  "names": {
+   "tls": "tls"
+  }
+ },
+ {
+  "service": "ipp",
+  "server": "CUPS 2.4",
+  "accept": [
+   "ipp",
+   "http",
+   "tls"
+  ],
+  "probes": [
+   "tls"
+  ],
+  "reply": "FgMDAHoCAAB2AwO7Bb9lv+gSQQOhITVyXXt7gCSvldqE3hTgXn61CATfBiBf2pbpyoWPbhZ7fwRswY5YBBiyaZDP14dIIc2KV2RykxMBAAAuADMAJAAdACCCqW3FnATL/Knm2yrlA2IUs4MepRCeGaXdQJ4wIPh4PAArAAIDBA==",
+  "names": {
+   "tls": "tls"
+  }
+ },
+ {
+  "service": "kubernetes",
+  "server": "k3s",
+  "accept": [
+   "kubernetes",
+   "tls"
+  ],
+  "probes": [
+   "tls"
+  ],
+  "reply": "FgMDAHoCAAB2AwOPP+gaurpWZ6NEvMvIXThrqww/754nlISzYQOdo8H4HCDHIJgAB9cI5tgA9LmTckGZWutmgfvIPzdaPaycdpOLjBMBAAAuACsAAgMEADMAJAAdACCVGHDjoGexVeJYQmdDC2hL8VUqXRy3e6EbZwXaXbt7IBQDAwABARcDAwAgIoi4fTcjD/QSz0PPMZOayY7Xr1VRC86amlROZvhKK3YXAwMAPn9vCo0Hv8bLGfvB1RGCAYQhEWGqBAJeTy1P0xzNf4OpKa3KcFdNIBHQz6wtOOSxMBQinlWyOxxoL9nOiJmxFwMDA8w0773Sg9tSZ6+XDcyhNXAtRP6URT2UrTMyiw76YAfAckBv6NUPFbundUlJKgzpg6gmS3ByLMX2iGgXfElSrQUeQNc1cPChRlfvMKJ1vbU1OIWf0D9J2+G1adV1wbOoCDQzF+BiiDS12OWb+smCUHT7Z2WogfjPt9d0wGeoHGraX9fnNpMFCf1Vbla0YhaWSouDafQWsu/f5tUv2s72gOXa9LRsUwlwjBps8KFoR+ohOWLyjLsUQVmjVDeG0yo2liE+mZbNw3Cz+d1ysbL7EcQCf7TmziMZayfFuSMNwECm/pe5mLwSGpMv9nlc6DiG7kVy5f3fDOndDODVvD47LACQAi2LqagLpZ6J/r4131kW541tCf4Le+mlsMjj0iLMuIUqsy7eIuRegrGA3cARuFvsjCeZP/+ig8S5NzxRNbtu6+2Wif4jcKjmfte6/Caf3FElga4GgTYHRN5xgkp5vNosBz3vdGiwSZslDx4rXw8jc53gvAFuHzZW+rHBlnMMAuHz0LaQIoXDiyi8Z4mDLzIIxaVJOQr8ZcvplRXf4c04C320oi2fw6/e64EABLkW2ei5UZIy7hgr0e5Re8ZBQdJ9usMn0iI48jVXy2fSgOOJN6y/6GfTK2x+ztOJ9++TmGV57o9vIfovevGgxAME+UNlW97ok9QLtPSG5hdLbN6kd6XPe+DXLMacyjchyEGcZJK9wLnuR2d5AhFqhaSiC2FsEPOquVdwALO8RQ8OKWgEziZZUfFBtKZwCckrigtKFnTX/0DYeZrK8MkYykeGxettC6YKT17ZJWlPi4tuWLd5GnhjLBIurTJSMcRP+U98/Tx1TFS2QrEGSgKz52hXwMPXHm3L7v9l/rBgVs+yAuTKFUylZuIonSIDmr4Rx4CSTz4H0eikd4s+Dp7tZyZOoZWit+fkvKwtYth/mTg8L5zcNnDPkSF2kTgUs0AbUx+k+JI/vM2GKTjl236JAef4J0t7m0eH+iffJm4aQiBBa+f59sY0yeibwanAziHLbo85Htpdmq8B+UB6EkMVb+o+9rvgXidKK4/v6ILse9ULO6DkT0+aUWJhmpYlbnNzlxKK/CYZmVck/FP6ubotsIW7HAN7fyyS61kuX60DrW1Hd8+Cg4wRcGGOrs329g77o+H88Q9YHDSQihYP5fZJOt5bIFCWOwXLTrz+e0v669CQYCJ5hmlqeJaHir7Zf/yeQrJ4nAHOgVfMeF6ha0dbnp1GKCXuuP0utBcb7/5CjrGNDUMOE2kh2lCvQZD+dLHw3RgiZtZFAoFzq81PcxtvC84XAwMAYXAuhdK6YPX9yYIJsu8sTmCcOQtK0FZX1lus89MWN6N4I/c/rXffWW/qXvKaXJSPTblDrQL1FuHbCsnaT7E1tGNvwxRHhkSnLbGw4UP0gXe4o97ThWAefdV7FHxNVBdOWeYXAwMANU0gDHBnW8qWu4MmHP+11jsmudN9BcxfwLamoK6CQqRc3pvaZ0xpEApLpJyVq3oM4cxa/pcZ",
+  "names": {
+   "tls": "tls"
+  }
+ },
+ {
+  "service": "kubernetes",
+  "server": "k3s",
+  "accept": [
+   "kubernetes",
+   "tls"
+  ],
+  "probes": [
+   "tls"
+  ],
+  "reply": "FgMDAHoCAAB2AwMxXoOnX99j8wN7tl2vdjHtc7D+ASnoyfj8YF0rYJ51piDi0BP7tbYs4M5WKYvXLbTQooVcoPas9Ls76ev0tkU89BMBAAAuACsAAgMEADMAJAAdACASiifsT0M/+0wDLtevXMaHNpsO7Rk9qkQ+Jv3mG+QGXRQDAwABARcDAwAgETHYxr/5YKwOc5DP6Nn3nNnPTnv+HQAI668YsY49IvwXAwMAPjlJp3MGsDvJJabmyd1m5KaD84rdbgGR3htbIrL2eqQCBaqWDLGCbXL6ctoC7gHlw6UwLDV7HS1qQm9fmRn6FwMDA8wXAiqR54/bZPnMDqD3eElbRQwqwX+MSEK9MVM7UuJxKbCRm8kV2Zcb3xCE/40MFFHnfWuQVmG6VBG33VZ6ePWf7HM3WECE7YsdIINKrr2ruZ7fde+22ibBZSqD6i8u1lLeGcyevCn2qpccFaMe4hbaGQR73L7AVEla5tTZsPu/aWm+JAJYhzGFpALcowksbeU0ylZ4flocae37sD1f1SbtKt47UXDkENEzqyTlxfKXd9XQ/iFr6SBAngJZEMVGr7BY5O0WvIFkwWe8Z0lm5kWPxO+broktrQtESz+Xlau8emmhQaVeJpaZKWowzJ8fBVLBFcy97lG6WKcRq/GcG38VUdzTIFgtmgwKba3X/VNLNEGEOshoNC+OO2EcpaVe/pGNsMGdweyedODZ4XpU/5FDDovozsPBizf/Cp50fO8UQH9GbKoW29on960Ce72f0olVxH8XcD2proOEb9Qo9AR9BUdF2+/4YeiCj/VDoWe/7ubACP2um1Q6A8tI2k01oOrk4Q6yC0fJtWiv09hv8Kg8+XqURs0Sj7AeqvTmxcdc0jhXWb+jmpSeMK9Vnrz2P/9anh386X46kfdRY5u1e3vng2JUpbllGdb/mmPmE/6uJyFdEFDQy7GqIjK5jjaTsRS5Ryrx9IhDV7s6OhqesL+oraWGXOvPryHszFX1iUTF6kWV4C1dCU/VXIzLl9QdYxjklk+ymupzBBsx/WOkuP/42FGEp/w5CElbvukecjVHmgEJ2GwT6bh5S+KG9xkQWjI54+bjfDMSIE8wYWXbu4encfxpwBXtzwnjRbQmQt1F/1IsPMiovYN35bcX0e6LIzVZaDb5IRTGjyo4Zb+3Xo3UNS01io7WSPxqmMnXD1kIP6zcX5/kUjmghSuP5xw4Wd8L6m3cUo1yzzoVUKLsMjnifmGAo8+pigkzbx7NvpdVlvfigBF6M6mO4KMkYB5fr1G3UEz6tLOuPezh+2lcjp4/TDZZEQehL4k0BxlmXWeZrm4+1+i59OkuT5wxSvQMdvAJ0q3SANqUIwnKx+loihb+NaIWwjuYWIFewnAobdkdzjmb7tx3IHDaQD+moQFvJuJdL21909e2aPsNkQGvu/1t7lpoba5C1qT8WhXHosLotsJkjklcGqjpkwhw8bXTDCzUmt3PBBKntIF0rcK1mnSmoBWcsJClvu4JdTuV6YmzRsqhSWEJJf8xbSSIeHZv2neqUSebeF8fFUtSTvGL2zxdEWfnjQCqRXSDwIdbh8TnW2KgSqassb6rXJZEJReq8peVTCEEDSM6n/xn+sYXAwMAX5XxBa+FoWLaLyoAp11aGNKV2DsAgf0u89jDkIub/K5Lq3ww63FWpeY+eikAOFDb+mP+I4eUZIoqU3gbn00UGVAmR2+8COlNA9d6Vz/5WqWGXRTG1z7h1kQzWBaJJrQeFwMDADXa0+naecj7Xoqrgz98+m6dwyQvoJ97O1vhfwJxlADzRSV9BoilG7yWiu4I3W0bwVARN4tBCg==",
+  "names": {
+   "tls": "tls"
+  }
+ },
+ {
+  "service": "ipp",
+  "server": "CUPS 2.4",
+  "accept": [
+   "ipp",
+   "http",
+   "tls"
+  ],
+  "probes": [
+   "tls-legacy"
+  ],
+  "reply": "FgMDAFcCAABTAwMtpWRHe/QmDTkkFs6m7afzsHYiIbTGGUxET1dOR1JEASAHHasWjOOB6VjSkD9jbMSucj9JpZGGiAaKB/heiVPWIsAvAAALAAsAAgEA/wEAAQA=",
+  "names": {
+   "tls-legacy": "tls"
+  }
+ },
+ {
+  "service": "ipp",
+  "server": "CUPS 2.4",
+  "accept": [
+   "ipp",
+   "http",
+   "tls"
+  ],
+  "probes": [
+   "tls-legacy"
+  ],
+  "reply": "FgMDAFcCAABTAwNeGMM0umAaO0+sXs49LW3qNbg5lmkv3bxET1dOR1JEASAig0yH4Z54WiU7IQqf+YMYA5yhje4M0cjcN9PA9awipcAvAAALAAsAAgEA/wEAAQA=",
+  "names": {
+   "tls-legacy": "tls"
+  }
+ },
+ {
+  "service": "kubernetes",
+  "server": "k3s",
+  "accept": [
+   "kubernetes",
+   "tls"
+  ],
+  "probes": [
+   "tls-legacy"
+  ],
+  "reply": "FgMDADcCAAAzAwOaU652gjFXxpfb8un8vjEX9iy9/prKE7xET1dOR1JEAQDAKwAAC/8BAAEAAAsAAgEAFgMDA7YLAAOyAAOvAAItMIICKTCCAc6gAwIBAgIIcuk9K+haBy0wCgYIKoZIzj0EAwIwIzEhMB8GA1UEAwwYazNzLXNlcnZlci1jYUAxNzk1ODUxNjQ0MB4XDTI2MTEyODA3NDA0NFoXDTI3MTEyODA3NDA0NVowHDEMMAoGA1UEChMDazNzMQwwCgYDVQQDEwNrM3MwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASXvsen6SGj0gGazxKOGsCCdrjCUjtpBokoAYVFgirXLBUzFlGSWTXCq4q8fVLWODRFJt8jxA3hsvVxUHJLdfgCo4HyMIHvMA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDATAfBgNVHSMEGDAWgBQGl/B4lACwvqjbo1gE+2DXIiTRVTCBpgYDVR0RBIGeMIGbggxmZjI2N2Y5ODRhOGWCCmt1YmVybmV0ZXOCEmt1YmVybmV0ZXMuZGVmYXVsdIIWa3ViZXJuZXRlcy5kZWZhdWx0LnN2Y4Ika3ViZXJuZXRlcy5kZWZhdWx0LnN2Yy5jbHVzdGVyLmxvY2Fsgglsb2NhbGhvc3SHBAorAAGHBH8AAAGHBKwfYgmHEAAAAAAAAAAAAAAAAAAAAAEwCgYIKoZIzj0EAwIDSQAwRgIhALlFYXZgxk/Yc4hJnUeMSWxxwk8Zm8CJL4u6PbN2dBOjAiEAwyGwTsq4E4t6aXeENFdGj1tCL/7t1ifuHgHVT1hDK8kAAXwwggF4MIIBHaADAgECAgEAMAoGCCqGSM49BAMCMCMxITAfBgNVBAMMGGszcy1zZXJ2ZXItY2FAMTc5NTg1MTY0NDAeFw0yNjExMjgwNzQwNDRaFw0zNjExMjUwNzQwNDRaMCMxITAfBgNVBAMMGGszcy1zZXJ2ZXItY2FAMTc5NTg1MTY0NDBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABL0+nbODOw/lRVrCcIpQ7PaX/9XRDaBafAgBWGQlukfZmBWrijhm+PF/PpIw+UZyay6Gvb9DiAd7e1jFP5FPsB6jQjBAMA4GA1UdDwEB/wQEAwICpDAPBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBQGl/B4lACwvqjbo1gE+2DXIiTRVTAKBggqhkjOPQQDAgNJADBGAiEA+iw6yXCa9l771TcQdWNP+QfNqMY2/Von+eFjKEHczDoCIQDUMeApOpCb+iclWCnEqxuns2gJYQPBYTSw/6YO2fXHZxYDAwCVDAAAkQMAF0EE9WK3ZttPLFbh96+REyF/v//EdZV3vz21+D/XhpQFYXgQ1a9QqZajhc7rXUfETn6BBCvlgGxm1939kfhzUvjMtgQDAEgwRgIhAP/e1V+MN8ary71yjD5VHwNAnyl96EysllFQYCgnPg2CAiEAyEZdTZoEFxWZ154ipwHHsO4O7x294ETOawPW/YTVjAYWAwMAIw0AAB8CAUAAGAgEBAMIBwgFCAYEAQUBBgEFAwYDAgECAwAAFgMDAAQOAAAA",
+  "names": {
+   "tls-legacy": "kubernetes"
+  }
+ },
+ {
+  "service": "kubernetes",
+  "server": "k3s",
+  "accept": [
+   "kubernetes",
+   "tls"
+  ],
+  "probes": [
+   "tls-legacy"
+  ],
+  "reply": "FgMDADcCAAAzAwPvoKON73nJWDTAHOm+8/NNPk5MtzSuRaNET1dOR1JEAQDAKwAAC/8BAAEAAAsAAgEAFgMDA7YLAAOyAAOvAAItMIICKTCCAc6gAwIBAgIIcuk9K+haBy0wCgYIKoZIzj0EAwIwIzEhMB8GA1UEAwwYazNzLXNlcnZlci1jYUAxNzk1ODUxNjQ0MB4XDTI2MTEyODA3NDA0NFoXDTI3MTEyODA3NDA0NVowHDEMMAoGA1UEChMDazNzMQwwCgYDVQQDEwNrM3MwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASXvsen6SGj0gGazxKOGsCCdrjCUjtpBokoAYVFgirXLBUzFlGSWTXCq4q8fVLWODRFJt8jxA3hsvVxUHJLdfgCo4HyMIHvMA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDATAfBgNVHSMEGDAWgBQGl/B4lACwvqjbo1gE+2DXIiTRVTCBpgYDVR0RBIGeMIGbggxmZjI2N2Y5ODRhOGWCCmt1YmVybmV0ZXOCEmt1YmVybmV0ZXMuZGVmYXVsdIIWa3ViZXJuZXRlcy5kZWZhdWx0LnN2Y4Ika3ViZXJuZXRlcy5kZWZhdWx0LnN2Yy5jbHVzdGVyLmxvY2Fsgglsb2NhbGhvc3SHBAorAAGHBH8AAAGHBKwfYgmHEAAAAAAAAAAAAAAAAAAAAAEwCgYIKoZIzj0EAwIDSQAwRgIhALlFYXZgxk/Yc4hJnUeMSWxxwk8Zm8CJL4u6PbN2dBOjAiEAwyGwTsq4E4t6aXeENFdGj1tCL/7t1ifuHgHVT1hDK8kAAXwwggF4MIIBHaADAgECAgEAMAoGCCqGSM49BAMCMCMxITAfBgNVBAMMGGszcy1zZXJ2ZXItY2FAMTc5NTg1MTY0NDAeFw0yNjExMjgwNzQwNDRaFw0zNjExMjUwNzQwNDRaMCMxITAfBgNVBAMMGGszcy1zZXJ2ZXItY2FAMTc5NTg1MTY0NDBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABL0+nbODOw/lRVrCcIpQ7PaX/9XRDaBafAgBWGQlukfZmBWrijhm+PF/PpIw+UZyay6Gvb9DiAd7e1jFP5FPsB6jQjBAMA4GA1UdDwEB/wQEAwICpDAPBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBQGl/B4lACwvqjbo1gE+2DXIiTRVTAKBggqhkjOPQQDAgNJADBGAiEA+iw6yXCa9l771TcQdWNP+QfNqMY2/Von+eFjKEHczDoCIQDUMeApOpCb+iclWCnEqxuns2gJYQPBYTSw/6YO2fXHZxYDAwCVDAAAkQMAF0EE6MsLgrrOad9aDx+34xnpgIsxvHztmtWOReyUyzR6OZ9y3onSet6d+5Zd/burNZ4LeQ8uzi/Kte1FYnw83bpqjQQDAEgwRgIhAIk4wZKVvViR33NlqvTzkq9oWhgiwWsk7LSCf+sZ4DXdAiEAuER3m+JdCYOzVoetEUfXZHhSHE6LlaCOuDxRBtnlKY0WAwMAIw0AAB8CAUAAGAgEBAMIBwgFCAYEAQUBBgEFAwYDAgECAwAAFgMDAAQOAAAA",
+  "names": {
+   "tls-legacy": "kubernetes"
+  }
+ },
+ {
+  "service": "ssh",
+  "server": "OpenSSH",
+  "accept": [
+   "ssh"
+  ],
+  "probes": [
+   "wait"
+  ],
+  "reply": "U1NILTIuMC1PcGVuU1NIXzkuNw0K",
+  "names": {
+   "wait": "ssh"
+  }
+ },
+ {
+  "service": "ssh",
+  "server": "emulated: SSH banner then binary",
+  "accept": [
+   "ssh"
+  ],
+  "probes": [
+   "wait"
+  ],
+  "reply": "U1NILTIuMC1kcm9wYmVhcl8yMDE2Ljc0DQoAAAH8ChSdA7wISj/8liJrHhV1o1XhAAAAfmN1cnZlMjU1MTktc2hhMjU2LGVjZGgtc2hhMi1uaXN0cDI1NgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+  "names": {
+   "wait": "ssh"
+  }
+ },
+ {
+  "service": "ssh",
+  "server": "emulated: OpenSSH MaxStartups refusal",
+  "accept": [
+   "ssh"
+  ],
+  "probes": [
+   "wait"
+  ],
+  "reply": "RXhjZWVkZWQgTWF4U3RhcnR1cHMNCg==",
+  "names": {
+   "wait": "ssh"
+  }
+ },
+ {
+  "service": "ssh",
+  "server": "emulated: OpenSSH penalty refusal",
+  "accept": [
+   "ssh"
+  ],
+  "probes": [
+   "wait"
+  ],
+  "reply": "Tm90IGFsbG93ZWQgYXQgdGhpcyB0aW1lDQo=",
+  "names": {
+   "wait": "ssh"
+  }
+ },
+ {
+  "service": "http",
+  "server": "nginx 1.27",
+  "accept": [
+   "http"
+  ],
+  "probes": [
+   "tls"
+  ],
+  "reply": "SFRUUC8xLjEgNDAwIEJhZCBSZXF1ZXN0DQpTZXJ2ZXI6IG5naW54LzEuMjcuNQ0KRGF0ZTogU2F0LCAyOCBOb3YgMjAyNiAwNjo1Njo0MCBHTVQNCkNvbnRlbnQtVHlwZTogdGV4dC9odG1sDQpDb250ZW50LUxlbmd0aDogMTU3DQpDb25uZWN0aW9uOiBjbG9zZQ0KDQo8aHRtbD4NCjxoZWFkPjx0aXRsZT40MDAgQmFkIFJlcXVlc3Q8L3RpdGxlPjwvaGVhZD4NCjxib2R5Pg0KPGNlbnRlcj48aDE+NDAwIEJhZCBSZXF1ZXN0PC9oMT48L2NlbnRlcj4NCjxocj48Y2VudGVyPm5naW54LzEuMjcuNTwvY2VudGVyPg0KPC9ib2R5Pg0KPC9odG1sPg0K",
+  "names": {
+   "tls": "http"
+  }
+ },
+ {
+  "service": "http",
+  "server": "nginx 1.27",
+  "accept": [
+   "http"
+  ],
+  "probes": [
+   "tls"
+  ],
+  "reply": "SFRUUC8xLjEgNDAwIEJhZCBSZXF1ZXN0DQpTZXJ2ZXI6IG5naW54LzEuMjcuNQ0KRGF0ZTogU2F0LCAyOCBOb3YgMjAyNiAwNjo1Njo1MiBHTVQNCkNvbnRlbnQtVHlwZTogdGV4dC9odG1sDQpDb250ZW50LUxlbmd0aDogMTU3DQpDb25uZWN0aW9uOiBjbG9zZQ0KDQo8aHRtbD4NCjxoZWFkPjx0aXRsZT40MDAgQmFkIFJlcXVlc3Q8L3RpdGxlPjwvaGVhZD4NCjxib2R5Pg0KPGNlbnRlcj48aDE+NDAwIEJhZCBSZXF1ZXN0PC9oMT48L2NlbnRlcj4NCjxocj48Y2VudGVyPm5naW54LzEuMjcuNTwvY2VudGVyPg0KPC9ib2R5Pg0KPC9odG1sPg0K",
+  "names": {
+   "tls": "http"
+  }
+ },
+ {
+  "service": "tls",
+  "server": "nginx 1.27 TLS 1.2+1.3",
+  "accept": [
+   "tls"
+  ],
+  "probes": [
+   "tls"
+  ],
+  "reply": "FgMDAHoCAAB2AwMnlzTZX1RpwoI7Cgkbe5e84q6SMwde7mrdGkBcyhNVHCAgepeGG75Jl/OZynWSxNAFSJIGoAgLHm++M7d2RO2M8xMBAAAuACsAAgMEADMAJAAdACBvgKVTP03HileGvPRVGSv44JegXvRI4HAeO569iRvuOxQDAwABARcDAwAm2otBOsHZdTNlduqaQj6V0F4X6JBo7QkbxIJM5qofiDL1YwPHhhYXAwMDL0EKoKdOtgbJXmKayCQt8ai/nXjhxk5Tg6dz9lMChtJ0h/RTMcOZFpM1dqM5wzWJmtJQY49n139A16EAisllkOQTXbc024wQ52npJVxpqiJH6ZXK1OKFPMJdvSneuqr0Q/bKcoMuSx0gOBrfegS3dSsT8qhQ3NNEcUSztlouVoHCfh+L895vRxdS81ukoJhhrxzmVKHU6j8DFUCzapwa+Rhv6g2uR7Gy5Op/GSfQqrY9F3xLSkbNhr4PYgP/AjhlGMI3JAKd2hKVTa0Memn8qXx+mQ6EgscBDHppHFKA9QIUBDiS72vuGYGYSm7rIhT2ebtVxAvr15gfI3FPQL/SYDUntFQzNWimoUjXusrIfY+gF9s2zNUo0Acmm1aL6X8K0IRcFOTdYllauNieioA25JB3/QmStayQDbaCjCChyg6ZOcLoUPHK7IJbDOtAbXAGTMkTqzbkV4qa1Q8z3nmu+HWCcxKbnpe0LkAiVLSBxnBiZ92umIdlV8Eh3HFHzuVCeQd49ORAuLn6NA135Ex4OMcdxtkLVjoQaaaeiSQmZYvBXEFkXqxofmQenfkk7OsCWK1/ZjVUL04qzX0YzI8vmk7ffZZ8aaTpKMM29++/Gy92zPcwheSaOqUIkZScMTfZFz9RjcXxM5UFYVOVQnFdeuqvYesG/06foOKmBzLIcWQh5CTcFNZQy5m7D6S/DigrHTi2SS9Y+vqlATSoCJHRB3lq4DVJAc2WdB+c8VFVpdE49B9poZsTZbHK1i0Kgb9Tn1a4DxMqTg+fxaVk0hKOr2lDcEplObfKjSLHywTknle1/aiIBy5KbYzewIWa9kGxyON4pprj6xJ34GtrvLN2Y4H0QycKmy8UMiAhMJokQy00ciBnHquI0ij16HOaZpyGJaBYl+eS6S3A7lTTIGlbgOz+uqeJz0vTCeGRyPxobPUmSbXB85yE9JSzW7nLgLtTws5bNpBumu5NjEyJkjVRidUWvmhBy3MDYvUd9EkTqAFzPHz0rnhMYyJdOgAHxxxhkbMLdcpHuZ7X+jFnmK2f9ofSybniewu5NM59YMbvXPCeXyAqRsP6CvvevxgcyWv5FwMDARk5CBICOx8er5fYFgqGSfMcIzxb9jU/M5neqCWZI2Xh5ta1fKq5aqW+BfELvVtluTYECjHbixmczRJztMtpcLZCxXUdQ51E7R/6C5VbXOLTScsNcqjGpqvyl637qmSAd0lAkjsMdB7r3RpTh3jFlJNzUfwoZLl++FehruD1trjt/ixche0vh1o4ZEWqb49imvjXnjLebWusDfPu/YOqdef7Cr5+X/dBdBuPBwmSgY9aiGtzniBFMMI6wzIT1/7c0BXt6N7B3Mnk/2bKtdPI321cQ3T/m8M7yctscqg2wh95Xa0jPu6hXlXe3Dy3Fp4kcaWDy6b7WJC4UFLiaTyfBkKZKAF7x+Gqe8Q1FhvJBeSJRX018VbIDa657hcDAwA1Is1YgoyXN6Abq/fm/hslE1SdHMUHsCz7aOfefDuoEe+crU0FCo2z5UTp5Lf4A5+Jgsge2QU=",
+  "names": {
+   "tls": "tls"
+  }
+ },
+ {
+  "service": "tls",
+  "server": "nginx 1.27 TLS 1.3 only",
+  "accept": [
+   "tls"
+  ],
+  "probes": [
+   "tls"
+  ],
+  "reply": "FgMDAHoCAAB2AwPNKLW7HJGOFC4QdHI3fFTRrfroJwPuw1Bh3cP9QGCcjiDKfoyarcqaNdpKSNFHYSBPDbWCfzLhQbzamhU7MxSDvxMBAAAuACsAAgMEADMAJAAdACAPgaNkdNOcq/S/2em4mZda8vn5/uiUFkiammo8tio3FhQDAwABARcDAwAm+cfNngkfPamoyFdbm0MBliv7CCtTyOheLTfkSsSaJYc7h+KyVwIXAwMDL8tB2giDIw4ADkFbcr4SeG4rpzAzp1kCR8h5QuYMiFJvuwvujh+dNfBd4C2rM1e/mhqJKbJx2uU4D2t6K91cYcX0z/gXRuA1TaWzEEcASNHAuwTKUfFmqQar+t2ztm4XQeOuzBTlBbPz8EW3X/ERS2xLbI5NOla568yyYLntNryamZ9t71hflJgwuerAGf8kr/OmFEJnUBQXhiACnsl/JpCWigwoknlOlsm/K6T0YrUPE36og1iweZJL2LN9exL8v73UZ4SWt3TMZGfrgdhbcGhkilPWIcL+8MtUsnLxcX0d7E9R2aevAGoZAGPFawj0bV71+aeM3YHPSUIgPXuXLgB+AeV+V03D74hYYInOlDXH4Rs7sS7kx3KsFKw/MYGz7Igfiux0hnI5YE/ldky+WDVoDgAhJ8aZ8kOUoxVvKM9Oj99oPBtAVqiZnjYePix3gF02Y8t5fqWaQ6ipKRvgBWK/uahBHUbFX33W+PXsl8K+yBW0Dhwc+odflR6L07y3M71OAb0fOT4S0y/DFd+xwXllEgN8XzkJ2sdVnkgexgS2V6ctU7Ja9IbTlrKNw1FchAUJI6MyLiV064UuXlnt2+NM0FbpetYXiv6WnGH45p+JI4C1UyCdBsGgIlS/svB9EZ10Qdgtp5GpfBpB4jJ7mX4BUMsGVEhc/4REmG8hLwupHIRtPZNwDjdqI4vlCj/nJoyeM/8EAAhqzM/Gs7olVRoRsK6T1Enhwsxhun8CeB3cr5+g6X2ySiWu7hMDM6QxDa5AF6t6P1IXzFpt4LUFjdEUaoBZgoAeNe8fBkwd+mHbej+70zd+5yquxoMZmJx7RLyC7BpMCScWlrfPGekNF+1uAOoRNvGhJemsbtNSkVb91Z5j6KqKPLVPdxaJfB5wdDtsJ04p1mnUkYcGSjW9ufYbCevgQJhKJyKQExmErLRwtvqKwj52ZGFIYerRPRLdGouVwk1cKhLn3JzDAb/9C3ONRyXXUZ8WP6FIzQgaH4inyWo+xi69I+Zzu3+5tQVylORKuFc04j9Df4Kjkk9HcrbCYUWNnltCVZPLv2sWfFbZHfyq1aWYz0uplcO6kIumFwMDARkW4CMeIG/+jx5VhI4cFneOfa1Bw6WKcbARUHCO4EjZgm+zsn96UfpwXJyYM1UpU7z7zl441ghkkIKkhur9iesv+jyr6b2DyxzQhWmJiU3mCcR4Yr+Uhsfs8IavG6Wo9PqRgXKY44Z6Aw1htyoZDO1NyyynBfcguqpP1K4ODMz8mVQe+X30kJM7KFOhYrq2Hp6INI8rQAuqltLflCgwHPgKKRu5E9hmpScy+a5vY/AmJKaltvvdCszhCJu9baVh3a331tRN0A8vuDMporZQjlKfVFplUa48USz7HENwGTWrTRhZs0cmpW+Lf7183AE5kDrBYx15NBn5G7AdTpls5hV54xq0G8LdSg4M3pHKdh0eShQ5/TImYXZY4xcDAwA13hXxB2vIF2AKPnXBgfePxuTVZLfxLFhh55aJ8zY5QKpmwg/MZxYP1snt8H94f+OZgzk65eQ=",
+  "names": {
+   "tls": "tls"
+  }
+ },
+ {
+  "service": "tls",
+  "server": "nginx 1.27 SNI required",
+  "accept": [
+   "tls"
+  ],
+  "probes": [
+   "tls"
+  ],
+  "reply": "FgMDAHoCAAB2AwPRyqH0tw8nWB9MjWwdH0sgc6iPjrpAbnP6RP6jE2OLeSCg1kXsgk6gUGDchc0+TLR52ga/KL/a+RspBmbkbxiSsxMBAAAuACsAAgMEADMAJAAdACAGRCew63BVn7QShQkx58uNnaOa+ppc4Ayaae8663SwARQDAwABARcDAwAqXqIWK8ES5WQuMxeOBxPb1i0MZy83KwQVWYVXRQtY7wF7DksE621UyQcaFwMDAy9nzK/0KvOhfTogUtGZVCmrbnFPMEpSEZHMXxfk2eCMTqptWa1QIa8olKHLNr2m8IpnUni8sn8WKeBaEfazdOdSXAGOg9Djjb91HydGbMPMJC+89JAGEGKB0xtLldVV15rZECSm8Wsmvo1xQZWpXjQcwdI0xy/R5x1Bklx9k9a92lk277yKsvdCjyIlAguRaE4RUbtumNraIJV3gscVhzgh9CF+mGHGIy7XYjOk6npzE/sm6H8XMUJwOy4HAkjp/yI/MzZPSdTj3s4ztcWepZMsv3tJU9fEh5C4bvKfy1Jp++3lZ7xLHdx29uAAOyFhkC2o9pcD7gZ9cfYPmBkjD5osedjSjTctlJJFB12rsxGkHp8HjB3ZjlIj66eMwW0cSBpy88L1RSNjEWJboIbjXWPGYlRmpzn59CVd47eV3021JpMupmM9/G1GFGIBx6FbO55cjBjw9Y0KBnthMV3n3KHVO6sYQH/WzwSuPs++1sBDw2XFES3lxdJmsGDX/aevzhtbvxs+zH0wVD44Bu4Ltf1G3j9/9lhbdk3msIND55uqgBlTEk491JyglOmGiXoQpmSh/amD5tigJYW6oV7hLwx5l3TIjNr7dqmzIwiUJVZoFPDuQzlSFoMjIbpMMtbNtQwKA6WkYMylio1rvMHNPnE5HulAdcEqMYr9G0VAzNcBKhjwE1Qwhse4wsZfi+O3rb+7rP10/Z7UtdIgf+Yfz0NhyawHz1LyGIOfO4x0h2q95EGPfET1TvTGpehcQpArADyMtc6Yz0Je1phKUos1Vzpp2qfvzHu1rVGLXOXSsJWThHgS6jDONkkNwZC6RAI/6xv2y+ocPGlVqg71nE4V26v0gnCz/tPBdvCrmobT9Ruuy1ECDV8GWxpCQJk75XYCDbBooax3OZaQsB/5omRw/kclQff1p40kAGJRy5L2vPo1jUSiowZ3SkIpIYTtdtVsvWP4TWlCsYX0cCXDMzvijbA0rSR8Fj4xU8tDj0X/Y6dOZCaRrTnUr9yBcP2XnBwvEihy90UzA5vEtrDN7iXSyZr5qWIIAyvtQtTTIHqbBMAcTbW8z0ZEuhbW4o4R9EY6ExcDAwEZzE7oO5H/z0wJfa5Fd9mTTAPs1oTaNfQ00/8zxY5PcEyyVAjRfoV+ecEPnNE1+kM3B2QQJjZdoE6Lceh/7NfqJ2kat3MfsI51FJBk8AtigotIPlZo9SoRjfTSRvdKEEZHdMlAVMPZSG8SikyCo3st48cx6daprBADrETZlrfNinmkvmRtlkhioAjWh3kWipweQSPgh3np0fxmN+XfgDkgHKv99N600zoMLDtz41entDc7eOiAzOWX1A9WLAkDW32qR3wTuMzczFV//PfZlcsznKxHF00CMj6Af7TShLs6cWa1YCgugkOh6OAABUC9eRABNXoj9qf4kf+WLtv2J86jp1lOBjG6o2CSxXlS1XMO9FM9fAACm3ERXb0XAwMANc3ZRBd0VykyBWDNuGLdFIqeM+ZDMzpvTlObmhoflWcvZHaV2/XeF/kb2cbiOAE+P6k+QA2I",
+  "names": {
+   "tls": "tls"
+  }
+ },
+ {
+  "service": "tls",
+  "server": "emulated: TLS 1.2 alert",
+  "accept": [
+   "tls"
+  ],
+  "probes": [
+   "tls"
+  ],
+  "reply": "FQMDAAICKA==",
+  "names": {
+   "tls": "tls"
+  }
+ },
+ {
+  "service": "tls",
+  "server": "emulated: SSL 3 alert",
+  "accept": [
+   "tls",
+   "ssl"
+  ],
+  "probes": [
+   "tls"
+  ],
+  "reply": "FQMAAAICKA==",
+  "names": {
+   "tls": "ssl"
+  }
+ },
+ {
+  "service": "http",
+  "server": "emulated: long HTTP reply",
+  "accept": [
+   "http"
+  ],
+  "probes": [
+   "tls"
+  ],
+  "reply": "SFRUUC8xLjEgMjAwIE9LDQpTZXJ2ZXI6IGJlbmNoLWxvbmcNClgtUGFkZGluZzogYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYQ0KQ29udGVudC1MZW5ndGg6IDANCg0K",
+  "names": {
+   "tls": "http"
+  }
+ },
+ {
+  "service": "http",
+  "server": "nginx behind SYNPROXY",
+  "accept": [
+   "http"
+  ],
+  "probes": [
+   "tls"
+  ],
+  "reply": "PCFET0NUWVBFIEhUTUw+CjxodG1sIGxhbmc9ImVuIj4KICAgIDxoZWFkPgogICAgICAgIDxtZXRhIGNoYXJzZXQ9InV0Zi04Ij4KICAgICAgICA8dGl0bGU+RXJyb3IgcmVzcG9uc2U8L3RpdGxlPgogICAgPC9oZWFkPgogICAgPGJvZHk+CiAgICAgICAgPGgxPkVycm9yIHJlc3BvbnNlPC9oMT4KICAgICAgICA8cD5FcnJvciBjb2RlOiA0MDA8L3A+CiAgICAgICAgPHA+TWVzc2FnZTogQmFkIHJlcXVlc3QgdmVyc2lvbiAoJ8OAXHgxM8OAJykuPC9wPgogICAgICAgIDxwPkVycm9yIGNvZGUgZXhwbGFuYXRpb246IDQwMCAtIEJhZCByZXF1ZXN0IHN5bnRheCBvciB1bnN1cHBvcnRlZCBtZXRob2QuPC9wPgogICAgPC9ib2R5Pgo8L2h0bWw+Cg==",
+  "names": {
+   "tls": "http"
+  }
+ },
+ {
+  "service": "tls",
+  "server": "nginx 1.27 TLS 1.2+1.3",
+  "accept": [
+   "tls"
+  ],
+  "probes": [
+   "tls"
+  ],
+  "reply": "FgMDAHoCAAB2AwMwVDnFsM+qbkeytMaxW1d3AroXZLmnxblJ5kq014Sn9SBeDGRecDErjgXs6iQ9MgzDo34LuZtiJiTJjwUejNaEIBMBAAAuACsAAgMEADMAJAAdACD2pA0y5D9JiMBgVQ/y15WIh9Npo/LH6KJvlDX+scl2SRQDAwABARcDAwAmJQuPHxIjPMWGjUo3QcdczTQQVPWhnyHF912wJNbR55zecIlYpl4XAwMDL8sJVDSFFtvU3RuujXfa0qHxFQDdk5y5CoN1mCgWlEUvl1Sl1KEkxw5H7L64NDlyYWtlqnp71dxVlFbUFDpwbLOp+hXUBx3cVCkdQjClt6emrdbNrjLz342dGeVr9drcij/nFVbqZGCTEmZzT8LC+QRT17mMSLH1aP/Z3d4a6ifeyEGDIupk8k2KrcscvJbA/D+rJHssh9hHBoDoXUXpj20STQb88w/gHegTJBK3D9BNXhYFY6lZjaxgVQLuIaByN1B3AhdaFONbuAhZxmYSegSXkZ/PJuLIIm3LnYKq7A9ZCmbVE00RCqoISuzM2AagM6EuZkUEpkDMCn9abpTgvagiuSw6AM5Y/heaMinDnmYp7dmplumQmgdfBWJwvRzopFJ6RBMpZ1i7TGOw2BzLUur4DN+RN6+81FOFIALbj1DfIhLEXbF8W9SKc83uQSc35W21ANL8dBn3P2gDSIzEqH8Kf2p6oE23h1883O78VwjfIzYTsUIgTQajjMoxRPbH21dHVi1JlmEmDTVdEUY8wAloEQHEv5YAhpCDA/DG0sF9wroeIV15n9pI689J7TtdUpmWzFn2+6vTB2+c5d8bv32EfRqDRjGRCaFVct+Mndia7tl4kPxMs8rAmU0DQA/gVBeVqNN4wNurrAjfjvbllRWN7BD7jo+JSEfbTiJvqXYW3EkYNcmjDkcVsv89JidcTd7waRhBaWEswiGMlRaHRj7qDKiSAY8EP8JLgHXT7nHDHb684Wr+AZRrkzAZb8Mu0Edonr5OtWnmBFUBCICRMk1z3KPVfU6EQmE3wHkbBsLw3IfxORxnfXMYy8I3UEQbbmHYKfdS/y7GyWbQ6tHBFy+ii9xQhH6a5sYaQ6GvDBReD5+CVqX6DIU5JKCqaLY8snmJUsTyayIVJpdGTEZQ3tkH8zkFJ2Gpljw0X3kEojwnF1Xjpk9tHH5sdeDLZ/any+u+IJ+dsKU0tpTOkdv3muW7r1YigGaiur/YyfufhQhANp5jJQWmGQcGpxNkmpnbl548ap5G7MQWTS/zJpa2V5tNlvbOg4MdHAVq6U0r7/XUVq+raxZm8H8o1bHKKkTBFwMDARnPDwx8l1dLlVT8hlZnC1bdQfDZQvePgFexTteXzBkm1ZbeXAsinCccFyQnwOio1TOXO7kv8OV8jIzexHXAFswUrhVUBzoboDKq2jwzfpDXpV4FoS0DHSkGMJVw/tB7R8CMdIk136PVbeUvfOKseaI8gHRC90EWZ/7OXSE9wOwXHC5Rqv2Abx5Dg13kENVihJ8IqwhGpaBPZaJGsc3UHyhqaxRdSI0igR54TdHn36lmeA9BuLAVPXBmJpx7rKvtO7SIsgAroQHI4euAmfHohDde7r+gPvLT3wemDVZu7Jf9KMQlfKNNkox4GCllfE5QyT1qzC/d2f+krac03XAgGUAXaki88EI70YZ7NAzw+ZOvf7MuLHElP3gkmBcDAwA1q5g58ApgYBTbTv80FJhEIlDuMld20GQoCBb2yHteByh+hCc2qOw/jkUfUJL52/mAEOWDXHg=",
+  "names": {
+   "tls": "tls"
+  }
+ },
+ {
+  "service": "tls",
+  "server": "nginx 1.27 TLS 1.3 only",
+  "accept": [
+   "tls"
+  ],
+  "probes": [
+   "tls"
+  ],
+  "reply": "FgMDAHoCAAB2AwN4B/wtfDFsh53VsUDRVkRUa0h4rHFB3UBkm0m2hk15EyCAAD2blf8bQasfWh7Qo5FY24QjNEqcHA5Vc9QJy8cZPhMBAAAuACsAAgMEADMAJAAdACDkkL44uW7lpYacx1W4z1/Toyqzc8WjwbeorMTn1SVxdRQDAwABARcDAwAmoNFMxLbPpNdV6kRLYIKBXrrYREkb3i0Wa/JHeIu+0Bdf5n/wtzcXAwMDL2Uec2nTlMlRBSWW0NmXKqyOcXjnN9HIXfVhnP9ApjIhXxfRaaCsZMH95wDQHGOQ2+iShbQtcSOT5oP1g9s72fzNU4K5NcE5zsxMY9C6EMC4Bo6m1BiZT5fcvux5+ph5h6b3Ue2ly+4yVsaH427cwAQdDwy4Md12+OX3OSSGRBfskePOhF7qUQeEXy38bnld+1sBIfe30VETE/SwsXaeRyFVSUb611zpMANwdSSgnOOfUWvanwdOu2tPDz60ixNsjIQbz0RZWFazzUWScHIBO9XLcnSBIXd+dTwjmRUQ14/ieVclw0P6c9sXgMo5YbuCc5bLnUdjB3biqxn5oKMVXVKn1oW5oayWY0Gh5fO/7HK9qHCzIK+RDoFTnOaC8gJfNZGpI4Lq9Epyl6U9GvQbLHSOXcflEucC+Df427JBy3bQyhINfFLPM3xHqsWBJHNZ0G5ECfI49eC11mJw5rlHt8IBbM/K/gIYB/f3BKczE9ISbOR7AyY9MsnUAuaqMaA60D/71s4XXEk5rpjgaKWPIwnxK60P4p9oTz8X+a12oZi9UOtH/Vt8Xlv68LuxXrrUuPeVvdW5Tg7XsBj86qSPVAdHokNgNADLJOqU1rtKWQjLr6pYnuv4aGqxdncfDq7QQoH0nUAa5IZrgMeF5vKGStX5BI1eKx14+9d1h05iNwQZEuGVv4hXoXkj3olRJqcYRR3PKO0lL+pAKTo6HYcX4vZpD4+SrP5AR3HUcsZ12XOCPVAY0fME2Nu1Hz90g6YaRFc0gpzY/Y7g0NBa5VOTH9m4CsRAFL14uhMYzKXPRlZrfpS6dxSbCC8eSUfO8p6MXJE0oxCX8KYOmPs+I3NgG8j9B9m/b0NUblVCrtRY/AteDkhAlTsJe0xjksSqXAyGnRKpLAjBYtiVn0IJDfh6jlCk5gmxa1p+H7Yh/EuYq+lHrRb2Kd9KTmq3+5NPCimTVY+KzRXUZgUzPctopFj/do68B2t+vN5WppSrqSpSy+FFULqYwRcehz8H8NsnTYubzcWgQYOp7KIWIST5h1A7qpagfflXhq9RWgqSPAkzGqCLUiUB0e7cWMkOh+MMrtydFwMDARle0IcOpuKP9SDLBhV7IrXMskAy5H8PxCVdiLmiA2l9gLIaj951H40x9W2APAmgIxb9XYCjD078jN+5kcwCx5aCPKvtwOswjQIc4K0xLeZFCe0oi1/q+iTMLmocb8ceX6RkLLOs14DiM9Z/N13KFm7VKBVtrCnt0jbTDefKDpyUO6z11OWyAHcP2sUGB2wXrgCDKoMMR5ayNtDSP0iS4IhUTrwqMKDVvt4116P+1Plqy8XIkOoVqIYuASHsNQnQszzQUyekBWdm34UUs6Pr9F/9qoPjlVyE6lS2uJmBdVilCkIlR4jlKBeWWDh3FEfYB+yay+CclDtIV4RsKmpdQXuobXVDcFVnKQps7XNWOM5fPZ4cLb0g5OmaohcDAwA14wnpewTaf44XKkVP/BSlv86uMzC6QWYbrpSWPkzbIVPhPUtifQdnFWPmBtDn/0vsQXiTs9k=",
+  "names": {
+   "tls": "tls"
+  }
+ },
+ {
+  "service": "tls",
+  "server": "nginx 1.27 SNI required",
+  "accept": [
+   "tls"
+  ],
+  "probes": [
+   "tls"
+  ],
+  "reply": "FgMDAHoCAAB2AwN7GLdWpbGlfUsHG+LMkcTFElRs+lDnZS51qLXCFNZhViCTcdKASYhay10aFYw+dVa0SUH/PhL+zrW14qGqA8xKkxMBAAAuACsAAgMEADMAJAAdACCbGw/ZWnnEwY/nc9WpJSy6ElQJeYapP6PZRlvOg8YNThQDAwABARcDAwAqpiBr1fi49IxuGzQFMoo6Vrws2UqsRkEKYdC7uddWY8sH2E34V43i5IMzFwMDAy8Hj2mGpG0uFwkp2VkkZn0fDOKJx6dVeLvJuUYZFDY55cvdgVXJRuRmnRhze/kMmPPXuRNE4ZhpVdHMrPPfixjhQgrOd6xTqFxhNYlzGJ3gJOFS8OaPK3YNTvrcBziyf6CSxdSrvkVJhLAI62bIsA5rizZNwuTkbOdneDoboGLzc6QHbEu+/bT2qKEy4PySoPpUcQEt4+RK7sGuQK22cUhR3jR7M7FojQGz83Vl4444f6EohuI/xHHemuWfGVg9Yp7SlkgkYYMN3qfXEp/26BOXi0CYELqip65y2wTx1HzQtGt5f79zwVZOPkX11Tx5nLTK3Ayg+1fV2KrT3zcpmefu9LKbpo/Vvs42zU9suHS9uqdRzPjlBoDj50vKjumS0bCZfVO2EUg99wEvguo9lHjxzpoEUirLEha1dO9goh/UAlkn09QuQL3OadKpzhjIgfoxU1VXlb0nhStrfNr0nnXH1xOuWf3E9gZ3kE6CU1h0z1Dg9pvnYz1Ibte46Pk6uBEkHlC1QRCa7QV1NKB+w17gLxnlkPTa+5ViPe2UK0PnLn1XZGrsoTH9gc0YLqc9w315xN1fS2OJrycGfmEvC2EXOdbycS0mblFyM7esbQVhFRXZHBt9n5JR1jhRvNhLjkGOyMuzl33okHB+PliHV015AuM3C1SJMNaxRAfaPxKGVt7Erfa2xP/toOwgY7nlhaZExhYc7U0TZtZBFPV+qXqhP7dPCGAu6rpLsI66BjG+apgvlDccX0knUxWy8REKTKwl534R+nUIIzXYD/0+Vg2fm7g4v7q+8IPHbr2EnUcH4Al1YITvK7SV2Uk8F65LK33O2au6eDU+zxfD7lNHfdbi2XC0sCsu+f0XELP4MtJifJoUost3+eqmww8O+yS4m+4sgSlPwn/z7zjovTXw48MZdLRN3Og/vz0ogukCpTV4GctrwcH01ZZBPBnF74nuMkVKa1CngGqk6pK85UUVeuoWzdc6gGIogHPsTJlk7RsTnvoFw3K0u1mifHWkDioFRjPzQCKj0+b6qi459wADWCVf9FTJV9Fa0LcTT2EbZI9e4hu35ravsTCauIdgi4LnsBcDAwEZVKdBRMWyWTWcIPMqj0VgXpwGg+TELwT+FaKTC5QnMWxCSCZMA3+YWmqvOLWk442Cm3gCO1Ow0Mw9ZfolwtmMkwBFGDjs1mwYxAxIVO+rQB1yzwghL4WILzrtp4vQBApqRI8XVxtSpJbRoGNfswyn4KQFIYWcvqWj4enKnEqBxNWTA5BQq2Ts+0ff+0Esrrwu4uufPHzBC7ry2ZUPcUa4OcqJFx/pVFoSv8hW9E4gzUxDRCkivhURIYnvBILZCsdTR9zWFVNwoC4RsyYQmUv6XU0A5olDJ3fO3npUe4YGgwZjoLZiUhTfyYcki597qWcaNXc8+epbCDrXJaFaLRtZe2Zz5oEWMpgXqJxFORp7itHAHd3sNk2RFYcXAwMANcij2+WTEO3jeeyQJf5uFnqvC7Bj3LxkKM7fNLlU4pIOcmeojx8eP96q7300g782t9Dv1fBt",
+  "names": {
+   "tls": "tls"
+  }
+ },
+ {
+  "service": "mongodb",
+  "server": "MongoDB 8",
+  "accept": [
+   "mongodb"
+  ],
+  "probes": [
+   "mongodb"
+  ],
+  "reply": "PwEAAAQAAAAAAAAAAQAAAAgAAAAAAAAAAAAAAAAAAAABAAAAGwEAAAhpc21hc3RlcgABA3RvcG9sb2d5VmVyc2lvbgAtAAAAB3Byb2Nlc3NJZABrCnr1PTUb7m89mOgSY291bnRlcgAAAAAAAAAAAAAQbWF4QnNvbk9iamVjdFNpemUAAAAAARBtYXhNZXNzYWdlU2l6ZUJ5dGVzAABs3AIQbWF4V3JpdGVCYXRjaFNpemUAoIYBAAlsb2NhbFRpbWUAWUjxIKIBAAAQbG9naWNhbFNlc3Npb25UaW1lb3V0TWludXRlcwAeAAAAEGNvbm5lY3Rpb25JZAAKAAAAEG1pbldpcmVWZXJzaW9uAAAAAAAQbWF4V2lyZVZlcnNpb24AHAAAAAhyZWFkT25seQAAAW9rAAAAAAAAAPA/AA==",
+  "names": {
+   "mongodb": "mongodb"
+  }
+ }
+]

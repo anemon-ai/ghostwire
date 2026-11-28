@@ -152,7 +152,7 @@ func Drained() bool {
 
 func (f *output_file) Record(packet *packet_metadata, handshakes []string) {
 	defer written.Add(1)
-	packet.fingerprintData()
+	packet.fingerprintData(handshakes)
 	if FeedZGrab() {
 		if packet.Fingerprint != "" {
 			fmt.Println(packet.Saddr + ",," + packet.Fingerprint + "," + strconv.Itoa(packet.Sport))
