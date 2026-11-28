@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-// Modified by Anemon (2026): see NOTICE. Changes in this file: probe sent when a zero window opens; a closed port's RST ends the target; ACKing-firewall answers counted per host; no exit on a refused send; results reach the writer as copies.
+// Modified by Anemon (2026): see NOTICE. Changes in this file: the target hostname follows the connection; probe sent when a zero window opens; a closed port's RST ends the target; ACKing-firewall answers counted per host; no exit on a refused send; results reach the writer as copies.
 
 package ghostwire
 
@@ -49,6 +49,10 @@ func HandlePcap(opts *options, packet *packet_metadata, ipMeta *pState, timeoutQ
 	isHyperACKtive := ipMeta.getHyperACKtiveStatus(packet)
 	handshakeNum := ipMeta.getHandshake(packet)
 	stored, _ := ipMeta.find(packet)
+	if stored != nil && packet.Hostname == "" {
+		// a captured packet does not know the target's hostname (SNI)
+		packet.Hostname = stored.Hostname
+	}
 
 	// for every ack received, mark as accepting data (not a RST to our SYN)
 	if (!packet.SYN) && packet.ACK && !(packet.RST && stored != nil && stored.ExpectedRToLZR == SYN_ACK) {

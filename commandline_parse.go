@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-// Modified by Anemon (2026): see NOTICE. Changes in this file: -queue flag; input format in the help text.
+// Modified by Anemon (2026): see NOTICE. Changes in this file: -sni; -queue flag; input format in the help text.
 
 package ghostwire
 
@@ -55,6 +55,7 @@ var (
 	ipv6Enabled            *bool
 	hafThreshold           *float64
 	queueSize              *int
+	sniName                *string
 )
 
 type options struct {
@@ -110,6 +111,7 @@ func init() {
 	dryrun = flag.Bool("dryrun", false, "will read output from ZMap's 'dryrun' mode (activates sendSYNs by default)")
 	rate = flag.Int("rate", 1, "number of targets piped in per second if using sendSYNs")
 	ipv6Enabled = flag.Bool("ipv6", false, "Enable IPv6 support")
+	sniName = flag.String("sni", "", "server name sent as TLS SNI when the input gives no hostname for a target (default: none)")
 	queueSize = flag.Int("queue", 0, "capacity of each internal queue (0: 256 x -rate, between 1,048,576 and 16,777,216)")
 	hafThreshold = flag.Float64("hafThreshold", 1.0, "weight of active random ephemeral probes required to label ACKing firewalls")
 }
@@ -319,4 +321,12 @@ func GetAllHandshakes() []string {
 
 func NumHandshakes() int {
 	return len(handshakeArr)
+}
+
+// SNI returns the -sni option.
+func SNI() string {
+	if sniName == nil {
+		return ""
+	}
+	return strings.ToLower(*sniName)
 }

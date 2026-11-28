@@ -13,6 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 */
+// Modified by Anemon (2026): see NOTICE. Changes in this file: Target and
+// TargetHandshake, SNIFor.
+
 package ghostwire
 
 import (
@@ -32,6 +35,28 @@ type Handshake interface {
 	GetData(dst string) []byte
 	//verify the protocol from response
 	Verify(data string) string
+}
+
+// Target is what a probe may need to know about its target.
+type Target struct {
+	IP       string
+	Port     int
+	Hostname string // from the input, "" when not given
+}
+
+// TargetHandshake is implemented by probes whose payload depends on the
+// target beyond its address (the TLS probe: SNI).
+type TargetHandshake interface {
+	GetDataFor(t Target) []byte
+}
+
+// SNIFor returns the name to send as TLS SNI: the target's hostname, else the
+// -sni option, else "" (no SNI).
+func SNIFor(t Target) string {
+	if t.Hostname != "" {
+		return t.Hostname
+	}
+	return SNI()
 }
 
 func AddHandshake(name string, h Handshake) {

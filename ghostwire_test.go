@@ -20,14 +20,14 @@ func TestParseTarget(t *testing.T) {
 		{"[2001:db8::1]:22", "2001:db8::1", 22},
 	}
 	for _, g := range good {
-		ip, port, err := parseTarget(g.in)
+		ip, port, _, err := parseTarget(g.in)
 		if err != nil || ip != g.ip || port != g.port {
 			t.Errorf("parseTarget(%q) = %q, %d, %v; want %q, %d", g.in, ip, port, err, g.ip, g.port)
 		}
 	}
 	for _, bad := range []string{"", "192.0.2.10", "192.0.2.10;", "192.0.2.10;0", "192.0.2.10;70000",
 		"host.example;80", "2001:db8::1:22", "192.0.2.10;eighty", "garbage"} {
-		if _, _, err := parseTarget(bad); err == nil {
+		if _, _, _, err := parseTarget(bad); err == nil {
 			t.Errorf("parseTarget(%q) accepted, want an error", bad)
 		}
 	}

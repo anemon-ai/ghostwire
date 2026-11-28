@@ -64,8 +64,11 @@ type packet_metadata struct {
 	LZRResponseL   int    `json:"-"`
 	ExpectedRToLZR string `json:"expectedRToLZR,omitempty"`
 	Data           string `json:"data,omitempty"`
-	DataB64        string `json:"data_b64,omitempty"` // exact reply bytes, base64 (data is lossy for binary replies)
-	Refused        string `json:"refused,omitempty"`  // the reply was a refusal; reason (see refusal.go)
+	DataB64        string `json:"data_b64,omitempty"`    // exact reply bytes, base64 (data is lossy for binary replies)
+	Hostname       string `json:"hostname,omitempty"`    // from the input; sent as TLS SNI
+	TLSVersion     string `json:"tls_version,omitempty"` // version the server chose (ServerHello)
+	TLSAlert       string `json:"tls_alert,omitempty"`   // alert the server answered with
+	Refused        string `json:"refused,omitempty"`     // the reply was a refusal; reason (see refusal.go)
 	Processing     bool   `json:"-"`
 	HyperACKtive   bool   `json:"ackingFirewall,omitempty"`
 }
@@ -192,35 +195,67 @@ func convertFromZMapToPacket(input string) *packet_metadata {
 	return synack
 }
 
-// parseTarget reads one input line: "ip;port" (LZR's format), "ip:port" for
-// IPv4, or "[ip]:port" for IPv6.
-func parseTarget(line string) (string, int, error) {
+// parseTarget reads one input line: "ip;port" (LZR's format), optionally
+// followed by ";hostname" (used as the TLS SNI for that target), "ip:port"
+// for IPv4, or "[ip]:port" for IPv6.
+func parseTarget(line string) (string, int, string, error) {
 	line = strings.TrimSpace(line)
-	var host, portS string
-	if i := strings.LastIndex(line, ";"); i >= 0 {
-		host, portS = line[:i], line[i+1:]
+	var host, portS, name string
+	if strings.Contains(line, ";") {
+		parts := strings.Split(line, ";")
+		if len(parts) > 3 {
+			return "", 0, "", fmt.Errorf("expected ip;port or ip;port;hostname")
+		}
+		host, portS = parts[0], parts[1]
+		if len(parts) == 3 {
+			name = strings.TrimSpace(parts[2])
+			if !ValidHostname(name) {
+				return "", 0, "", fmt.Errorf("not a hostname: %q", name)
+			}
+		}
 	} else {
 		h, p, err := net.SplitHostPort(line)
 		if err != nil {
-			return "", 0, fmt.Errorf("expected ip;port, ip:port or [ip]:port: %w", err)
+			return "", 0, "", fmt.Errorf("expected ip;port, ip;port;hostname, ip:port or [ip]:port: %w", err)
 		}
 		host, portS = h, p
 	}
 	host = strings.Trim(strings.TrimSpace(host), "[]")
 	if net.ParseIP(host) == nil {
-		return "", 0, fmt.Errorf("not an IP address: %q", host)
+		return "", 0, "", fmt.Errorf("not an IP address: %q", host)
 	}
 	port, err := strconv.Atoi(strings.TrimSpace(portS))
 	if err != nil || port < 1 || port > 65535 {
-		return "", 0, fmt.Errorf("not a port: %q", portS)
+		return "", 0, "", fmt.Errorf("not a port: %q", portS)
 	}
-	return host, port, nil
+	return host, port, strings.ToLower(name), nil
+}
+
+// ValidHostname accepts a DNS name usable as TLS SNI: letters, digits,
+// hyphens and dots, labels of 1-63 characters, at most 253 in all, and not an
+// IP address (RFC 6066 forbids address literals in SNI).
+func ValidHostname(name string) bool {
+	name = strings.TrimSuffix(name, ".")
+	if name == "" || len(name) > 253 || net.ParseIP(name) != nil {
+		return false
+	}
+	for _, label := range strings.Split(name, ".") {
+		if len(label) == 0 || len(label) > 63 || label[0] == '-' || label[len(label)-1] == '-' {
+			return false
+		}
+		for _, c := range label {
+			if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-') {
+				return false
+			}
+		}
+	}
+	return true
 }
 
 func convertFromInputListToPacket(input string) *packet_metadata {
 
 	t := time.Now()
-	saddr, sport, err := parseTarget(input)
+	saddr, sport, hostname, err := parseTarget(input)
 	if err != nil {
 		inputError("target", input, err)
 		return nil
@@ -248,6 +283,7 @@ func convertFromInputListToPacket(input string) *packet_metadata {
 		Processing:     true,
 		HandshakeNum:   0,
 		ExpectedRToLZR: SYN_ACK,
+		Hostname:       hostname,
 	}
 	if IPv6Enabled() {
 		syn.Saddr = Explode(net.ParseIP(saddr))
@@ -411,6 +447,9 @@ func (packet *packet_metadata) fingerprintData() {
 	}
 	if _, reason := Refusal(packet.Data); reason != "" {
 		packet.Refused = reason
+	}
+	if strings.Contains(packet.Fingerprint, "tls") || strings.Contains(packet.Fingerprint, "ssl") {
+		packet.TLSVersion, packet.TLSAlert = ParseTLSReply([]byte(packet.Data))
 	}
 
 }

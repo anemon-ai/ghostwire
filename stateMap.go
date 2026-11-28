@@ -69,7 +69,12 @@ func (ipMeta *pState) update(p *packet_metadata) {
 	cp := p.clone()
 	ipMeta.upsert(constructKey(p),
 		func() *packet_state { return &packet_state{} },
-		func(ps *packet_state) { ps.Packet = cp })
+		func(ps *packet_state) {
+			if cp.Hostname == "" && ps.Packet != nil {
+				cp.Hostname = ps.Packet.Hostname // keep the target's hostname
+			}
+			ps.Packet = cp
+		})
 }
 
 func (ipMeta *pState) incHandshake(p *packet_metadata) bool {

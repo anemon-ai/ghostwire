@@ -13,7 +13,7 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 */
-// Modified by Anemon (2026): see NOTICE. Changes in this file: SYN options, fixed window, random IP ID with DF, exact RST sequence; gateway MAC read through its lock.
+// Modified by Anemon (2026): see NOTICE. Changes in this file: probes get their target (hostname for SNI); SYN options, fixed window, random IP ID with DF, exact RST sequence; gateway MAC read through its lock.
 
 package ghostwire
 
@@ -142,7 +142,12 @@ func constructSYN(p *packet_metadata) []byte {
  */
 func constructData(handshake Handshake, p *packet_metadata, ack bool, push bool) ([]byte, []byte) {
 
-	data := handshake.GetData(string(p.Saddr))
+	var data []byte
+	if th, ok := handshake.(TargetHandshake); ok {
+		data = th.GetDataFor(Target{IP: p.Saddr, Port: p.Sport, Hostname: p.Hostname})
+	} else {
+		data = handshake.GetData(string(p.Saddr))
+	}
 	if PushDOnly() && !push {
 		data = []byte("")
 	}

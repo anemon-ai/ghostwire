@@ -12,7 +12,7 @@ Ghostwire is a fork of [LZR](https://github.com/stanford-esrg/lzr) by the Stanfo
 - SSH identified when binary data follows the banner, and from OpenSSH refusals; replies kept whole, with the exact bytes in `data_b64`
 - The run ends when nothing is pending (no fixed 30 s tail); targets paced evenly
 - On the wire (see "Probing" below): one connection per target where LZR used two, services behind SYN-cookie front ends identified, closed ports ended by their RST, the ACKing-firewall test once per host, client-like SYNs
-- Planned: modern TLS probing (TLS 1.3, SNI, ALPN)
+- TLS probe with a current ClientHello (TLS 1.3 and 1.2, X25519, ALPN, SNI from the target or `-sni`); LZR's hello kept as `tls-legacy`; `tls_version` and `tls_alert` in the output
 
 Output remains compatible with LZR's JSON format; added fields are listed under "Output".
 
@@ -61,12 +61,14 @@ To scan a custom list of IP:Port (i.e., using Ghostwire rather than ZMap to open
 sudo ./ghostwire --handshakes http -sendSYNs -sourceIP $source-ip -gatewayMac $gateway -rate $PACKETS_PER_SECOND <services_list
 ```
 
-One target per line, as `ip;port` (LZR's format), `ip:port` (IPv4) or `[ip]:port` (IPv6):
+One target per line, as `ip;port` (LZR's format), `ip;port;hostname`, `ip:port` (IPv4) or `[ip]:port` (IPv6):
 ```
 1.1.1.1;1234
+1.1.1.1;443;www.example.org
 2.2.2.2:80
 [2001:db8::1]:22
 ```
+The hostname is sent as TLS SNI for that target.
 Malformed lines are skipped and counted (`InputErrors` in the summary printed at the end) instead of stopping the run.
 
 To scan a sample of IP:Port from ZMap's dryrun option (i.e., ZMap still determines which IP:Port we use but Ghostwire opens the connection):
@@ -86,9 +88,21 @@ One JSON object per line, in LZR's format: existing fields keep their names and 
 | `data_b64` | The exact bytes of the reply, base64. `data` holds the same reply as a JSON string, which is lossy for binary replies (TLS, SMB, ...); use `data_b64` to match or store them. |
 | `refused` | The reply was a server turning the connection away, and the reason: `maxstartups` (OpenSSH "Exceeded MaxStartups") or `penalty` (OpenSSH "Not allowed at this time"). The `fingerprint` still names the protocol (`ssh`), which is what identification is for. |
 
+| `hostname` | The target's hostname from the input (sent as SNI). |
+| `tls_version` | For a TLS reply: the version the server chose in its ServerHello (`TLS 1.3` read from the supported_versions extension, `TLS 1.2`, ...). |
+| `tls_alert` | For a TLS reply that is an alert: its name and code, for example `handshake_failure(40)`, `protocol_version(70)`, `unrecognized_name(112)`. |
+
 `data` keeps the whole first reply segment (LZR cut it at about 970 bytes).
 
 The summary printed on stderr at the end adds `InputErrors` (input lines skipped as malformed) and `SendErrors` (packets that could not be built or sent).
+
+## TLS probe
+
+`tls` sends the ClientHello a current client sends: TLS 1.3 and 1.2 cipher suites (AES-GCM, ChaCha20-Poly1305) followed by a few CBC suites for old servers (no RC4 or 3DES), groups X25519, P-256 and P-384 with an X25519 key share, supported_versions TLS 1.3 to 1.0, ECDSA, RSA-PSS and PKCS#1 signature algorithms, ALPN `h2` and `http/1.1`, a random session ID. It fits in one packet (no post-quantum key share, over 1 KB on its own). LZR's hello (TLS 1.2 at most, RC4 and 3DES, no SNI or ALPN) closed the connection silently on strict stacks.
+
+SNI: the target's hostname from the input, else `-sni <name>`, else none. Without SNI, servers that require it answer `unrecognized_name` or nothing at all; any valid name draws an answer, which is enough to identify TLS.
+
+`tls-legacy` sends LZR's original hello, for comparison or for servers that only answer the old offer. A reply to either probe is named `tls`.
 
 ## Probing
 
@@ -128,6 +142,8 @@ Usage of ./ghostwire:
 		Enable IPv6 support
   -memprofile string
     	write memory profile to this file
+  -sni string
+        server name sent as TLS SNI when the input gives no hostname for a target (default: none)
   -queue int
         capacity of each internal queue (0: 256 x -rate, between 1,048,576 and 16,777,216)
   -priorityFingerprint string
