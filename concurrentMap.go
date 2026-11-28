@@ -134,28 +134,6 @@ func (m pState) take(key string) *packet_state {
 	return ps
 }
 
-func (m pState) HasUpdates() bool {
-	for i := 0; i < SHARD_COUNT; i++ {
-		shard := m[i]
-		shard.RLock()
-		u := shard.updated
-		shard.RUnlock()
-		if u {
-			return true
-		}
-	}
-	return false
-}
-
-func (m pState) ResetUpdates() {
-	for i := 0; i < SHARD_COUNT; i++ {
-		shard := m[i]
-		shard.Lock()
-		shard.updated = false
-		shard.Unlock()
-	}
-}
-
 // CountAndHasUpdates counts the entries and reports whether any shard changed
 // since the last reset, resetting the flags.
 func (m pState) CountAndHasUpdates() (int, bool) {

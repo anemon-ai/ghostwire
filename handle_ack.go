@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-// Modified by Anemon (2026): see NOTICE. Changes in this file: a zero-window SYN-ACK is acknowledged and the window awaited; no exit on a refused send; queues and the writer get copies.
+// Modified by Anemon (2026): see NOTICE. Changes in this file: the wait probe listens on the -wait clock; a zero-window SYN-ACK is acknowledged and the window awaited; no exit on a refused send; queues and the writer get copies.
 
 package ghostwire
 
@@ -59,6 +59,11 @@ func SendAck(opts *options, synack *packet_metadata, ipMeta *pState,
 	sendPacket(ack)
 
 	synack.updateTimestamp()
+	if waitQueue != nil && expectedResponse == ACK && waitHandshake(opts, handshakeNum) {
+		// the wait probe sends nothing: listen for -wait seconds
+		waitQueue <- synack.clone()
+		return
+	}
 	retransmitQueue <- synack.clone()
 }
 

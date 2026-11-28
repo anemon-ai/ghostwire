@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-// Modified by Anemon (2026): see NOTICE. Changes in this file: summary updated under a lock; counted hand-off to the writer (emit); input and send errors counted instead of stopping the run.
+// Modified by Anemon (2026): see NOTICE. Changes in this file: Closed counter, ZeroWindow only for SYN-ACKs; summary updated under a lock; counted hand-off to the writer (emit); input and send errors counted instead of stopping the run.
 
 package ghostwire
 
@@ -54,6 +54,7 @@ type summary struct {
 	Fin            int
 	Resp_ack       int
 	HyperACKtive   int
+	Closed         int // a RST answered the SYN
 	InputErrors    int // input lines skipped as malformed
 	SendErrors     int // packets the interface refused to send
 }
@@ -77,7 +78,12 @@ func addToSummary(packet *packet_metadata) {
 		summaryLZR.HyperACKtive += 1
 		return
 	}
-	if packet.Window == 0 {
+	closed := packet.RST && packet.ExpectedRToLZR == SYN_ACK
+	if closed {
+		summaryLZR.Closed += 1
+	}
+	// a SYN-ACK with a zero window (not a closed port's RST, whose window is 0)
+	if packet.SYN && packet.ACK && packet.Window == 0 {
 		summaryLZR.ZeroWindow += 1
 	}
 	if packet.ACKed {
@@ -89,7 +95,7 @@ func addToSummary(packet *packet_metadata) {
 	if packet.FIN {
 		summaryLZR.Fin += 1
 	}
-	if packet.ExpectedRToLZR == SYN_ACK {
+	if packet.ExpectedRToLZR == SYN_ACK && !closed {
 		summaryLZR.No_SYNACK += 1
 	}
 	if packet.Data != "" {

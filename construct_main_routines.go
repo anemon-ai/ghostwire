@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-// Modified by Anemon (2026): see NOTICE. Changes in this file: input paced in 10 ms steps; whole packets captured; queue sizes from -rate or -queue; input, capture and timeouts feed the per-connection workers (events.go); capture errors handled; gateway MAC set once.
+// Modified by Anemon (2026): see NOTICE. Changes in this file: wait queue on the -wait clock; input paced in 10 ms steps; whole packets captured; queue sizes from -rate or -queue; input, capture and timeouts feed the per-connection workers (events.go); capture errors handled; gateway MAC set once.
 
 package ghostwire
 
@@ -102,11 +102,12 @@ func ConstructIncomingRoutine(workers *Workers) *sync.WaitGroup {
 		scanner := bufio.NewScanner(os.Stdin)
 		var destIP, destPort string
 
-		// -rate targets a second, spread in 10 ms steps (no bursts at the
-		// start of each second); ZMap and dry-run input are not paced here.
+		// -rate targets a second, spread in steps of 1 or 10 ms (no bursts
+		// at the start of each second); ZMap and dry-run input are not paced
+		// here.
 		var pace *pacer
 		if !ReadZMap() && !DryRun() {
-			pace = newPacer(*rate, 10*time.Millisecond)
+			pace = newPacer(*rate, paceStep(*rate))
 			defer pace.stop()
 		}
 
@@ -221,6 +222,9 @@ func PollTimeoutRoutine(ipMeta *pState, timeoutQueue chan *packet_metadata, retr
 
 	timeoutAlg(ipMeta, timeoutQueue, workers, time.Duration(timeoutT)*time.Second)
 	timeoutAlg(ipMeta, retransmitQueue, workers, time.Duration(timeoutR)*time.Second)
+	if waitQueue != nil {
+		timeoutAlg(ipMeta, waitQueue, workers, WaitDuration())
+	}
 }
 
 // timeoutAlg peeks at the front of the queue and sleeps until it is due.
@@ -252,36 +256,60 @@ func ConstructRetransmitQueue(workers int) chan *packet_metadata {
 	return make(chan *packet_metadata, QueueSize())
 }
 
+// waitQueue holds connections on which the wait probe listens; its clock is
+// -wait, independent of the probe timeouts.
+var waitQueue chan *packet_metadata
+
+func ConstructWaitQueue() chan *packet_metadata {
+	waitQueue = make(chan *packet_metadata, QueueSize())
+	return waitQueue
+}
+
 func ConstructTimeoutQueue(workers int) chan *packet_metadata {
 	return make(chan *packet_metadata, QueueSize())
 }
 
-// pacer releases rate events a second, evenly in steps of the given length:
-// each step adds rate x step of allowance, carried over between steps.
+// paceStep is the pacing step: 1 ms from 1,000 targets a second, so a late
+// step releases a few targets rather than dozens; 10 ms below.
+func paceStep(rate int) time.Duration {
+	if rate >= 1000 {
+		return time.Millisecond
+	}
+	return 10 * time.Millisecond
+}
+
+// pacer releases rate events a second evenly: a token bucket filled by the
+// elapsed time (so late ticks lose nothing), holding at most two steps' worth
+// (so a late tick never releases more than two steps at once).
 type pacer struct {
-	ticker    *time.Ticker
-	perStep   float64
-	allowance float64
+	ticker *time.Ticker
+	rate   float64
+	burst  float64
+	tokens float64
+	last   time.Time
 }
 
 func newPacer(rate int, step time.Duration) *pacer {
 	return &pacer{
-		ticker:  time.NewTicker(step),
-		perStep: float64(rate) * step.Seconds(),
+		ticker: time.NewTicker(step),
+		rate:   float64(rate),
+		burst:  max(2*float64(rate)*step.Seconds(), 1),
+		last:   time.Now(),
 	}
 }
 
 // wait blocks until one more event may go.
 func (p *pacer) wait() {
-	for p.allowance < 1 {
-		<-p.ticker.C
-		p.allowance += p.perStep
-		// do not save up more than one step's worth after an idle period
-		if limit := p.perStep + 1; p.allowance > limit {
-			p.allowance = limit
+	for {
+		now := time.Now()
+		p.tokens = min(p.tokens+p.rate*now.Sub(p.last).Seconds(), p.burst)
+		p.last = now
+		if p.tokens >= 1 {
+			p.tokens--
+			return
 		}
+		<-p.ticker.C
 	}
-	p.allowance--
 }
 
 func (p *pacer) stop() { p.ticker.Stop() }

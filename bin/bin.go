@@ -47,6 +47,7 @@ func LZRMain() {
 	writingQueue := ghostwire.ConstructWritingQueue(options.Workers)
 	timeoutQueue := ghostwire.ConstructTimeoutQueue(options.Workers)
 	retransmitQueue := ghostwire.ConstructRetransmitQueue(options.Workers)
+	ghostwire.ConstructWaitQueue()
 
 	// -w was the number of workers per channel (input, capture, timeouts):
 	// the same number of goroutines now serves all three.

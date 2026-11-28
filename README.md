@@ -94,7 +94,7 @@ One JSON object per line, in LZR's format: existing fields keep their names and 
 
 `data` keeps the whole first reply segment (LZR cut it at about 970 bytes).
 
-The summary printed on stderr at the end adds `InputErrors` (input lines skipped as malformed) and `SendErrors` (packets that could not be built or sent).
+The summary printed on stderr at the end adds `Closed` (a RST answered the SYN), `InputErrors` (input lines skipped as malformed) and `SendErrors` (packets that could not be built or sent).
 
 ## TLS probe
 
@@ -106,6 +106,9 @@ SNI: the target's hostname from the input, else `-sni <name>`, else none. Withou
 
 ## Probing
 
+- **`wait` listens for `-wait` seconds** (default 6, LZR's 1 s retransmission plus 5 s timeout), on its own clock: `-t`, `-rt` and `-rn` govern the other probes only.
+- **HTTP-based probes (http, ipp)** send `-userAgent` (default: the current stable Chrome on Windows, updated with Chrome's major releases) and `Host:` the target's hostname from the input, else its address (IPv6 in brackets).
+
 - **`wait` then probe on the same connection.** When the first handshake is `wait` and the server says nothing, the next probe is sent on the same open connection instead of a RST and a new SYN (nothing was sent on it, so nothing can have confused the server). A new connection is opened only after the server closes or resets. `wait` no longer sends an empty retransmission.
 - **Zero-window SYN-ACKs.** SYN-cookie and DDoS front ends answer the SYN with a zero window until the real server is connected. LZR ended such targets at once as "not a real service" (and, leaving its state behind, wrote them up to three times). Ghostwire acknowledges the SYN-ACK and waits on the retransmission clock (`-rt`, one retransmission) for the window to open, then probes as usual; if it never opens, the target ends with LZR's record, once, after about 2 s. The verdict is kept per host for the run: once a host's window opened, or never did, its other ports skip the wait.
 - **Closed ports.** A RST answering the SYN ends the target at once (`RST: true` in its record); LZR rejected it on its sequence check, retransmitted the SYN and waited the full timeout.
@@ -114,9 +117,25 @@ SNI: the target's hostname from the input, else `-sni <name>`, else none. Withou
 
 ## Pacing and end of run
 
-With `-sendSYNs`, targets are released at `-rate` a second evenly, in 10 ms steps, not in one burst at the start of each second.
+With `-sendSYNs`, targets are released at `-rate` a second evenly, in 1 ms steps from 1,000 targets a second (10 ms below), not in one burst at the start of each second.
 
 The run ends as soon as the input is read and no target is pending: each target got an answer or ran out of its timeouts and retransmissions. With `-sendSYNs` that can be before the `-c` cooldown has elapsed, because a target still waiting for its SYN-ACK is pending; with ZMap's output piped in, the whole cooldown is kept. If nothing changes for `-t` x handshakes x 2 seconds while targets are still pending, they are abandoned and the count is reported (LZR ended every run this way).
+
+## Options with ZMap piped in
+
+Without `-sendSYNs` ZMap sends the first SYN and Ghostwire takes over from its SYN-ACK:
+
+| Option or behaviour | With ZMap piped in |
+|---|---|
+| `-handshakes`, `-wait`, `-t`, `-rt`, `-rn`, `-haf`, `-sni`, `-userAgent` | applied |
+| hostname per target (`ip;port;hostname`) | not available: the input is ZMap's records; `-sni` still applies |
+| `-rate` and pacing | not applied: ZMap paces the SYNs (`-r`, `-B`) |
+| `-c` cooldown | applied in full (late SYN-ACKs come through ZMap) |
+| client-like SYNs | only Ghostwire's own follow-up SYNs; the first SYN is ZMap's |
+| closed ports | not seen: ZMap's `success = 1` filter passes SYN-ACKs only |
+| zero-window SYN-ACKs | handled, when ZMap's output includes `window` |
+
+Ghostwire's own follow-up SYNs (a new connection after a reset, the ACKing-firewall probes) are not paced by `-rate` in either mode.
 
 ## Flags
 ```
@@ -142,6 +161,10 @@ Usage of ./ghostwire:
 		Enable IPv6 support
   -memprofile string
     	write memory profile to this file
+  -userAgent string
+        HTTP User-Agent of the HTTP-based probes (default: current Chrome)
+  -wait int
+        seconds the wait probe listens for a server that speaks first (default 6)
   -sni string
         server name sent as TLS SNI when the input gives no hostname for a target (default: none)
   -queue int

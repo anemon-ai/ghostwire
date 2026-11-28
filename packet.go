@@ -363,20 +363,12 @@ func (packet *packet_metadata) windowZero() bool {
 }
 
 func (packet *packet_metadata) hasData() bool {
-	if len(packet.Data) > 0 {
-		return true
-	}
-	return false
+	return len(packet.Data) > 0
 }
 
 func (packet *packet_metadata) syncHandshakeNum(h int) {
 
 	packet.HandshakeNum = h
-
-}
-
-func (packet *packet_metadata) getHandshakeNum() int {
-	return packet.HandshakeNum
 
 }
 
@@ -403,33 +395,9 @@ func (packet *packet_metadata) updateTimestamp() {
 
 }
 
-func (packet *packet_metadata) startProcessing() {
-
-	packet.Processing = true
-
-}
-
-func (packet *packet_metadata) finishedProcessing() {
-
-	packet.Processing = false
-
-}
-
-func (packet *packet_metadata) updateData(payload string) {
-
-	packet.Data = payload
-
-}
-
 func (packet *packet_metadata) validationFail() {
 
 	packet.ValFail = true
-
-}
-
-func (packet *packet_metadata) getValidationFail() bool {
-
-	return packet.ValFail
 
 }
 

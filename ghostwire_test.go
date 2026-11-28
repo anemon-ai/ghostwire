@@ -82,7 +82,6 @@ func TestStateConcurrent(t *testing.T) {
 				_ = m.getHandshake(q)
 				_, _ = m.find(q)
 				_ = m.verifyScanningIP(q)
-				m.incrementCounter(q)
 			}
 		}(i)
 	}
@@ -90,7 +89,9 @@ func TestStateConcurrent(t *testing.T) {
 	if got := m.getHandshake(p); got != 16*200 {
 		t.Fatalf("handshake counter = %d, want %d (lost updates)", got, 16*200)
 	}
-	if !m.getAck(p) {
+	ack := false
+	m.view(constructKey(p), func(ps *packet_state) { ack = ps.Ack })
+	if !ack {
 		t.Fatal("ack flag lost")
 	}
 	out := m.remove(p.clone())

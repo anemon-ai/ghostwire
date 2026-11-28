@@ -104,10 +104,17 @@ func HandlePcap(opts *options, packet *packet_metadata, ipMeta *pState, timeoutQ
 			stored.updateResponse(ACK)
 			stored.updateTimestamp()
 			ipMeta.update(stored)
-			retransmitQueue <- stored.clone()
+			waitQueue <- stored.clone()
 			return
 		}
 		SendAck(opts, stored, ipMeta, timeoutQueue, retransmitQueue, writingQueue, true, true, ACK)
+		return
+	}
+
+	// a bare ACK while the wait probe listens changes nothing: keep the
+	// -wait clock running
+	if !packet.SYN && packet.ACK && stored != nil && stored.ExpectedRToLZR == ACK &&
+		waitHandshake(opts, handshakeNum) {
 		return
 	}
 

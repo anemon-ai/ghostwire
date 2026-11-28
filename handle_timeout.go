@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-// Modified by Anemon (2026): see NOTICE. Changes in this file: zero-window wait; no empty retransmission during wait.
+// Modified by Anemon (2026): see NOTICE. Changes in this file: zero-window wait; the wait probe ends when -wait elapses (no retransmission).
 
 package ghostwire
 
@@ -42,19 +42,17 @@ func HandleTimeout(opts *options, packet *packet_metadata, ipMeta *pState,
 		return
 	}
 
+	// the wait probe's -wait elapsed without a word from the server
+	if (packet.ExpectedRToLZR == ACK || packet.ExpectedRToLZR == DATA) &&
+		waitHandshake(opts, ipMeta.getHandshake(packet)) {
+		handleExpired(opts, packet, ipMeta, timeoutQueue, retransmitQueue, writingQueue)
+		return
+	}
+
 	// send again with just data (not part of the handshake)
 	if (packet.Counter < opts.RetransmitNum) && !packet.HyperACKtive {
 		packet.incrementCounter()
 
-		if (packet.ExpectedRToLZR == ACK || packet.ExpectedRToLZR == DATA) &&
-			waitHandshake(opts, ipMeta.getHandshake(packet)) {
-			// wait sends nothing, so there is nothing to retransmit: keep
-			// the clock running (retransmission plus timeout, as before)
-			packet.updateTimestamp()
-			ipMeta.update(packet)
-			timeoutQueue <- packet.clone()
-			return
-		}
 		if packet.ExpectedRToLZR == ACK || packet.ExpectedRToLZR == DATA {
 			// pass in timeoutQ as retransmitQ to start the timeout clock
 			SendAck(opts, packet, ipMeta, timeoutQueue, timeoutQueue, writingQueue,

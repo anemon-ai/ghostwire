@@ -43,10 +43,6 @@ func constructKey(packet *packet_metadata) string {
 	return packet.Saddr + ":" + strconv.Itoa(packet.Sport)
 }
 
-func constructParentKey(packet *packet_metadata, parentSport int) string {
-	return packet.Saddr + ":" + strconv.Itoa(parentSport)
-}
-
 func (ipMeta *pState) metaContains(p *packet_metadata) bool {
 	return ipMeta.Has(constructKey(p))
 }
@@ -85,39 +81,9 @@ func (ipMeta *pState) updateAck(p *packet_metadata) bool {
 	return ipMeta.with(constructKey(p), func(ps *packet_state) { ps.Ack = true })
 }
 
-func (ipMeta *pState) getAck(p *packet_metadata) bool {
-	v := false
-	ipMeta.view(constructKey(p), func(ps *packet_state) { v = ps.Ack })
-	return v
-}
-
-func (ipMeta *pState) incEphemeralResp(p *packet_metadata, sport int) bool {
-	return ipMeta.with(constructParentKey(p, sport), func(ps *packet_state) { ps.EphemeralRespNum++ })
-}
-
-func (ipMeta *pState) getEphemeralRespNum(p *packet_metadata) int {
-	v := 0
-	ipMeta.view(constructKey(p), func(ps *packet_state) { v = ps.EphemeralRespNum })
-	return v
-}
-
 func (ipMeta *pState) getHyperACKtiveStatus(p *packet_metadata) bool {
 	v := false
 	ipMeta.view(constructKey(p), func(ps *packet_state) { v = ps.HyperACKtive })
-	return v
-}
-
-func (ipMeta *pState) setHyperACKtiveStatus(p *packet_metadata) bool {
-	return ipMeta.with(constructKey(p), func(ps *packet_state) { ps.HyperACKtive = true })
-}
-
-func (ipMeta *pState) setParentSport(p *packet_metadata, sport int) bool {
-	return ipMeta.with(constructKey(p), func(ps *packet_state) { ps.ParentSport = sport })
-}
-
-func (ipMeta *pState) getParentSport(p *packet_metadata) int {
-	v := 0
-	ipMeta.view(constructKey(p), func(ps *packet_state) { v = ps.ParentSport })
 	return v
 }
 
@@ -135,20 +101,6 @@ func (ipMeta *pState) registerFilter(p *packet_metadata, handshakeNum int, paren
 		})
 }
 
-func (ipMeta *pState) recordEphemeral(p *packet_metadata, ephemerals []packet_metadata) bool {
-	return ipMeta.with(constructKey(p), func(ps *packet_state) {
-		ps.EphemeralFilters = append(ps.EphemeralFilters, ephemerals...)
-	})
-}
-
-func (ipMeta *pState) getEphemeralFilters(p *packet_metadata) ([]packet_metadata, bool) {
-	var out []packet_metadata
-	ok := ipMeta.view(constructKey(p), func(ps *packet_state) {
-		out = append([]packet_metadata(nil), ps.EphemeralFilters...)
-	})
-	return out, ok
-}
-
 func (ipMeta *pState) updateData(p *packet_metadata) bool {
 	return ipMeta.with(constructKey(p), func(ps *packet_state) { ps.Data = true })
 }
@@ -163,10 +115,6 @@ func (ipMeta *pState) getHandshake(p *packet_metadata) int {
 	v := 0
 	ipMeta.view(constructKey(p), func(ps *packet_state) { v = ps.HandshakeNum })
 	return v
-}
-
-func (ipMeta *pState) incrementCounter(p *packet_metadata) bool {
-	return ipMeta.with(constructKey(p), func(ps *packet_state) { ps.Packet.incrementCounter() })
 }
 
 // remove deletes the connection's state and copies its ACK flag into packet.

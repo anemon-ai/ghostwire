@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-// Modified by Anemon (2026): see NOTICE. Changes in this file: -sni; -queue flag; input format in the help text.
+// Modified by Anemon (2026): see NOTICE. Changes in this file: -userAgent, -wait; -sni; -queue flag; input format in the help text.
 
 package ghostwire
 
@@ -56,6 +56,8 @@ var (
 	hafThreshold           *float64
 	queueSize              *int
 	sniName                *string
+	userAgent              *string
+	waitSec                *int
 )
 
 type options struct {
@@ -111,6 +113,8 @@ func init() {
 	dryrun = flag.Bool("dryrun", false, "will read output from ZMap's 'dryrun' mode (activates sendSYNs by default)")
 	rate = flag.Int("rate", 1, "number of targets piped in per second if using sendSYNs")
 	ipv6Enabled = flag.Bool("ipv6", false, "Enable IPv6 support")
+	userAgent = flag.String("userAgent", "", "HTTP User-Agent of the HTTP-based probes (default: current Chrome)")
+	waitSec = flag.Int("wait", 6, "seconds the wait probe listens for a server that speaks first")
 	sniName = flag.String("sni", "", "server name sent as TLS SNI when the input gives no hostname for a target (default: none)")
 	queueSize = flag.Int("queue", 0, "capacity of each internal queue (0: 256 x -rate, between 1,048,576 and 16,777,216)")
 	hafThreshold = flag.Float64("hafThreshold", 1.0, "weight of active random ephemeral probes required to label ACKing firewalls")
@@ -181,6 +185,9 @@ func Parse() (*options, bool) {
 
 	if *rate <= 0 {
 		log.Fatalf("Invalid rate: %d. Must be a positive integer.", *rate)
+	}
+	if *waitSec < 1 {
+		log.Fatalf("Invalid -wait %d: must be at least 1 second.", *waitSec)
 	}
 	if *hafThreshold < 0.0 || *hafThreshold > 1.0 {
 		log.Fatalf("Invalid HAF Threshold: %f. Must be a floating point number within 0.0 - 1.0 range.", *hafThreshold)
@@ -276,11 +283,11 @@ func HyperACKtiveFiltering() bool {
 }
 
 func ReadZMap() bool {
-	return *sendSYNs != true
+	return !*sendSYNs
 }
 
 func DryRun() bool {
-	return *dryrun == true
+	return *dryrun
 }
 
 func getNumFilters() int {
@@ -329,4 +336,12 @@ func SNI() string {
 		return ""
 	}
 	return strings.ToLower(*sniName)
+}
+
+// WaitDuration returns -wait.
+func WaitDuration() time.Duration {
+	if waitSec == nil || *waitSec < 1 {
+		return 6 * time.Second
+	}
+	return time.Duration(*waitSec) * time.Second
 }

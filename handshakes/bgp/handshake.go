@@ -26,7 +26,7 @@ func (h *HandshakeMod) Verify(data string) string {
 		}
 	}
 
-	if correctBGP == true {
+	if correctBGP {
 		return "bgp"
 	}
 	return ""
